@@ -1,0 +1,110 @@
+@startuml class-diagram
+abstract class User {
+  - id: String
+  - email: String
+  - password: String
+  - created_at: DateTime
+  - updated_at: DateTime
+
+  + login()
+  + changePassword()
+}
+
+class Citizen {
+  - name: String
+  - cpf: String
+  - phone: String
+  + recoverPassword()
+  + createOrder()
+}
+
+abstract class Admin {
+  + manageUsers()
+  + manageCategories()
+  + manageOrders()
+}
+
+class MasterAdmin {
+  + exportData()
+  + dashboardIndicators()
+}
+
+User <|-- Citizen
+User <|-- Admin
+Admin <|-- MasterAdmin
+
+class Role {
+  - id: String
+  - name: String
+  - permissions: String[*]
+}
+
+User "*" --> "*" Role : has
+
+class AuditLog {
+  - id: String
+  - action: String
+  - timestamp: DateTime
+  - performed_by: User
+}
+
+User "1" --> "*" AuditLog
+
+class Address {
+  - id: String
+  - zip_code: String
+  - state: String
+  - city: String
+  - district: String
+  - street: String
+  - number: int
+  - complement: String
+}
+
+Citizen *-- Address
+
+class Category {
+  - id: String
+  - name: String
+  - color: String
+  - average_resolution_time: Duration
+  - is_active: Boolean
+  - created_at: DateTime
+  - updated_at: DateTime
+}
+
+class Order {
+  - id: String
+  - status: OrderStatus
+  - date: DateTime
+  - coordinates: LatLng
+  - description: String
+  - assigned_to: String
+  - created_at: DateTime
+  - updated_at: DateTime
+}
+
+class Image {
+  - id: String
+  - url: String
+  - created_at: DateTime
+  - updated_at: DateTime
+}
+
+class LatLng {
+  - latitude: double
+  - longitude: double
+}
+
+enum OrderStatus {
+  Open
+  InProgress
+  Finished
+  Canceled
+}
+
+Citizen "1" <-- "0..*" Order : created_by
+Admin "0..1" <-- "0..*" Order : managed_by
+Order --> Category
+Order *-- Image
+@enduml
