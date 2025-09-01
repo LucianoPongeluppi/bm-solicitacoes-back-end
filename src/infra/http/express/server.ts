@@ -3,8 +3,9 @@ import { json } from 'body-parser';
 
 import { env } from '@/config/env';
 
-import userRoutes from '@/infra/http/express/routes/userRoutes';
 import authRoutes from '@/infra/http/express/routes/authRoutes';
+import userRoutes from '@/infra/http/express/routes/userRoutes';
+import citizenRoutes from '@/infra/http/express/routes/citizenRoutes';
 
 
 
@@ -14,6 +15,7 @@ app.use(json());
 
 app.use("/auth", authRoutes);
 app.use('/users', userRoutes);
+app.use("/citizens", citizenRoutes);
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
