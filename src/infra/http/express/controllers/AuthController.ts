@@ -4,12 +4,14 @@ import { Request, Response } from "express";
 import { LoginUser } from "@/application/use-cases/user/LoginUser";
 
 import { UserPrismaRepository } from "@/infra/prisma/UserPrismaRepository";
+import { BcryptPasswordHasher } from "@/infra/security/BcryptPasswordHasher";
 
 export class AuthController {
   static async login(req: Request, res: Response) {
     try {
       const repo = new UserPrismaRepository();
-      const useCase = new LoginUser(repo);
+      const hasher = new BcryptPasswordHasher();
+      const useCase = new LoginUser(repo, hasher);
 
       const { token, user } = await useCase.execute({
         email: req.body.email,

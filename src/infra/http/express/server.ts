@@ -6,6 +6,7 @@ import { env } from '@/config/env';
 import authRoutes from '@/infra/http/express/routes/authRoutes';
 import userRoutes from '@/infra/http/express/routes/userRoutes';
 import citizenRoutes from '@/infra/http/express/routes/citizenRoutes';
+import { errorHandler } from './middlewares/errorHandler';
 
 
 
@@ -19,6 +20,7 @@ app.use("/citizens", citizenRoutes);
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
+app.use(errorHandler);
 
 export const startServer = async () => {
   return new Promise<void>((resolve) => {

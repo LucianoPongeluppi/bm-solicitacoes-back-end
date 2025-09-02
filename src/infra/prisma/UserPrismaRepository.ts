@@ -1,7 +1,8 @@
 import { PrismaClient } from "@prisma/client";
-
 import { User } from "@/domain/entities/User";
 import { IUserRepository } from "@/domain/repositories/IUserRepository";
+import { Email } from "@/domain/value-objects/Email";
+import { Password } from "@/domain/value-objects/Password";
 
 const prisma = new PrismaClient();
 
@@ -10,22 +11,45 @@ export class UserPrismaRepository implements IUserRepository {
     const created = await prisma.user.create({
       data: {
         id: user.id,
-        email: user.email,
-        password: user.password,
+        email: user.email.getValue(),
+        password: user.password.getValue(),
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
       },
     });
-    return new User(created.id, created.email, created.password, created.createdAt, created.updatedAt);
+
+    return new User(
+      created.id,
+      new Email(created.email),
+      new Password(created.password),
+      created.createdAt,
+      created.updatedAt
+    );
   }
 
   async findByEmail(email: string): Promise<User | null> {
-    const user = await prisma.user.findUnique({ where: { email } });
-    return user ? new User(user.id, user.email, user.password, user.createdAt, user.updatedAt) : null;
+    const u = await prisma.user.findUnique({ where: { email } });
+    return u
+      ? new User(
+          u.id,
+          new Email(u.email),
+          new Password(u.password),
+          u.createdAt,
+          u.updatedAt
+        )
+      : null;
   }
 
   async findById(id: string): Promise<User | null> {
-    const user = await prisma.user.findUnique({ where: { id } });
-    return user ? new User(user.id, user.email, user.password, user.createdAt, user.updatedAt) : null;
+    const u = await prisma.user.findUnique({ where: { id } });
+    return u
+      ? new User(
+          u.id,
+          new Email(u.email),
+          new Password(u.password),
+          u.createdAt,
+          u.updatedAt
+        )
+      : null;
   }
 }

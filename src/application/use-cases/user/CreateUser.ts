@@ -1,24 +1,27 @@
-import bcrypt from "bcrypt";
 import { v4 as uuid } from "uuid";
-
+import { Email } from "@/domain/value-objects/Email";
+import { Password } from "@/domain/value-objects/Password";
 import { User } from "@/domain/entities/User";
-
 import { IUserRepository } from "@/domain/repositories/IUserRepository";
+import { PasswordHasher } from "@/application/services/PasswordHasher";
 
 export class CreateUser {
-  constructor(private userRepository: IUserRepository) {}
+  constructor(
+    private userRepository: IUserRepository,
+    private hasher: PasswordHasher
+  ) {}
 
   async execute(data: { email: string; password: string }): Promise<User> {
-    const hashedPassword = await bcrypt.hash(data.password, 10);
+    const email = new Email(data.email);
+    const rawPassword = new Password(data.password);
 
-    const user = new User(
-      uuid(),
-      data.email,
-      hashedPassword,
-      new Date(),
-      new Date()
-    );
+    const existing = await this.userRepository.findByEmail(email.getValue());
+    if (existing) throw new Error("Email already in use");
 
+    const hash = await this.hasher.hash(rawPassword.getValue());
+    const hashed = new Password(hash);
+
+    const user = new User(uuid(), email, hashed, new Date(), new Date());
     return this.userRepository.create(user);
   }
 }

@@ -5,6 +5,10 @@ import { User } from "@/domain/entities/User";
 import { Citizen } from "@/domain/entities/Citizen";
 import { IUserRepository } from "@/domain/repositories/IUserRepository";
 import { ICitizenRepository } from "@/domain/repositories/ICitizenRepository";
+import { Email } from "@/domain/value-objects/Email";
+import { Password } from "@/domain/value-objects/Password";
+import { Cpf } from "@/domain/value-objects/Cpf";
+import { Phone } from "@/domain/value-objects/Phone";
 
 export class CreateCitizen {
   constructor(
@@ -19,14 +23,18 @@ export class CreateCitizen {
     cpf: string;
     phone: string;
   }): Promise<Citizen> {
-    const hashedPassword = await bcrypt.hash(data.password, 10);
+    const emailVO = new Email(data.email);
+    const passwordVO = new Password(await bcrypt.hash(data.password, 10));
+    const cpfVO = new Cpf(data.cpf);
+    const phoneVO = new Phone(data.phone);
 
-    const user = new User(uuid(), data.email, hashedPassword, new Date(), new Date());
+    const user = new User(uuid(), emailVO, passwordVO, new Date(), new Date());
 
     const savedUser = await this.userRepository.create(user);
 
-    const citizen = new Citizen(uuid(), data.name, data.cpf, data.phone, savedUser.id);
+    const citizen = new Citizen(uuid(), data.name, cpfVO, phoneVO, savedUser.id);
 
     return this.citizenRepository.create(citizen);
   }
 }
+

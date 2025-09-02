@@ -1,17 +1,14 @@
-import bcrypt from 'bcrypt';
+import bcrypt from "bcrypt";
+import { PasswordHasher } from "@/application/services/PasswordHasher";
 
-export class BcryptPasswordHasher {
-  private readonly saltRounds: number;
+export class BcryptPasswordHasher implements PasswordHasher {
+  constructor(private readonly rounds = 10) {}
 
-  constructor(saltRounds = 10) {
-    this.saltRounds = saltRounds;
+  hash(plain: string): Promise<string> {
+    return bcrypt.hash(plain, this.rounds);
   }
-
-  async hash(password: string): Promise<string> {
-    return bcrypt.hash(password, this.saltRounds);
-  }
-
-  async compare(password: string, hashedPassword: string): Promise<boolean> {
-    return bcrypt.compare(password, hashedPassword);
+  
+  compare(plain: string, hash: string): Promise<boolean> {
+    return bcrypt.compare(plain, hash);
   }
 }
