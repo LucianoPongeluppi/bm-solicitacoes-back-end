@@ -1,5 +1,6 @@
 import { Cpf } from "../value-objects/Cpf";
 import { Phone } from "../value-objects/Phone";
+import { Address } from "./Address";
 
 export class Citizen {
   constructor(
@@ -7,6 +8,7 @@ export class Citizen {
     public name: string,
     public cpf: Cpf,
     public phone: Phone,
-    public userId: string
+    public address: Address,
+    public userId: string,
   ) {}
 }

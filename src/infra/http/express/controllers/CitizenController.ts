@@ -12,15 +12,23 @@ export class CitizenController {
       const citizenRepo = new CitizenPrismaRepository();
       const useCase = new CreateCitizen(userRepo, citizenRepo);
 
-      const citizen = await useCase.execute({
-        email: req.body.email,
-        password: req.body.password,
-        name: req.body.name,
-        cpf: req.body.cpf,
-        phone: req.body.phone,
-      });
+      const citizen = await useCase.execute(req.body);
 
-      return res.status(201).json(citizen);
+      return res.status(201).json({
+        id: citizen.id,
+        name: citizen.name,
+        cpf: citizen.cpf.getValue(),
+        phone: citizen.phone.getValue(),
+        userId: citizen.userId,
+        address: {
+          zipCode: citizen.address.zipCode,
+          street: citizen.address.street,
+          number: citizen.address.number,
+          district: citizen.address.district,
+          city: citizen.address.city,
+          state: citizen.address.state,
+        },
+      });
     } catch (err) {
       return res.status(400).json({ error: (err as Error).message });
     }
