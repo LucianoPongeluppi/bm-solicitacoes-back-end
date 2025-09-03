@@ -1,5 +1,4 @@
 import { v4 as uuid } from "uuid";
-import bcrypt from "bcrypt";
 
 import { User } from "@/domain/entities/User";
 import { Citizen } from "@/domain/entities/Citizen";
@@ -10,58 +9,37 @@ import { Password } from "@/domain/value-objects/Password";
 import { Cpf } from "@/domain/value-objects/Cpf";
 import { Phone } from "@/domain/value-objects/Phone";
 import { Address } from "@/domain/entities/Address";
-
-type CreateCitizenDTO = {
-  email: string;
-  password: string;
-  name: string;
-  cpf: string;
-  phone: string;
-  userId: string;
-  address: {
-    zipCode: string;
-    state: string;
-    city: string;
-    district: string;
-    street: string;
-    number: number;
-    complement?: string | null;
-  };
-};
+import { PasswordHasher } from "@/application/services/PasswordHasher";
+import { CreateCitizenDTO } from "./CreateCitizenDTO";
 
 export class CreateCitizen {
   constructor(
     private userRepository: IUserRepository,
-    private citizenRepository: ICitizenRepository
+    private citizenRepository: ICitizenRepository,
+    private hasher: PasswordHasher
   ) {}
 
   async execute(data: CreateCitizenDTO): Promise<Citizen> {
     const emailVO = new Email(data.email);
-    const passwordVO = new Password(await bcrypt.hash(data.password, 10));
+    const rawPassword = new Password(data.password);
+    
     const cpfVO = new Cpf(data.cpf);
     const phoneVO = new Phone(data.phone);
 
-    const user = new User(uuid(), emailVO, passwordVO, new Date(), new Date());
+    const hash = await this.hasher.hash(rawPassword.getValue());
+    const hashed = new Password(hash);
+
+    const user = new User(uuid(), emailVO, hashed, new Date(), new Date());
 
     const savedUser = await this.userRepository.create(user);
 
-    const citizen = new Citizen(
-      uuid(), 
-      data.name, 
-      cpfVO, 
-      phoneVO,
-      new Address(
-        uuid(),
-        data.address.zipCode,
-        data.address.state,
-        data.address.city,
-        data.address.district,
-        data.address.street,
-        data.address.number,
-        data.address.complement || null
-      ),
-      savedUser.id,
-    );
+    const citizen = new Citizen({
+      name: data.name, 
+      cpf: cpfVO, 
+      phone: phoneVO,
+      address: new Address(data.address),
+      userId: savedUser.id,
+    });
 
     return this.citizenRepository.create(citizen);
   }

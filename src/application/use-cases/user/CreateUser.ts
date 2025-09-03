@@ -16,12 +16,16 @@ export class CreateUser {
     const rawPassword = new Password(data.password);
 
     const existing = await this.userRepository.findByEmail(email.getValue());
-    if (existing) throw new Error("Email already in use");
+
+    if (existing) {
+      throw new Error("Usuário já cadastrado");
+    }
 
     const hash = await this.hasher.hash(rawPassword.getValue());
     const hashed = new Password(hash);
 
     const user = new User(uuid(), email, hashed, new Date(), new Date());
+
     return this.userRepository.create(user);
   }
 }

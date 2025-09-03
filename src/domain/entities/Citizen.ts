@@ -2,13 +2,29 @@ import { Cpf } from "../value-objects/Cpf";
 import { Phone } from "../value-objects/Phone";
 import { Address } from "./Address";
 
+type CitizenProps = {
+  id?: string | null;
+  name: string;
+  cpf: Cpf;
+  phone: Phone;
+  address: Address;
+  userId: string;
+};
+
 export class Citizen {
-  constructor(
-    public id: string,
-    public name: string,
-    public cpf: Cpf,
-    public phone: Phone,
-    public address: Address,
-    public userId: string,
-  ) {}
+  public readonly id: string | null;
+  public readonly name: string;
+  public readonly cpf: Cpf;
+  public readonly phone: Phone;
+  public readonly address: Address;
+  public readonly userId: string;
+
+  constructor(props: CitizenProps) {
+    this.id = props.id ?? null;
+    this.name = props.name;
+    this.cpf = props.cpf;
+    this.phone = props.phone;
+    this.address = props.address;
+    this.userId = props.userId;
+  }
 }

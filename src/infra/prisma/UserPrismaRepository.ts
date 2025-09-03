@@ -3,8 +3,7 @@ import { User } from "@/domain/entities/User";
 import { IUserRepository } from "@/domain/repositories/IUserRepository";
 import { Email } from "@/domain/value-objects/Email";
 import { Password } from "@/domain/value-objects/Password";
-
-const prisma = new PrismaClient();
+import { prisma } from "@/config/prisma";
 
 export class UserPrismaRepository implements IUserRepository {
   async create(user: User): Promise<User> {
