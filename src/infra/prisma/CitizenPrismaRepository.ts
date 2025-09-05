@@ -44,29 +44,37 @@ export class CitizenPrismaRepository implements ICitizenRepository {
     return citizen ? this.mapToEntity(citizen) : null;
   }
 
-  async update(id: string, citizen: Citizen): Promise<Citizen> {
-    const existing = await prisma.citizen.findUnique({ where: { id } });
+  async update(id: string, data: Partial<Citizen>): Promise<Citizen> {
+    const existing = await prisma.citizen.findUnique({ 
+      where: { id },
+      include: { address: true }
+    });
     
     if (!existing){ 
       throw new Error('Cidadão não encontrado');
     }
 
+    const updateData: any = {};
+
+    if (data.name) updateData.name = data.name;
+    if (data.phone) updateData.phone = data.phone.getValue();
+    if (data.address) {
+      updateData.address = {
+        update: {
+          zipCode: data.address.zipCode,
+          street: data.address.street,
+          number: data.address.number,
+          complement: data.address.complement,
+          district: data.address.district,
+          city: data.address.city,
+          state: data.address.state,
+        }
+      };
+    }
+
     const updated = await prisma.citizen.update({
       where: { id },
-      data: {
-        name: citizen.name,
-        cpf: citizen.cpf.getValue(),
-        phone: citizen.phone.getValue(),
-        address: { update: { 
-          zipCode: citizen.address.zipCode,
-          street: citizen.address.street,
-          number: citizen.address.number,
-          complement: citizen.address.complement,
-          district: citizen.address.district,
-          city: citizen.address.city,
-          state: citizen.address.state,
-         } },
-      },
+      data: updateData,
       include: { address: true },
     });
 

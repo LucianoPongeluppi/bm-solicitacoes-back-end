@@ -1,5 +1,3 @@
-import { v4 as uuid } from "uuid";
-
 import { Address } from "@/domain/entities/Address";
 
 export class AddressFactory {
@@ -12,15 +10,6 @@ export class AddressFactory {
     number: number;
     complement?: string | null;
   }): Address {
-    return new Address(
-      uuid(),
-      data.zipCode,
-      data.state,
-      data.city,
-      data.district,
-      data.street,
-      data.number,
-      data.complement || null
-    );
+    return new Address(data);
   }
 }

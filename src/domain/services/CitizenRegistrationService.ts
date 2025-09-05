@@ -30,6 +30,8 @@ export class CitizenRegistrationService {
       ...citizenData,
       userId: savedUser.id
     });
+
+    console.log('Created citizen entity:', citizen);
     
     const savedCitizen = await this.citizenRepository.create(citizen);
     

@@ -8,8 +8,6 @@ import userRoutes from '@/infra/http/express/routes/userRoutes';
 import citizenRoutes from '@/infra/http/express/routes/citizenRoutes';
 import { errorHandler } from './middlewares/errorHandler';
 
-
-
 const app: Express = express();
 
 app.use(json());

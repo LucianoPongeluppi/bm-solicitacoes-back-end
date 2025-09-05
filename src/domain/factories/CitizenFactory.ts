@@ -22,13 +22,17 @@ export class CitizenFactory {
     };
     userId: string;
   }): Citizen {
-    return new Citizen(
-      uuid(),
-      data.name,
-      new Cpf(data.cpf),
-      new Phone(data.phone),
-      AddressFactory.create(data.address),
-      data.userId
-    );
+    console.log('Creating citizen entity with data:', data.address);
+    const citizen = new Citizen({
+      id: uuid(),
+      name: data.name,
+      cpf: new Cpf(data.cpf),
+      phone: new Phone(data.phone),
+      address: AddressFactory.create(data.address),
+      userId: data.userId
+    });
+    console.log('Created citizen entity in factory:', citizen);
+
+    return citizen;
   }
 }
