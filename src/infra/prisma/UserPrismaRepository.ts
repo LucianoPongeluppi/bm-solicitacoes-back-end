@@ -27,27 +27,27 @@ export class UserPrismaRepository implements IUserRepository {
   }
 
   async findByEmail(email: string): Promise<User | null> {
-    const u = await prisma.user.findUnique({ where: { email } });
-    return u
+    const user = await prisma.user.findUnique({ where: { email } });
+    return user
       ? new User(
-          u.id,
-          new Email(u.email),
-          new Password(u.password),
-          u.createdAt,
-          u.updatedAt
+          user.id,
+          new Email(user.email),
+          new Password(user.password),
+          user.createdAt,
+          user.updatedAt
         )
       : null;
   }
 
   async findById(id: string): Promise<User | null> {
-    const u = await prisma.user.findUnique({ where: { id } });
-    return u
+    const user = await prisma.user.findUnique({ where: { id } });
+    return user
       ? new User(
-          u.id,
-          new Email(u.email),
-          new Password(u.password),
-          u.createdAt,
-          u.updatedAt
+          user.id,
+          new Email(user.email),
+          new Password(user.password),
+          user.createdAt,
+          user.updatedAt
         )
       : null;
   }

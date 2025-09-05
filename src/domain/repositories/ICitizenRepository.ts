@@ -1,5 +1,9 @@
 import { Citizen } from "@/domain/entities/Citizen";
 
 export interface ICitizenRepository {
-  create(user: Citizen): Promise<Citizen>;
+  create: (citizen: Citizen) => Promise<Citizen>;
+  findAll: () => Promise<Citizen[]>;
+  findById: (id: string) => Promise<Citizen | null>;
+  update: (id: string, data: Partial<Citizen>) => Promise<Citizen>;
+  delete: (id: string) => Promise<void>;
 }

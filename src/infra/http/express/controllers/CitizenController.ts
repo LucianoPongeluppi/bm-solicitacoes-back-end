@@ -1,36 +1,47 @@
 import { Request, Response } from "express";
 
-import { CreateCitizen } from "@/application/use-cases/citizen/CreateCitizen";
-
-import { UserPrismaRepository } from "@/infra/prisma/UserPrismaRepository";
-import { CitizenPrismaRepository } from "@/infra/prisma/CitizenPrismaRepository";
+import { ICitizenRepository } from "@/domain/repositories/ICitizenRepository";
 
 export class CitizenController {
-  static async create(req: Request, res: Response) {
+  constructor(private citizenUseCases: ICitizenRepository) {}
+
+  create = async (req: Request, res: Response) => {
+    const citizen = await this.citizenUseCases.create(req.body);
+    res.status(201).json(citizen);
+  };
+
+  findAll = async (_: Request, res: Response) => {
+    const citizens = await this.citizenUseCases.findAll();
+    res.json(citizens);
+  };
+
+  findById = async (req: Request, res: Response) => {
     try {
-      const userRepo = new UserPrismaRepository();
-      const citizenRepo = new CitizenPrismaRepository();
-      const useCase = new CreateCitizen(userRepo, citizenRepo);
-
-      const citizen = await useCase.execute(req.body);
-
-      return res.status(201).json({
-        id: citizen.id,
-        name: citizen.name,
-        cpf: citizen.cpf.getValue(),
-        phone: citizen.phone.getValue(),
-        userId: citizen.userId,
-        address: {
-          zipCode: citizen.address.zipCode,
-          street: citizen.address.street,
-          number: citizen.address.number,
-          district: citizen.address.district,
-          city: citizen.address.city,
-          state: citizen.address.state,
-        },
-      });
-    } catch (err) {
-      return res.status(400).json({ error: (err as Error).message });
+      const citizen = await this.citizenUseCases.findById(req.params.id);
+      res.json(citizen);
+    } catch (error) {
+      if (error instanceof Error) return res.status(404).json({ message: error.message });
+      throw error;
     }
-  }
+  };
+
+  update = async (req: Request, res: Response) => {
+    try {
+      const citizen = await this.citizenUseCases.update(req.params.id, req.body);
+      res.json(citizen);
+    } catch (error) {
+      if (error instanceof Error) return res.status(404).json({ message: error.message });
+      throw error;
+    }
+  };
+
+  delete = async (req: Request, res: Response) => {
+    try {
+      await this.citizenUseCases.delete(req.params.id);
+      res.status(204).send();
+    } catch (error) {
+      if (error instanceof Error) return res.status(404).json({ message: error.message });
+      throw error;
+    }
+  };
 }

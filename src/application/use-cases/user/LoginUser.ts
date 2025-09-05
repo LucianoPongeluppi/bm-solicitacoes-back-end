@@ -11,10 +11,16 @@ export class LoginUser {
 
   async execute(data: { email: string; password: string }) {
     const user = await this.userRepository.findByEmail(data.email);
-    if (!user) throw new Error("Invalid credentials");
 
-    const ok = await this.hasher.compare(data.password, user.password.getValue());
-    if (!ok) throw new Error("Invalid credentials");
+    if (!user) {
+      throw new Error("E-mail e/ou senha inválidos");
+    }
+
+    const isValid = await this.hasher.compare(data.password, user.password.getValue());
+
+    if (!isValid) {
+      throw new Error("E-mail e/ou senha inválidos");
+    }
 
     const token = jwt.sign(
       { userId: user.id, email: user.email.getValue() },

@@ -15,3 +15,5 @@ export type CreateCitizenDTO = {
     complement?: string | null;
   };
 };
+
+export interface UpdateCitizenDTO extends Partial<CreateCitizenDTO> {}
