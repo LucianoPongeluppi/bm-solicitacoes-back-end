@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { CitizenController } from "@/infra/http/express/controllers/CitizenController";
 import { validateRequest } from "@/infra/http/express/middlewares/validateRequest";
+
 import { createCitizenSchema, updateCitizenSchema } from "@/infra/http/express/routes/validations/citizen.validation";
 import { CreateCitizen } from "@/application/use-cases/citizen/CreateCitizen";
 import { FindAllCitizen } from "@/application/use-cases/citizen/FindAllCitizen";
@@ -46,3 +47,70 @@ router.put("/:id", authMiddleware, validateRequest(updateCitizenSchema), citizen
 router.delete("/:id", authMiddleware, citizenController.delete);
 
 export default router;
+
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Address:
+ *       type: object
+ *       properties:
+ *         zipCode:
+ *           type: string
+ *         state:
+ *           type: string
+ *         city:
+ *           type: string
+ *         district:
+ *           type: string
+ *         street:
+ *           type: string
+ *         number:
+ *           type: integer
+ *         complement:
+ *           type: string
+ *     Citizen:
+ *       type: object
+ *       properties:
+ *         email:
+ *           type: string
+ *         password:
+ *           type: string
+ *         name:
+ *           type: string
+ *         cpf:
+ *           type: string
+ *         phone:
+ *           type: string
+ *         address:
+ *           $ref: '#/components/schemas/Address'
+ */
+
+/**
+ * @swagger
+ * /citizens:
+ *   post:
+ *     summary: Criar novo cidadão
+ *     tags: [Citizens]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/Citizen'
+ *     responses:
+ *       201:
+ *         description: Cidadão criado com sucesso
+ *       400:
+ *         description: Dados inválidos
+ *   get:
+ *     summary: Listar todos os cidadãos
+ *     tags: [Citizens]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Lista de cidadãos
+ *       401:
+ *         description: Não autorizado
+ */

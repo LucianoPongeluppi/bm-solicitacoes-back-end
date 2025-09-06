@@ -1,7 +1,9 @@
 import express, { Express } from 'express';
 import { json } from 'body-parser';
+import swaggerUi from 'swagger-ui-express';
 
 import { env } from '@/config/env';
+import { swaggerSpec } from '@/config/swagger';
 
 import authRoutes from '@/infra/http/express/routes/authRoutes';
 import userRoutes from '@/infra/http/express/routes/userRoutes';
@@ -11,6 +13,8 @@ import { errorHandler } from './middlewares/errorHandler';
 const app: Express = express();
 
 app.use(json());
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use("/auth", authRoutes);
 app.use('/users', userRoutes);

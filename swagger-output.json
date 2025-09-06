@@ -1,0 +1,196 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "BM Solicitações API",
+    "description": "API para gerenciamento de solicitações e atendimento ao cidadão"
+  },
+  "host": "localhost:3333",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "securityDefinitions": {
+    "bearerAuth": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "Authorization",
+      "description": "Digite: Bearer &lt;seu_token&gt;"
+    }
+  },
+  "paths": {
+    "/login": {
+      "post": {
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/": {
+      "post": {
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      },
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/{id}": {
+      "get": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "put": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      },
+      "delete": {
+        "description": "",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "description": "",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Citizen": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "example": "exemplo@email.com"
+        },
+        "password": {
+          "type": "string",
+          "example": "Senha@123"
+        },
+        "name": {
+          "type": "string",
+          "example": "Nome Completo"
+        },
+        "cpf": {
+          "type": "string",
+          "example": "123.456.789-00"
+        },
+        "phone": {
+          "type": "string",
+          "example": "(11) 91111-1111"
+        },
+        "address": {
+          "$ref": "#/definitions/Address"
+        }
+      }
+    },
+    "Address": {
+      "type": "object",
+      "properties": {
+        "zipCode": {
+          "type": "string",
+          "example": "12345-678"
+        },
+        "state": {
+          "type": "string",
+          "example": "SP"
+        },
+        "city": {
+          "type": "string",
+          "example": "São Paulo"
+        },
+        "district": {
+          "type": "string",
+          "example": "Centro"
+        },
+        "street": {
+          "type": "string",
+          "example": "Rua Exemplo"
+        },
+        "number": {
+          "type": "number",
+          "example": 123
+        },
+        "complement": {
+          "type": "string",
+          "example": "Apto 1"
+        }
+      }
+    }
+  }
+}
