@@ -1,10 +1,12 @@
+import { AppError } from '@/shared/error/AppError';
+
 export class Password {
   private readonly value: string;
 
   constructor(value: string) {
     if (!Password.isStrong(value)) {
-      throw new Error(
-        'Password must be at least 8 characters, contain uppercase, lowercase, number and special character'
+      throw new AppError(
+        'Senha deve ter pelo menos 8 caracteres, conter maiúsculas, minúsculas, número e caractere especial'
       );
     }
     this.value = value;

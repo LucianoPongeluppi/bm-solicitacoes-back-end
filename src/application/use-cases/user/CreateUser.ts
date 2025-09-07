@@ -4,6 +4,7 @@ import { Password } from '@/domain/value-objects/Password';
 import { User } from '@/domain/entities/User';
 import { IUserRepository } from '@/domain/repositories/IUserRepository';
 import { PasswordHasher } from '@/application/services/PasswordHasher';
+import { AppError } from '@/shared/error/AppError';
 
 export class CreateUser {
   constructor(
@@ -18,7 +19,7 @@ export class CreateUser {
     const existing = await this.userRepository.findByEmail(email.getValue());
 
     if (existing) {
-      throw new Error('Usuário já cadastrado');
+      throw new AppError('Usuário já cadastrado');
     }
 
     const hash = await this.hasher.hash(rawPassword.getValue());

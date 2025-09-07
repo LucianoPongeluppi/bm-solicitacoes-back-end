@@ -1,6 +1,6 @@
 import jwt, { Secret, SignOptions } from 'jsonwebtoken';
-
 import { env } from '@/config/env';
+import { AppError } from '@/shared/error/AppError';
 
 type Unit = | 'Years' | 'Year'  | 'Yrs' | 'Yr' | 'Y' | 'Weeks'| 'Week'| 'W'| 'Days'| 'Day'| 'D' | 'Hours' | 'Hour' | 'Hrs' | 'Hr' | 'H' | 'Minutes' | 'Minute' | 'Mins' | 'Min' | 'M' | 'Seconds' | 'Second' | 'Secs' | 'Sec' | 's' | 'Milliseconds' | 'Millisecond' | 'Msecs' | 'Msec' | 'Ms';
 
@@ -28,7 +28,7 @@ export class JwtAuthService {
     try {
       return jwt.verify(token, this.secret) as T;
     } catch {
-      throw new Error('Invalid or expired token.');
+      throw new AppError('Token inválido ou expirado.');
     }
   }
 }

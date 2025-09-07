@@ -1,9 +1,11 @@
+import { AppError } from '@/shared/error/AppError';
+
 export class Cpf {
   private readonly value: string;
 
   constructor(value: string) {
     if (!Cpf.isValid(value)) {
-      throw new Error('Invalid CPF format');
+      throw new AppError('Invalid CPF format');
     }
     this.value = value;
   }

@@ -44,7 +44,7 @@ describe('CitizenRegistrationService', () => {
   });
 
   it('should register a new citizen successfully', async () => {
-    const hashedPassword = 'hashed_password';
+    const hashedPassword = 'StrongP@ssw0rd';
     passwordHasher.hash.mockResolvedValue(hashedPassword);
 
     const mockUser = new User(
@@ -79,7 +79,7 @@ describe('CitizenRegistrationService', () => {
     const result = await citizenRegistrationService.registerNewCitizen(
       {
         email: 'john@example.com',
-        password: 'password123',
+        password: 'StrongP@ssw0rd',
       },
       {
         name: 'John Doe',
@@ -97,7 +97,7 @@ describe('CitizenRegistrationService', () => {
     );
 
     expect(result).toEqual({ user: mockUser, citizen: mockCitizen });
-    expect(passwordHasher.hash).toHaveBeenCalledWith('password123');
+    expect(passwordHasher.hash).toHaveBeenCalledWith('StrongP@ssw0rd');
     expect(userRepository.create).toHaveBeenCalled();
     expect(citizenRepository.create).toHaveBeenCalled();
   });
@@ -110,7 +110,7 @@ describe('CitizenRegistrationService', () => {
       citizenRegistrationService.registerNewCitizen(
         {
           email: 'john@example.com',
-          password: 'password123',
+          password: 'StrongP@ssw0rd',
         },
         {
           name: 'John Doe',
@@ -130,7 +130,7 @@ describe('CitizenRegistrationService', () => {
   });
 
   it('should throw an error if citizen creation fails', async () => {
-    const hashedPassword = 'hashed_password';
+    const hashedPassword = 'StrongP@ssw0rd';
     passwordHasher.hash.mockResolvedValue(hashedPassword);
 
     const mockUser = new User(
@@ -149,7 +149,7 @@ describe('CitizenRegistrationService', () => {
       citizenRegistrationService.registerNewCitizen(
         {
           email: 'john@example.com',
-          password: 'password123',
+          password: 'StrongP@ssw0rd',
         },
         {
           name: 'John Doe',

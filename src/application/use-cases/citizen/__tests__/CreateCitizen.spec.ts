@@ -15,7 +15,7 @@ describe('CreateCitizen', () => {
   beforeEach(() => {
     citizenRegistrationService = {
       registerNewCitizen: jest.fn(),
-    } as any;
+    } as unknown as CitizenRegistrationService;
 
     createCitizen = new CreateCitizen(citizenRegistrationService);
   });
@@ -70,7 +70,6 @@ describe('CreateCitizen', () => {
       citizen: mockCitizen,
     });
 
-    
     const result = await createCitizen.execute(createCitizenDTO);
 
     expect(result).toBe(mockCitizen);

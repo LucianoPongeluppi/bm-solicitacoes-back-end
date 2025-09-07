@@ -21,6 +21,7 @@ export class UserFactory {
     hasher: PasswordHasher
   ): Promise<User> {
     const hashedPassword = await hasher.hash(rawPassword);
+
     return UserFactory.create(email, hashedPassword);
   }
 }

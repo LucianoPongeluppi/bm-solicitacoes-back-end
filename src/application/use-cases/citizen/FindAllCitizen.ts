@@ -10,4 +10,3 @@ export class FindAllCitizen {
     return this.citizenRepository.findAll();
   }
 }
-

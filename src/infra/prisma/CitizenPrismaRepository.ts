@@ -4,6 +4,7 @@ import { prisma } from '@/config/prisma';
 import { Address } from '@/domain/entities/Address';
 import { Cpf } from '@/domain/value-objects/Cpf';
 import { Phone } from '@/domain/value-objects/Phone';
+import { AppError } from '@/shared/error/AppError';
 
 export class CitizenPrismaRepository implements ICitizenRepository {
   async create(citizen: Citizen): Promise<Citizen> {
@@ -14,7 +15,7 @@ export class CitizenPrismaRepository implements ICitizenRepository {
         phone: citizen.phone.getValue(),
         userId: citizen.userId,
         address: {
-          create: { 
+          create: {
             zipCode: citizen.address.zipCode,
             street: citizen.address.street,
             number: citizen.address.number,
@@ -33,6 +34,7 @@ export class CitizenPrismaRepository implements ICitizenRepository {
 
   async findAll(): Promise<Citizen[]> {
     const citizens = await prisma.citizen.findMany({ include: { address: true } });
+
     return citizens.map(this.mapToEntity);
   }
 
@@ -41,17 +43,18 @@ export class CitizenPrismaRepository implements ICitizenRepository {
       where: { id },
       include: { address: true },
     });
+
     return citizen ? this.mapToEntity(citizen) : null;
   }
 
   async update(id: string, data: Partial<Citizen>): Promise<Citizen> {
-    const existing = await prisma.citizen.findUnique({ 
+    const existing = await prisma.citizen.findUnique({
       where: { id },
       include: { address: true }
     });
-    
-    if (!existing){ 
-      throw new Error('Cidadão não encontrado');
+
+    if (!existing) {
+      throw new AppError('Cidadão não encontrado');
     }
 
     const updateData: any = {};
@@ -83,8 +86,8 @@ export class CitizenPrismaRepository implements ICitizenRepository {
 
   async delete(id: string): Promise<void> {
     const existing = await prisma.citizen.findUnique({ where: { id } });
-    if (!existing){ 
-      throw new Error('Cidadão não encontrado');
+    if (!existing) {
+      throw new AppError('Cidadão não encontrado');
     }
 
     await prisma.citizen.delete({ where: { id } });

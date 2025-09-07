@@ -1,4 +1,3 @@
-
 import { User } from '@/domain/entities/User';
 import { IUserRepository } from '@/domain/repositories/IUserRepository';
 import { Email } from '@/domain/value-objects/Email';
@@ -28,6 +27,7 @@ export class UserPrismaRepository implements IUserRepository {
 
   async findByEmail(email: string): Promise<User | null> {
     const user = await prisma.user.findUnique({ where: { email } });
+
     return user
       ? new User(
         user.id,
@@ -41,6 +41,7 @@ export class UserPrismaRepository implements IUserRepository {
 
   async findById(id: string): Promise<User | null> {
     const user = await prisma.user.findUnique({ where: { id } });
+
     return user
       ? new User(
         user.id,

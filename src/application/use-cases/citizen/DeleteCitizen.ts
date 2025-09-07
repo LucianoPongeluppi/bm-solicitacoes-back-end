@@ -1,4 +1,5 @@
 import { ICitizenRepository } from '@/domain/repositories/ICitizenRepository';
+import { AppError } from '@/shared/error/AppError';
 
 export class DeleteCitizen {
   constructor(
@@ -9,10 +10,9 @@ export class DeleteCitizen {
     const citizen = await this.citizenRepository.findById(id);
 
     if (!citizen) {
-      throw new Error('Cidadão não encontrado');
+      throw new AppError('Cidadão não encontrado');
     }
 
     await this.citizenRepository.delete(id);
   }
 }
-
