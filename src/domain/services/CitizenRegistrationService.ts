@@ -1,10 +1,10 @@
-import { User } from "@/domain/entities/User";
-import { Citizen } from "@/domain/entities/Citizen";
-import { CitizenFactory } from "@/domain/factories/CitizenFactory";
-import { UserFactory } from "@/domain/factories/UserFactory";
-import { IUserRepository } from "@/domain/repositories/IUserRepository";
-import { ICitizenRepository } from "@/domain/repositories/ICitizenRepository";
-import { PasswordHasher } from "@/application/services/PasswordHasher";
+import { User } from '@/domain/entities/User';
+import { Citizen } from '@/domain/entities/Citizen';
+import { CitizenFactory } from '@/domain/factories/CitizenFactory';
+import { UserFactory } from '@/domain/factories/UserFactory';
+import { IUserRepository } from '@/domain/repositories/IUserRepository';
+import { ICitizenRepository } from '@/domain/repositories/ICitizenRepository';
+import { PasswordHasher } from '@/application/services/PasswordHasher';
 
 export class CitizenRegistrationService {
   constructor(

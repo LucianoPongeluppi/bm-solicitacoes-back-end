@@ -1,9 +1,9 @@
-import { Citizen } from "@/domain/entities/Citizen";
-import { ICitizenRepository } from "@/domain/repositories/ICitizenRepository";
-import { prisma } from "@/config/prisma";
-import { Address } from "@/domain/entities/Address";
-import { Cpf } from "@/domain/value-objects/Cpf";
-import { Phone } from "@/domain/value-objects/Phone";
+import { Citizen } from '@/domain/entities/Citizen';
+import { ICitizenRepository } from '@/domain/repositories/ICitizenRepository';
+import { prisma } from '@/config/prisma';
+import { Address } from '@/domain/entities/Address';
+import { Cpf } from '@/domain/value-objects/Cpf';
+import { Phone } from '@/domain/value-objects/Phone';
 
 export class CitizenPrismaRepository implements ICitizenRepository {
   async create(citizen: Citizen): Promise<Citizen> {
@@ -15,14 +15,14 @@ export class CitizenPrismaRepository implements ICitizenRepository {
         userId: citizen.userId,
         address: {
           create: { 
-          zipCode: citizen.address.zipCode,
-          street: citizen.address.street,
-          number: citizen.address.number,
-          complement: citizen.address.complement,
-          district: citizen.address.district,
-          city: citizen.address.city,
-          state: citizen.address.state,
-         },
+            zipCode: citizen.address.zipCode,
+            street: citizen.address.street,
+            number: citizen.address.number,
+            complement: citizen.address.complement,
+            district: citizen.address.district,
+            city: citizen.address.city,
+            state: citizen.address.state,
+          },
         },
       },
       include: { address: true },

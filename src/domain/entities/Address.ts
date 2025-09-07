@@ -20,7 +20,7 @@ export class Address {
   public readonly number: number;
   public readonly complement?: string | null;
 
- constructor(props: CitizenProps) {
+  constructor(props: CitizenProps) {
     this.id = props.id ?? null;
     this.zipCode = props.zipCode;
     this.state = props.state;

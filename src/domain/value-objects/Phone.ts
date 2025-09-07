@@ -3,7 +3,7 @@ export class Phone {
 
   constructor(value: string) {
     if (!Phone.isValid(value)) {
-      throw new Error("Invalid phone format. Expected format: (11) 91111-1111");
+      throw new Error('Invalid phone format. Expected format: (11) 91111-1111');
     }
     this.value = value;
   }

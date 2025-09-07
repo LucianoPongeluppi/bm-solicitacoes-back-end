@@ -1,6 +1,6 @@
-import { Cpf } from "../value-objects/Cpf";
-import { Phone } from "../value-objects/Phone";
-import { Address } from "./Address";
+import { Cpf } from '../value-objects/Cpf';
+import { Phone } from '../value-objects/Phone';
+import { Address } from './Address';
 
 type CitizenProps = {
   id?: string | null;

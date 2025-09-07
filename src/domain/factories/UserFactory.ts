@@ -1,8 +1,8 @@
-import { v4 as uuid } from "uuid";
-import { User } from "@/domain/entities/User";
-import { Email } from "@/domain/value-objects/Email";
-import { Password } from "@/domain/value-objects/Password";
-import { PasswordHasher } from "@/application/services/PasswordHasher";
+import { v4 as uuid } from 'uuid';
+import { User } from '@/domain/entities/User';
+import { Email } from '@/domain/value-objects/Email';
+import { Password } from '@/domain/value-objects/Password';
+import { PasswordHasher } from '@/application/services/PasswordHasher';
 
 export class UserFactory {
   static create(email: string, hashedPassword: string): User {

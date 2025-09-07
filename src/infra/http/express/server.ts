@@ -16,9 +16,9 @@ app.use(json());
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
-app.use("/auth", authRoutes);
+app.use('/auth', authRoutes);
 app.use('/users', userRoutes);
-app.use("/citizens", citizenRoutes);
+app.use('/citizens', citizenRoutes);
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
@@ -28,10 +28,10 @@ export const startServer = async () => {
   return new Promise<void>((resolve) => {
     app.listen(env.PORT, () => {
       console.log(`🚀 Server running on port ${env.PORT}`);
-      console.log(`http://localhost:${env.PORT}`)
+      console.log(`http://localhost:${env.PORT}`);
       resolve();
     });
   });
-}
+};
 
 export default app;

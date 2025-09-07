@@ -1,4 +1,4 @@
-import { AuditLog } from "@/domain/entities/AuditLog";
+import { AuditLog } from '@/domain/entities/AuditLog';
 
 export interface IAuditLogRepository {
   create(log: AuditLog): Promise<void>;

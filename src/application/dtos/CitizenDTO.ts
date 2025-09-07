@@ -16,4 +16,6 @@ export type CreateCitizenDTO = {
   };
 };
 
-export interface UpdateCitizenDTO extends Partial<CreateCitizenDTO> {}
+export interface UpdateCitizenDTO extends Partial<CreateCitizenDTO> {
+  id: string;
+}

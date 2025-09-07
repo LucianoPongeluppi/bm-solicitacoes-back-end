@@ -1,9 +1,9 @@
-import { v4 as uuid } from "uuid";
-import { Email } from "@/domain/value-objects/Email";
-import { Password } from "@/domain/value-objects/Password";
-import { User } from "@/domain/entities/User";
-import { IUserRepository } from "@/domain/repositories/IUserRepository";
-import { PasswordHasher } from "@/application/services/PasswordHasher";
+import { v4 as uuid } from 'uuid';
+import { Email } from '@/domain/value-objects/Email';
+import { Password } from '@/domain/value-objects/Password';
+import { User } from '@/domain/entities/User';
+import { IUserRepository } from '@/domain/repositories/IUserRepository';
+import { PasswordHasher } from '@/application/services/PasswordHasher';
 
 export class CreateUser {
   constructor(
@@ -18,7 +18,7 @@ export class CreateUser {
     const existing = await this.userRepository.findByEmail(email.getValue());
 
     if (existing) {
-      throw new Error("Usuário já cadastrado");
+      throw new Error('Usuário já cadastrado');
     }
 
     const hash = await this.hasher.hash(rawPassword.getValue());

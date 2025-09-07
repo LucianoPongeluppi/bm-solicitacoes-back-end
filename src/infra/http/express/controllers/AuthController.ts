@@ -1,10 +1,10 @@
 
-import { Request, Response } from "express";
+import { Request, Response } from 'express';
 
-import { LoginUser } from "@/application/use-cases/user/LoginUser";
+import { LoginUser } from '@/application/use-cases/user/LoginUser';
 
-import { UserPrismaRepository } from "@/infra/prisma/UserPrismaRepository";
-import { BcryptPasswordHasher } from "@/infra/security/BcryptPasswordHasher";
+import { UserPrismaRepository } from '@/infra/prisma/UserPrismaRepository';
+import { BcryptPasswordHasher } from '@/infra/security/BcryptPasswordHasher';
 
 export class AuthController {
   static async login(req: Request, res: Response) {

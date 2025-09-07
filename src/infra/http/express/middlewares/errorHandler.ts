@@ -1,5 +1,5 @@
-import { Request, Response, NextFunction } from "express";
-import { AppError } from "@/shared/error/AppError";
+import { Request, Response, NextFunction } from 'express';
+import { AppError } from '@/shared/error/AppError';
 
 export function errorHandler(
   err: Error,
@@ -16,6 +16,6 @@ export function errorHandler(
   }
 
   return res.status(500).json({
-    message: "Internal server error",
+    message: 'Internal server error',
   });
 }

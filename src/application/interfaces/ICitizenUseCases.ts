@@ -1,5 +1,5 @@
-import { Citizen } from "@/domain/entities/Citizen";
-import { CreateCitizenDTO } from "@/application/dtos/CitizenDTO";
+import { Citizen } from '@/domain/entities/Citizen';
+import { CreateCitizenDTO } from '@/application/dtos/CitizenDTO';
 
 export interface ICitizenUseCases {
   create(data: CreateCitizenDTO): Promise<Citizen>;

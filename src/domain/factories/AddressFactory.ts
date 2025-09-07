@@ -1,4 +1,4 @@
-import { Address } from "@/domain/entities/Address";
+import { Address } from '@/domain/entities/Address';
 
 export class AddressFactory {
   static create(data: {

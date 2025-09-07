@@ -1,24 +1,24 @@
-import jwt from 'jsonwebtoken';
+import jwt, { Secret, SignOptions } from 'jsonwebtoken';
 
 import { env } from '@/config/env';
 
 export class JwtAuthService {
-  private readonly secret: string;
-  private readonly expiresIn: string;
+  private readonly secret: Secret;
+  private readonly options: SignOptions;
 
-  constructor(secret = env.JWT_SECRET, expiresIn = '1h') {
+  constructor(secret: Secret = env.JWT_SECRET || 'secret', expiresIn: number | string = '1h') {
     this.secret = secret;
-    this.expiresIn = expiresIn;
+    this.options = { expiresIn };
   }
 
   generateToken(payload: object): string {
-    return jwt.sign(payload, this.secret, { expiresIn: this.expiresIn });
+    return jwt.sign(payload, this.secret, this.options);
   }
 
-  verifyToken<T = any>(token: string): T {
+  verifyToken<T = unknown>(token: string): T {
     try {
       return jwt.verify(token, this.secret) as T;
-    } catch (err) {
+    } catch {
       throw new Error('Invalid or expired token.');
     }
   }

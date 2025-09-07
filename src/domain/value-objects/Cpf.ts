@@ -3,7 +3,7 @@ export class Cpf {
 
   constructor(value: string) {
     if (!Cpf.isValid(value)) {
-      throw new Error("Invalid CPF format");
+      throw new Error('Invalid CPF format');
     }
     this.value = value;
   }
@@ -13,7 +13,7 @@ export class Cpf {
   }
 
   static isValid(cpf: string): boolean {
-    cpf = cpf.replace(/[^\d]+/g, "");
+    cpf = cpf.replace(/[^\d]+/g, '');
     if (cpf.length !== 11) return false;
 
     if (/^(\d)\1+$/.test(cpf)) return false;

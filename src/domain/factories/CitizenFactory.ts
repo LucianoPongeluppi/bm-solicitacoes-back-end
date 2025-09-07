@@ -1,10 +1,10 @@
-import { v4 as uuid } from "uuid";
+import { v4 as uuid } from 'uuid';
 
-import { Citizen } from "@/domain/entities/Citizen";
-import { Cpf } from "@/domain/value-objects/Cpf";
-import { Phone } from "@/domain/value-objects/Phone";
+import { Citizen } from '@/domain/entities/Citizen';
+import { Cpf } from '@/domain/value-objects/Cpf';
+import { Phone } from '@/domain/value-objects/Phone';
 
-import { AddressFactory } from "./AddressFactory";
+import { AddressFactory } from './AddressFactory';
 
 export class CitizenFactory {
   static create(data: {

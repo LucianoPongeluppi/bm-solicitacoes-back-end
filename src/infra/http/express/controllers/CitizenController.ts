@@ -1,6 +1,6 @@
-import { Request, Response } from "express";
-import { ICitizenUseCases } from "@/application/interfaces/ICitizenUseCases";
-import { AppError } from "@/shared/error/AppError";
+import { Request, Response } from 'express';
+import { ICitizenUseCases } from '@/application/interfaces/ICitizenUseCases';
+import { AppError } from '@/shared/error/AppError';
 
 export class CitizenController {
   constructor(private citizenUseCases: ICitizenUseCases) {}

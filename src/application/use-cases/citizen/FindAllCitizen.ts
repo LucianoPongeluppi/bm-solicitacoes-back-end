@@ -1,5 +1,5 @@
-import { Citizen } from "@/domain/entities/Citizen";
-import { ICitizenRepository } from "@/domain/repositories/ICitizenRepository";
+import { Citizen } from '@/domain/entities/Citizen';
+import { ICitizenRepository } from '@/domain/repositories/ICitizenRepository';
 
 export class FindAllCitizen {
   constructor(

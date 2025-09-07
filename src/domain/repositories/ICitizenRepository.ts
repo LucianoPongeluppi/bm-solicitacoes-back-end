@@ -1,4 +1,4 @@
-import { Citizen } from "@/domain/entities/Citizen";
+import { Citizen } from '@/domain/entities/Citizen';
 
 export interface ICitizenRepository {
   create: (citizen: Citizen) => Promise<Citizen>;

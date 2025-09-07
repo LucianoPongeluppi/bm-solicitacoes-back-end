@@ -1,10 +1,10 @@
-import { Citizen } from "@/domain/entities/Citizen";
-import { ICitizenRepository } from "@/domain/repositories/ICitizenRepository";
-import { Cpf } from "@/domain/value-objects/Cpf";
-import { Phone } from "@/domain/value-objects/Phone";
-import { Address } from "@/domain/entities/Address";
+import { Citizen } from '@/domain/entities/Citizen';
+import { ICitizenRepository } from '@/domain/repositories/ICitizenRepository';
+import { Cpf } from '@/domain/value-objects/Cpf';
+import { Phone } from '@/domain/value-objects/Phone';
+import { Address } from '@/domain/entities/Address';
 
-import { UpdateCitizenDTO } from "@/application/dtos/CitizenDTO";
+import { UpdateCitizenDTO } from '@/application/dtos/CitizenDTO';
 
 export class UpdateCitizen {
   constructor(
@@ -15,7 +15,7 @@ export class UpdateCitizen {
     const citizen = await this.citizenRepository.findById(id);
 
     if (!citizen) {
-        throw new Error('Cidadão não encontrado');
+      throw new Error('Cidadão não encontrado');
     } 
 
     const updatedCitizen = new Citizen({

@@ -1,7 +1,7 @@
-import { Request, Response } from "express";
-import { CreateUser } from "@/application/use-cases/user/CreateUser";
-import { UserPrismaRepository } from "@/infra/prisma/UserPrismaRepository";
-import { BcryptPasswordHasher } from "@/infra/security/BcryptPasswordHasher";
+import { Request, Response } from 'express';
+import { CreateUser } from '@/application/use-cases/user/CreateUser';
+import { UserPrismaRepository } from '@/infra/prisma/UserPrismaRepository';
+import { BcryptPasswordHasher } from '@/infra/security/BcryptPasswordHasher';
 
 export class UserController {
   static async create(req: Request, res: Response) {

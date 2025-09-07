@@ -4,7 +4,7 @@ export class Password {
   constructor(value: string) {
     if (!Password.isStrong(value)) {
       throw new Error(
-        "Password must be at least 8 characters, contain uppercase, lowercase, number and special character"
+        'Password must be at least 8 characters, contain uppercase, lowercase, number and special character'
       );
     }
     this.value = value;

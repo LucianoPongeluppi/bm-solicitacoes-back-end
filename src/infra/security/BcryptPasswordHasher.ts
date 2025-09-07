@@ -1,5 +1,5 @@
-import bcrypt from "bcrypt";
-import { PasswordHasher } from "@/application/services/PasswordHasher";
+import bcrypt from 'bcrypt';
+import { PasswordHasher } from '@/application/services/PasswordHasher';
 
 export class BcryptPasswordHasher implements PasswordHasher {
   constructor(private readonly rounds = 10) {}

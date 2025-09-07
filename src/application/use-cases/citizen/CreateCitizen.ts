@@ -1,6 +1,6 @@
-import { Citizen } from "@/domain/entities/Citizen";
-import { CitizenRegistrationService } from "@/domain/services/CitizenRegistrationService";
-import { CreateCitizenDTO } from "@/application/dtos/CitizenDTO";
+import { Citizen } from '@/domain/entities/Citizen';
+import { CitizenRegistrationService } from '@/domain/services/CitizenRegistrationService';
+import { CreateCitizenDTO } from '@/application/dtos/CitizenDTO';
 
 export class CreateCitizen {
   constructor(

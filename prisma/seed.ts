@@ -1,21 +1,21 @@
-import { prisma } from "@/config/prisma";
-import bcrypt from "bcrypt";
+import { prisma } from '@/config/prisma';
+import bcrypt from 'bcrypt';
 
 async function main() {
-  console.log("🌱 Seeding database...");
+  console.log('🌱 Seeding database...');
 
   const masterRole = await prisma.role.upsert({
-    where: { name: "MASTER" },
+    where: { name: 'MASTER' },
     update: {},
     create: {
-      name: "MASTER",
-      permissions: ["*"],
+      name: 'MASTER',
+      permissions: ['*'],
     },
   });
 
 
-  const email = "master@admin.com";
-  const password = "admin123";
+  const email = 'master@admin.com';
+  const password = 'admin123';
   const hashedPassword = await bcrypt.hash(password, 10);
 
   await prisma.user.upsert({

@@ -1,7 +1,7 @@
-import { randomUUID } from "crypto";
+import { randomUUID } from 'crypto';
 
-import { IAuditLogRepository } from "@/domain/repositories/IAuditLogRepository";
-import { AuditLog } from "@/domain/entities/AuditLog";
+import { IAuditLogRepository } from '@/domain/repositories/IAuditLogRepository';
+import { AuditLog } from '@/domain/entities/AuditLog';
 
 export class AuditService {
   constructor(private auditRepo: IAuditLogRepository) {}

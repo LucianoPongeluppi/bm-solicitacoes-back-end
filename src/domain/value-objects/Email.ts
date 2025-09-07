@@ -3,7 +3,7 @@ export class Email {
 
   constructor(value: string) {
     if (!/^\S+@\S+\.\S+$/.test(value)) {
-      throw new Error("Invalid email format");
+      throw new Error('Invalid email format');
     }
     this.value = value;
   }

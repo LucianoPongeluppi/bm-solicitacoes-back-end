@@ -1,18 +1,18 @@
-import { Router } from "express";
-import { CitizenController } from "@/infra/http/express/controllers/CitizenController";
-import { validateRequest } from "@/infra/http/express/middlewares/validateRequest";
+import { Router } from 'express';
+import { CitizenController } from '@/infra/http/express/controllers/CitizenController';
+import { validateRequest } from '@/infra/http/express/middlewares/validateRequest';
 
-import { createCitizenSchema, updateCitizenSchema } from "@/infra/http/express/routes/validations/citizen.validation";
-import { CreateCitizen } from "@/application/use-cases/citizen/CreateCitizen";
-import { FindAllCitizen } from "@/application/use-cases/citizen/FindAllCitizen";
-import { FindByIdCitizen } from "@/application/use-cases/citizen/FindByIdCitizen";
-import { UpdateCitizen } from "@/application/use-cases/citizen/UpdateCitizen";
-import { DeleteCitizen } from "@/application/use-cases/citizen/DeleteCitizen";
-import { CitizenRegistrationService } from "@/domain/services/CitizenRegistrationService";
-import { UserPrismaRepository } from "@/infra/prisma/UserPrismaRepository";
-import { CitizenPrismaRepository } from "@/infra/prisma/CitizenPrismaRepository";
-import { BcryptPasswordHasher } from "@/infra/security/BcryptPasswordHasher";
-import { authMiddleware } from "../middlewares/authMiddleware";
+import { createCitizenSchema, updateCitizenSchema } from '@/infra/http/express/routes/validations/citizen.validation';
+import { CreateCitizen } from '@/application/use-cases/citizen/CreateCitizen';
+import { FindAllCitizen } from '@/application/use-cases/citizen/FindAllCitizen';
+import { FindByIdCitizen } from '@/application/use-cases/citizen/FindByIdCitizen';
+import { UpdateCitizen } from '@/application/use-cases/citizen/UpdateCitizen';
+import { DeleteCitizen } from '@/application/use-cases/citizen/DeleteCitizen';
+import { CitizenRegistrationService } from '@/domain/services/CitizenRegistrationService';
+import { UserPrismaRepository } from '@/infra/prisma/UserPrismaRepository';
+import { CitizenPrismaRepository } from '@/infra/prisma/CitizenPrismaRepository';
+import { BcryptPasswordHasher } from '@/infra/security/BcryptPasswordHasher';
+import { authMiddleware } from '../middlewares/authMiddleware';
 
 const router = Router();
 
@@ -40,11 +40,11 @@ const citizenController = new CitizenController({
   delete: deleteCitizen.execute.bind(deleteCitizen),
 });
 
-router.post("/", validateRequest(createCitizenSchema), citizenController.create);
-router.get("/", authMiddleware, citizenController.findAll);
-router.get("/:id", authMiddleware, citizenController.findById);
-router.put("/:id", authMiddleware, validateRequest(updateCitizenSchema), citizenController.update);
-router.delete("/:id", authMiddleware, citizenController.delete);
+router.post('/', validateRequest(createCitizenSchema), citizenController.create);
+router.get('/', authMiddleware, citizenController.findAll);
+router.get('/:id', authMiddleware, citizenController.findById);
+router.put('/:id', authMiddleware, validateRequest(updateCitizenSchema), citizenController.update);
+router.delete('/:id', authMiddleware, citizenController.delete);
 
 export default router;
 
