@@ -8,30 +8,29 @@ abstract class User {
 
   + login()
   + changePassword()
+  + logout()
 }
 
 class Citizen {
   - name: String
   - cpf: String
   - phone: String
+  + registerSite()
+  + createRequest()
+  + updateRequestStatus()
   + recoverPassword()
-  + createOrder()
 }
 
 abstract class Admin {
   + manageUsers()
   + manageCategories()
-  + manageOrders()
-}
-
-class MasterAdmin {
-  + exportData()
+  + manageRequests()
+  + viewMap()
   + dashboardIndicators()
 }
 
 User <|-- Citizen
 User <|-- Admin
-Admin <|-- MasterAdmin
 
 class Role {
   - id: String
@@ -63,23 +62,35 @@ class Address {
 
 Citizen *-- Address
 
+class Site {
+  - id: String
+  - name: String
+  - area: double
+  - crop_type: String
+  - planted_quantity: int
+  - harvested_quantity: int
+  - workers: int
+  - created_at: DateTime
+  - updated_at: DateTime
+}
+
+Citizen "1" --> "*" Site
+
 class Category {
   - id: String
   - name: String
   - color: String
-  - average_resolution_time: Duration
   - is_active: Boolean
   - created_at: DateTime
   - updated_at: DateTime
 }
 
-class Order {
+class Request {
   - id: String
-  - status: OrderStatus
+  - status: RequestStatus
   - date: DateTime
   - coordinates: LatLng
   - description: String
-  - assigned_to: String
   - created_at: DateTime
   - updated_at: DateTime
 }
@@ -96,15 +107,15 @@ class LatLng {
   - longitude: double
 }
 
-enum OrderStatus {
+enum RequestStatus {
   Open
   InProgress
   Finished
   Canceled
 }
 
-Citizen "1" <-- "0..*" Order : created_by
-Admin "0..1" <-- "0..*" Order : managed_by
-Order --> Category
-Order *-- Image
+Site "1" <-- "0..*" Request : has
+Admin "0..1" <-- "0..*" Request : managed_by
+Request --> Category
+Request *-- Image
 @enduml

@@ -21,21 +21,20 @@ describe('CitizenRegistrationService', () => {
       create: jest.fn(),
       findByEmail: jest.fn(),
       findById: jest.fn(),
-    } as any;
+    };
 
     citizenRepository = {
       create: jest.fn(),
       findById: jest.fn(),
-      findByCpf: jest.fn(),
       update: jest.fn(),
       delete: jest.fn(),
       findAll: jest.fn(),
-    } as any;
+    };
 
     passwordHasher = {
       hash: jest.fn(),
       compare: jest.fn(),
-    } as any;
+    };
 
     citizenRegistrationService = new CitizenRegistrationService(
       userRepository,
@@ -45,7 +44,6 @@ describe('CitizenRegistrationService', () => {
   });
 
   it('should register a new citizen successfully', async () => {
-    // Arrange
     const hashedPassword = 'hashed_password';
     passwordHasher.hash.mockResolvedValue(hashedPassword);
 
