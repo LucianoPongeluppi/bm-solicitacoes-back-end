@@ -25,8 +25,7 @@ export class AuthController {
   static async refreshToken(req: Request, res: Response) {
     try {
       const repo = new UserPrismaRepository();
-      const hasher = new BcryptPasswordHasher();
-      const useCase = new RefreshToken(repo, hasher);
+      const useCase = new RefreshToken(repo);
 
       const { token, user } = await useCase.execute({
         token: req.body.token,

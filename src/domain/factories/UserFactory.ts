@@ -9,7 +9,7 @@ export class UserFactory {
     return new User(
       uuid(),
       new Email(email),
-      new Password(hashedPassword),
+      new Password(hashedPassword, false),
       new Date(),
       new Date()
     );

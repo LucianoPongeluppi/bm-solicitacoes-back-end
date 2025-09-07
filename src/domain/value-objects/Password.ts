@@ -3,8 +3,8 @@ import { AppError } from '@/shared/error/AppError';
 export class Password {
   private readonly value: string;
 
-  constructor(value: string) {
-    if (!Password.isStrong(value)) {
+  constructor(value: string, validateStrength: boolean = true) {
+    if (validateStrength && !Password.isStrong(value)) {
       throw new AppError(
         'Senha deve ter pelo menos 8 caracteres, conter maiúsculas, minúsculas, número e caractere especial'
       );

@@ -24,14 +24,14 @@ describe('CreateCitizen', () => {
     const mockUser = new User(
       'user-id',
       new Email('john@example.com'),
-      new Password('hashed_password'),
+      new Password('Strong@123'),
       new Date(),
       new Date()
     );
 
     const mockAddress = new Address({
       id: 'address-id',
-      zipCode: '12345678',
+      zipCode: '08695-430',
       state: 'SP',
       city: 'São Paulo',
       district: 'Centro',
@@ -42,21 +42,21 @@ describe('CreateCitizen', () => {
     const mockCitizen = new Citizen({
       id: 'citizen-id',
       name: 'John Doe',
-      cpf: new Cpf('12345678901'),
-      phone: new Phone('11999999999'),
+      cpf: new Cpf('832.830.480-53'),
+      phone: new Phone('(11) 99999-9999'),
       userId: mockUser.id,
       address: mockAddress
     });
 
     const createCitizenDTO = {
       email: 'john@example.com',
-      password: 'password123',
+      password: 'Strong@123',
       name: 'John Doe',
-      cpf: '12345678901',
-      phone: '11999999999',
+      cpf: '832.830.480-53',
+      phone: '(11) 99999-9999',
       userId: 'user-id',
       address: {
-        zipCode: '12345678',
+        zipCode: '08695-430',
         state: 'SP',
         city: 'São Paulo',
         district: 'Centro',
@@ -90,10 +90,10 @@ describe('CreateCitizen', () => {
   it('should throw an error if registration service fails', async () => {
     const createCitizenDTO = {
       email: 'john@example.com',
-      password: 'password123',
+      password: 'Strong@123',
       name: 'John Doe',
-      cpf: '12345678901',
-      phone: '11999999999',
+      cpf: '832.830.480-53',
+      phone: '(11) 99999-9999',
       userId: 'user-id',
       address: {
         zipCode: '12345678',

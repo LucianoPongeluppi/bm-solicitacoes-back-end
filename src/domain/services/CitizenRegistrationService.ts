@@ -5,6 +5,7 @@ import { UserFactory } from '@/domain/factories/UserFactory';
 import { IUserRepository } from '@/domain/repositories/IUserRepository';
 import { ICitizenRepository } from '@/domain/repositories/ICitizenRepository';
 import { PasswordHasher } from '@/application/services/PasswordHasher';
+import { Address } from '@/domain/entities/Address';
 
 export class CitizenRegistrationService {
   constructor(
@@ -15,7 +16,7 @@ export class CitizenRegistrationService {
 
   async registerNewCitizen(
     userData: { email: string; password: string },
-    citizenData: { name: string; cpf: string; phone: string; address: any }
+    citizenData: { name: string; cpf: string; phone: string; address: Address }
   ): Promise<{ user: User; citizen: Citizen }> {
 
     const user = await UserFactory.createWithHashedPassword(
@@ -23,18 +24,16 @@ export class CitizenRegistrationService {
       userData.password,
       this.hasher
     );
-    
+
     const savedUser = await this.userRepository.create(user);
-    
+
     const citizen = CitizenFactory.create({
       ...citizenData,
       userId: savedUser.id
     });
 
-    console.log('Created citizen entity:', citizen);
-    
     const savedCitizen = await this.citizenRepository.create(citizen);
-    
+
     return { user: savedUser, citizen: savedCitizen };
   }
 }

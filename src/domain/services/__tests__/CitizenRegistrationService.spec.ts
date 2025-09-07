@@ -56,7 +56,7 @@ describe('CitizenRegistrationService', () => {
     );
 
     const mockAddress = new Address({
-      zipCode: '12345678',
+      zipCode: '08695-430',
       state: 'SP',
       city: 'São Paulo',
       district: 'Centro',
@@ -67,8 +67,8 @@ describe('CitizenRegistrationService', () => {
     const mockCitizen = new Citizen({
       id: 'citizen-id',
       name: 'John Doe',
-      cpf: new Cpf('12345678901'),
-      phone: new Phone('11999999999'),
+      cpf: new Cpf('832.830.480-53'),
+      phone: new Phone('(11) 99999-9999'),
       userId: mockUser.id,
       address: mockAddress
     });
@@ -83,10 +83,10 @@ describe('CitizenRegistrationService', () => {
       },
       {
         name: 'John Doe',
-        cpf: '12345678901',
-        phone: '11999999999',
+        cpf: '832.830.480-53',
+        phone: '(11) 99999-9999',
         address: {
-          zipCode: '12345678',
+          zipCode: '08695-430',
           state: 'SP',
           city: 'São Paulo',
           district: 'Centro',
@@ -110,14 +110,14 @@ describe('CitizenRegistrationService', () => {
       citizenRegistrationService.registerNewCitizen(
         {
           email: 'john@example.com',
-          password: 'StrongP@ssw0rd',
+          password: 'Strong@123',
         },
         {
           name: 'John Doe',
-          cpf: '12345678901',
-          phone: '11999999999',
+          cpf: '832.830.480-53',
+          phone: '(11) 99999-9999',
           address: {
-            zipCode: '12345678',
+            zipCode: '08695-430',
             state: 'SP',
             city: 'São Paulo',
             district: 'Centro',
@@ -153,10 +153,10 @@ describe('CitizenRegistrationService', () => {
         },
         {
           name: 'John Doe',
-          cpf: '12345678901',
-          phone: '11999999999',
+          cpf: '832.830.480-53',
+          phone: '(11) 99999-9999',
           address: {
-            zipCode: '12345678',
+            zipCode: '08695-430',
             state: 'SP',
             city: 'São Paulo',
             district: 'Centro',
