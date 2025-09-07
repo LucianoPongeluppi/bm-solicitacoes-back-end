@@ -85,7 +85,7 @@ export class CitizenPrismaRepository implements ICitizenRepository {
     const existing = await prisma.citizen.findUnique({ where: { id } });
     if (!existing){ 
       throw new Error('Cidadão não encontrado');
-    };
+    }
 
     await prisma.citizen.delete({ where: { id } });
   }
