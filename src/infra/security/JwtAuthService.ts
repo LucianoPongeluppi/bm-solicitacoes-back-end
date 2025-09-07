@@ -2,11 +2,20 @@ import jwt, { Secret, SignOptions } from 'jsonwebtoken';
 
 import { env } from '@/config/env';
 
+type Unit = | 'Years' | 'Year'  | 'Yrs' | 'Yr' | 'Y' | 'Weeks'| 'Week'| 'W'| 'Days'| 'Day'| 'D' | 'Hours' | 'Hour' | 'Hrs' | 'Hr' | 'H' | 'Minutes' | 'Minute' | 'Mins' | 'Min' | 'M' | 'Seconds' | 'Second' | 'Secs' | 'Sec' | 's' | 'Milliseconds' | 'Millisecond' | 'Msecs' | 'Msec' | 'Ms';
+
+type UnitAnyCase = Unit | Uppercase<Unit> | Lowercase<Unit>;
+
+type StringValue =
+        | `${number}`
+        | `${number}${UnitAnyCase}`
+        | `${number} ${UnitAnyCase}`;
+
 export class JwtAuthService {
   private readonly secret: Secret;
   private readonly options: SignOptions;
 
-  constructor(secret: Secret = env.JWT_SECRET || 'secret', expiresIn: number | string = '1h') {
+  constructor(secret: Secret = env.JWT_SECRET || 'secret', expiresIn: number | StringValue = '1h') {
     this.secret = secret;
     this.options = { expiresIn };
   }
