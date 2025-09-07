@@ -1,5 +1,4 @@
 import { Router } from 'express';
-
 import { UserController } from '@/infra/http/express/controllers/UserController';
 import { authMiddleware } from '@/infra/http/express/middlewares/authMiddleware';
 

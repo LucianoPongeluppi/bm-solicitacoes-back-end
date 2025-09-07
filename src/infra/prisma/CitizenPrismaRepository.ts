@@ -6,6 +6,25 @@ import { Cpf } from '@/domain/value-objects/Cpf';
 import { Phone } from '@/domain/value-objects/Phone';
 import { AppError } from '@/shared/error/AppError';
 
+type PrismaCitizen = {
+  id: string;
+  name: string;
+  cpf: string;
+  phone: string;
+  userId: string;
+  address: {
+    id: string;
+    zipCode: string;
+    state: string;
+    city: string;
+    district: string;
+    street: string;
+    number: number;
+    complement: string | null;
+    citizenId: string;
+  } | null;
+};
+
 export class CitizenPrismaRepository implements ICitizenRepository {
   async create(citizen: Citizen): Promise<Citizen> {
     const created = await prisma.citizen.create({
@@ -53,35 +72,61 @@ export class CitizenPrismaRepository implements ICitizenRepository {
       include: { address: true }
     });
 
-    if (!existing) {
-      throw new AppError('Cidadão não encontrado');
+    if (!existing || !existing.address) {
+      throw new AppError('Cidadão não encontrado ou dados incompletos');
     }
 
-    const updateData: any = {};
+    type UpdateData = {
+      name?: string;
+      phone?: string;
+      address?: {
+        update: {
+          zipCode?: string;
+          street?: string;
+          number?: number;
+          complement?: string | null;
+          district?: string;
+          city?: string;
+          state?: string;
+        };
+      };
+    };
 
-    if (data.name) updateData.name = data.name;
-    if (data.phone) updateData.phone = data.phone.getValue();
+    const updateData: UpdateData = {
+      name: data.name ?? existing.name,
+      phone: data.phone ? data.phone.getValue() : existing.phone,
+    };
+
     if (data.address) {
       updateData.address = {
         update: {
-          zipCode: data.address.zipCode,
-          street: data.address.street,
-          number: data.address.number,
-          complement: data.address.complement,
-          district: data.address.district,
-          city: data.address.city,
-          state: data.address.state,
+          zipCode: data.address.zipCode ?? existing.address.zipCode,
+          street: data.address.street ?? existing.address.street,
+          number: data.address.number ?? existing.address.number,
+          complement: data.address.complement ?? existing.address.complement,
+          district: data.address.district ?? existing.address.district,
+          city: data.address.city ?? existing.address.city,
+          state: data.address.state ?? existing.address.state,
         }
       };
     }
 
-    const updated = await prisma.citizen.update({
-      where: { id },
-      data: updateData,
-      include: { address: true },
-    });
+    try {
+      const updated = await prisma.citizen.update({
+        where: { id },
+        data: updateData,
+        include: { address: true },
+      });
 
-    return this.mapToEntity(updated);
+      if (!updated || !updated.address) {
+        throw new AppError('Erro ao atualizar cidadão: dados inválidos');
+      }
+
+      return this.mapToEntity(updated);
+    } catch (error) {
+      if (error instanceof AppError) throw error;
+      throw new AppError('Erro ao atualizar cidadão. Verifique os dados informados.');
+    }
   }
 
   async delete(id: string): Promise<void> {
@@ -93,13 +138,19 @@ export class CitizenPrismaRepository implements ICitizenRepository {
     await prisma.citizen.delete({ where: { id } });
   }
 
-  private mapToEntity(citizen: any): Citizen {
+  private mapToEntity(citizen: PrismaCitizen): Citizen {
+    if (!citizen.address) {
+      throw new AppError('Cidadão sem endereço cadastrado');
+    }
+
+    const { citizenId: _citizenId, ...addressData } = citizen.address;
+
     return new Citizen({
       id: citizen.id,
       name: citizen.name,
       cpf: new Cpf(citizen.cpf),
       phone: new Phone(citizen.phone),
-      address: new Address(citizen.address),
+      address: new Address(addressData),
       userId: citizen.userId,
     });
   }

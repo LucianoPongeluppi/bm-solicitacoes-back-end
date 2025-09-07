@@ -16,6 +16,4 @@ export type CreateCitizenDTO = {
   };
 };
 
-export interface UpdateCitizenDTO extends Partial<CreateCitizenDTO> {
-  id: string;
-}
+export type UpdateCitizenDTO = Partial<Omit<CreateCitizenDTO, 'email' | 'password' | 'userId'>>;

@@ -1,24 +1,30 @@
 import jwt from 'jsonwebtoken';
 import { IUserRepository } from '@/domain/repositories/IUserRepository';
 import { User } from '@/domain/entities/User';
-
-interface JwtPayload {
-    userId: string;
-    email: string;
-    iat: number;
-    exp: number;
-}
-
+import { env } from '@/config/env';
 import { AppError } from '@/shared/error/AppError';
 
+interface JwtPayload {
+  userId: string;
+  email: string;
+  iat: number;
+  exp: number;
+}
+
+interface RefreshTokenInput {
+  token: string;
+}
+
 export class RefreshToken {
-  constructor(private userRepository: IUserRepository) { }
-  async execute(token: string): Promise<{ token: string; user: User }> {
+  constructor(private userRepository: IUserRepository) {}
+
+  async execute({ token }: RefreshTokenInput): Promise<{ token: string; user: User }> {
     try {
-      const decoded = jwt.verify(
-        token,
-        process.env.JWT_SECRET || 'secret',
-      ) as JwtPayload;
+      const decoded = jwt.verify(token, env.JWT_SECRET) as JwtPayload;
+
+      if (decoded.exp * 1000 < Date.now()) {
+        throw new AppError('Token expirado', 401);
+      }
 
       const user = await this.userRepository.findById(decoded.userId);
 
@@ -27,14 +33,20 @@ export class RefreshToken {
       }
 
       const newToken = jwt.sign(
-        { userId: user.id, email: user.email.getValue() },
-        process.env.JWT_SECRET || 'secret',
-        { expiresIn: '1h' },
+        {
+          userId: user.id,
+          email: user.email.getValue()
+        },
+        env.JWT_SECRET,
+        { expiresIn: '1h' }
       );
 
       return { token: newToken, user };
     } catch (error) {
-      throw new AppError('Token inválido ou expirado', 401);
+      if (error instanceof AppError) {
+        throw error;
+      }
+      throw new AppError('Token inválido', 401);
     }
   }
 }

@@ -1,7 +1,6 @@
 import { Router } from 'express';
 import { CitizenController } from '@/infra/http/express/controllers/CitizenController';
 import { validateRequest } from '@/infra/http/express/middlewares/validateRequest';
-
 import { createCitizenSchema, updateCitizenSchema } from '@/infra/http/express/routes/validations/citizen.validation';
 import { CreateCitizen } from '@/application/use-cases/citizen/CreateCitizen';
 import { FindAllCitizen } from '@/application/use-cases/citizen/FindAllCitizen';
@@ -33,11 +32,16 @@ const updateCitizen = new UpdateCitizen(citizenRepository);
 const deleteCitizen = new DeleteCitizen(citizenRepository);
 
 const citizenController = new CitizenController({
-  create: createCitizen.execute.bind(createCitizen),
-  findAll: findAllCitizen.execute.bind(findAllCitizen),
-  findById: findByIdCitizen.execute.bind(findByIdCitizen),
-  update: updateCitizen.execute.bind(updateCitizen),
-  delete: deleteCitizen.execute.bind(deleteCitizen),
+  create: (data) => createCitizen.execute(data),
+  findAll: () => findAllCitizen.execute(),
+  findById: (id) => findByIdCitizen.execute(id),
+  update: (id, data) => updateCitizen.execute(id, {
+    cpf: data.cpf?.getValue(),
+    name: data.name,
+    phone: data.phone?.getValue(),
+    address: data.address,
+  }),
+  delete: (id) => deleteCitizen.execute(id),
 });
 
 router.post('/', validateRequest(createCitizenSchema), citizenController.create);
