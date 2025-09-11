@@ -13,7 +13,6 @@ async function main() {
     },
   });
 
-
   const email = 'master@admin.com';
   const password = 'admin123';
   const hashedPassword = await bcrypt.hash(password, 10);
