@@ -15,6 +15,7 @@ class Citizen {
   - name: String
   - cpf: String
   - phone: String
+  - is_active: Boolean
   + registerSite()
   + createRequest()
   + updateRequestStatus()
@@ -61,20 +62,31 @@ class Address {
 }
 
 Citizen *-- Address
+Site *-- Address
 
 class Site {
   - id: String
   - name: String
-  - area: double
-  - crop_type: String
-  - planted_quantity: int
-  - harvested_quantity: int
   - workers: int
+  - area: double
   - created_at: DateTime
   - updated_at: DateTime
 }
 
 Citizen "1" --> "*" Site
+
+class Plantation {
+  - id: String
+  - area: double
+  - crop_type: String
+  - planted_quantity: int
+  - harvested_quantity: int
+  - is_active: Boolean
+  - created_at: DateTime
+  - updated_at: DateTime
+}
+
+Site "1" --> "*" Plantation
 
 class Category {
   - id: String
@@ -84,6 +96,8 @@ class Category {
   - created_at: DateTime
   - updated_at: DateTime
 }
+
+Admin "1" --> "*" Category : manages
 
 class Request {
   - id: String
@@ -115,7 +129,7 @@ enum RequestStatus {
 }
 
 Site "1" <-- "0..*" Request : has
-Admin "0..1" <-- "0..*" Request : managed_by
-Request --> Category
+Admin "1" <-- "0..*" Request : views/manages
+Request --> Category : uses
 Request *-- Image
 @enduml

@@ -1,9 +1,7 @@
 import { v4 as uuid } from 'uuid';
-
 import { Citizen } from '@/domain/entities/Citizen';
 import { Cpf } from '@/domain/value-objects/Cpf';
 import { Phone } from '@/domain/value-objects/Phone';
-
 import { AddressFactory } from './AddressFactory';
 
 export class CitizenFactory {
@@ -22,7 +20,6 @@ export class CitizenFactory {
     };
     userId: string;
   }): Citizen {
-    console.log('Creating citizen entity with data:', data.address);
     const citizen = new Citizen({
       id: uuid(),
       name: data.name,
@@ -31,7 +28,6 @@ export class CitizenFactory {
       address: AddressFactory.create(data.address),
       userId: data.userId
     });
-    console.log('Created citizen entity in factory:', citizen);
 
     return citizen;
   }

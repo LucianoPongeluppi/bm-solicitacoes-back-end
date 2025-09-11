@@ -29,14 +29,16 @@ model User {
 }
 
 model Citizen {
-  id      String   @id @default(uuid())
-  name    String
-  cpf     String   @unique
-  phone   String
-  userId  String   @unique @map("user_id")
-  user    User     @relation(fields: [userId], references: [id])
-  address Address?
-  orders  Order[]
+  id       String   @id @default(uuid())
+  name     String
+  cpf      String   @unique
+  phone    String
+  isActive Boolean  @default(true) @map("is_active")
+  userId   String   @unique @map("user_id")
+  user     User     @relation(fields: [userId], references: [id])
+  address  Address?
+  orders   Order[]
+  sites    Site[]
 
   @@map("citizens")
 }
@@ -94,6 +96,23 @@ model Address {
   @@map("addresses")
 }
 
+model Site {
+  id                String   @id @default(uuid())
+  name              String
+  area              Float
+  cropType          String   @map("crop_type")
+  plantedQuantity   Int      @map("planted_quantity")
+  harvestedQuantity Int      @map("harvested_quantity")
+  workers           Int
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+  citizenId         String   @map("citizen_id")
+  citizen           Citizen  @relation(fields: [citizenId], references: [id])
+  orders            Order[]
+
+  @@map("sites")
+}
+
 model Category {
   id        String   @id @default(uuid())
   name      String
@@ -122,6 +141,8 @@ model Order {
   admin       Admin?      @relation(fields: [adminId], references: [id])
   categoryId  String      @map("category_id")
   category    Category    @relation(fields: [categoryId], references: [id])
+  siteId      String?     @map("site_id")
+  site        Site?       @relation(fields: [siteId], references: [id])
   images      Image[]
 
   @@map("orders")

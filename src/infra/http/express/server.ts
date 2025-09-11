@@ -1,24 +1,18 @@
 import express, { Express } from 'express';
 import { json } from 'body-parser';
 import swaggerUi from 'swagger-ui-express';
-
 import { env } from '@/config/env';
 import { swaggerSpec } from '@/config/swagger';
-
-import authRoutes from '@/infra/http/express/routes/authRoutes';
-import userRoutes from '@/infra/http/express/routes/userRoutes';
-import citizenRoutes from '@/infra/http/express/routes/citizenRoutes';
 import { errorHandler } from './middlewares/errorHandler';
+import { router as routes } from './routes';
 
 const app: Express = express();
 
 app.use(json());
 
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+app.use('/api', routes);
 
-app.use('/auth', authRoutes);
-app.use('/users', userRoutes);
-app.use('/citizens', citizenRoutes);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.get('/health', (req, res) => res.json({ status: 'ok' }));
 

@@ -15,9 +15,9 @@ export const validateRequest =
         if (err instanceof ZodError) {
           const simplified = err.issues.reduce((acc, issue) => {
             acc[issue.path.join('.')] = issue.message;
+
             return acc;
           }, {} as Record<string, string>);
-
 
           return res.status(400).json({
             message: 'Validation error',

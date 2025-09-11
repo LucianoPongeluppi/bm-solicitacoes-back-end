@@ -1,6 +1,4 @@
-
 import { prisma } from '@/config/prisma';
-
 import { startServer } from '@/infra/http/express/server';
 
 async function bootstrap() {

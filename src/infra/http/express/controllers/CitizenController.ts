@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { ICitizenUseCases } from '@/application/interfaces/ICitizenUseCases';
+import { CitizenPresenter } from '@/infra/http/express/presenters/CitizenPresenter';
 import { AppError } from '@/shared/error/AppError';
 
 export class CitizenController {
@@ -8,7 +9,10 @@ export class CitizenController {
   create = async (req: Request, res: Response) => {
     try {
       const citizen = await this.citizenUseCases.create(req.body);
-      res.status(201).json(citizen);
+
+      const viewModel = CitizenPresenter.toResponse(citizen);
+
+      res.status(201).json(viewModel);
     } catch (error) {
       if (error instanceof AppError) {
         return res.status(error.statusCode).json({ message: error.message });
@@ -20,7 +24,10 @@ export class CitizenController {
   findAll = async (_: Request, res: Response) => {
     try {
       const citizens = await this.citizenUseCases.findAll();
-      res.json(citizens);
+
+      const viewModel = CitizenPresenter.toListResponse(citizens);
+
+      res.json(viewModel);
     } catch (error) {
       if (error instanceof AppError) {
         return res.status(error.statusCode).json({ message: error.message });
@@ -32,7 +39,10 @@ export class CitizenController {
   findById = async (req: Request, res: Response) => {
     try {
       const citizen = await this.citizenUseCases.findById(req.params.id);
-      res.json(citizen);
+
+      const viewModel = CitizenPresenter.toResponse(citizen);
+
+      res.json(viewModel);
     } catch (error) {
       if (error instanceof AppError) {
         return res.status(error.statusCode).json({ message: error.message });
@@ -44,7 +54,10 @@ export class CitizenController {
   update = async (req: Request, res: Response) => {
     try {
       const citizen = await this.citizenUseCases.update(req.params.id, req.body);
-      res.json(citizen);
+
+      const viewModel = CitizenPresenter.toResponse(citizen);
+
+      res.json(viewModel);
     } catch (error) {
       if (error instanceof AppError) {
         return res.status(error.statusCode).json({ message: error.message });
@@ -56,6 +69,7 @@ export class CitizenController {
   delete = async (req: Request, res: Response) => {
     try {
       await this.citizenUseCases.delete(req.params.id);
+
       res.status(204).send();
     } catch (error) {
       if (error instanceof AppError) {
