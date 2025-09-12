@@ -1,0 +1,137 @@
+import { ISiteRepository } from '@/domain/repositories/ISiteRepository';
+import { prisma } from '@/config/prisma';
+import { Address } from '@/domain/entities/Address';
+import { AppError } from '@/shared/error/AppError';
+import { Site } from '@/domain/entities/Site';
+
+type PrismaSite = {
+    address: {
+        number: number;
+        id: string;
+        citizenId: string | null;
+        zipCode: string;
+        state: string;
+        city: string;
+        district: string;
+        street: string;
+        complement: string | null;
+        siteId: string | null;
+    } | null;
+} & {
+    id: string;
+    name: string;
+    workers: number;
+    area: number;
+    citizenId: string;
+};
+
+export class SitePrismaRepository implements ISiteRepository {
+  async create(site: Site): Promise<Site> {
+    const created = await prisma.site.create({
+      data: {
+        citizenId: site.citizenId,
+        name: site.name,
+        area: site.area,
+        workers: site.workers,
+        address: {
+          create: {
+            zipCode: site.address.zipCode,
+            street: site.address.street,
+            number: site.address.number,
+            complement: site.address.complement,
+            district: site.address.district,
+            city: site.address.city,
+            state: site.address.state,
+          },
+        },
+      },
+      include: { address: true },
+    });
+
+    return this.mapToEntity(created);
+  }
+
+  async findAll(): Promise<Site[]> {
+    const sites = await prisma.site.findMany({ include: { address: true } });
+
+    return sites.map(this.mapToEntity);
+  }
+
+  async findById(id: string): Promise<Site | null> {
+    const site = await prisma.site.findUnique({
+      where: { id },
+      include: { address: true },
+    });
+
+    return site ? this.mapToEntity(site) : null;
+  }
+
+  async findByUserId(userId: string): Promise<Site[]> {
+    const sites = await prisma.site.findMany({
+      where: { citizen: { userId }
+      },
+      include: { address: true }
+    });
+
+    return sites.map(this.mapToEntity);
+  }
+
+  async update(id: string, data: Partial<Site>): Promise<Site> {
+    const existing = await prisma.site.findUnique({
+      where: { id },
+      include: { address: true }
+    });
+
+    if (!existing || !existing.address) {
+      throw new AppError('Sítio não encontrado ou dados incompletos');
+    }
+
+    const updateData = {
+      name: data.name ?? existing.name,
+      workers: data.workers ?? existing.workers,
+      area: data.area ?? existing.area,
+    };
+
+    try {
+      const updated = await prisma.site.update({
+        where: { id },
+        data: updateData,
+        include: { address: true },
+      });
+
+      if (!updated || !updated.address) {
+        throw new AppError('Erro ao atualizar cidadão: dados inválidos');
+      }
+
+      return this.mapToEntity(updated);
+    } catch (error) {
+      if (error instanceof AppError) throw error;
+      throw new AppError('Erro ao atualizar cidadão. Verifique os dados informados.');
+    }
+  }
+
+  async delete(id: string): Promise<void> {
+    const existing = await prisma.citizen.findUnique({ where: { id } });
+    if (!existing) {
+      throw new AppError('Cidadão não encontrado');
+    }
+
+    await prisma.citizen.delete({ where: { id } });
+  }
+
+  private mapToEntity(site: PrismaSite): Site {
+    if (!site.address) {
+      throw new AppError('Sítio sem endereço cadastrado');
+    }
+
+    const { citizenId: _citizenId, ...addressData } = site.address;
+
+    return new Site({
+      citizenId: site.citizenId,
+      name: site.name,
+      area: site.area,
+      workers: site.workers,
+      address: new Address(addressData),
+    });
+  }
+}

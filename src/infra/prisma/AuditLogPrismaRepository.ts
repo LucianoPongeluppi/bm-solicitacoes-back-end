@@ -1,7 +1,5 @@
-
 import { AuditLog } from '@/domain/entities/AuditLog';
 import { IAuditLogRepository } from '@/domain/repositories/IAuditLogRepository';
-
 import { prisma } from '@/config/prisma';
 
 export class AuditLogPrismaRepository implements IAuditLogRepository {

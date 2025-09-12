@@ -1,0 +1,10 @@
+import { Site } from '@/domain/entities/Site';
+
+export interface ISiteRepository {
+  create(site: Site): Promise<Site>;
+  findById(id: string): Promise<Site | null>;
+  findByUserId(userId: string): Promise<Site[]>;
+  findAll(): Promise<Site[]>;
+  update(id: string, site: Site): Promise<Site>;
+  delete(id: string): Promise<void>;
+}

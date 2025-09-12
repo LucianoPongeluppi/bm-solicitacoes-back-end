@@ -7,22 +7,25 @@ import { Phone } from '@/domain/value-objects/Phone';
 import { AppError } from '@/shared/error/AppError';
 
 type PrismaCitizen = {
-  id: string;
-  name: string;
-  cpf: string;
-  phone: string;
-  userId: string;
-  address: {
+    address: {
+        number: number;
+        citizenId: string | null;
+        id: string;
+        zipCode: string;
+        state: string;
+        city: string;
+        district: string;
+        street: string;
+        complement: string | null;
+        siteId: string | null;
+    } | null;
+} & {
+    name: string;
     id: string;
-    zipCode: string;
-    state: string;
-    city: string;
-    district: string;
-    street: string;
-    number: number;
-    complement: string | null;
-    citizenId: string;
-  } | null;
+    cpf: string;
+    phone: string;
+    isActive: boolean;
+    userId: string;
 };
 
 export class CitizenPrismaRepository implements ICitizenRepository {
