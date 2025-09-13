@@ -115,32 +115,33 @@ model Site {
   @@map("sites")
 }
 
-model PlantationType {
-  id          String       @id @default(uuid())
-  name        String       @unique @db.VarChar(100)
-  description String?      @db.VarChar(255)
-  isActive    Boolean      @default(true) @map("is_active")
-  createdAt   DateTime     @default(now()) @map("created_at")
-  updatedAt   DateTime     @updatedAt @map("updated_at")
-  plantations Plantation[]
+model CropType {
+  id               String       @id @default(uuid())
+  name             String       @unique @db.VarChar(100)
+  description      String?      @db.VarChar(255)
+  colorHexadecimal String       @map("color_hexadecimal") @db.VarChar(20)
+  isActive         Boolean      @default(true) @map("is_active")
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+  plantations      Plantation[]
 
   @@map("plantation_types")
 }
 
 model Plantation {
-  id                    String         @id @default(uuid())
-  areaInKm              Float          @map("area_in_km")
-  plantedQuantityInKg   Int            @map("planted_quantity_in_kg")
-  plantedDate           DateTime       @map("planted_date")
-  harvestedQuantityInKg Int?           @map("harvested_quantity_in_kg")
-  harvestedDate         DateTime?      @map("harvested_date")
-  isActive              Boolean        @default(true) @map("is_active")
-  createdAt             DateTime       @default(now()) @map("created_at")
-  updatedAt             DateTime       @updatedAt @map("updated_at")
-  siteId                String         @map("site_id")
-  site                  Site           @relation(fields: [siteId], references: [id])
-  plantationTypeId      String         @map("plantation_type_id")
-  plantationType        PlantationType @relation(fields: [plantationTypeId], references: [id])
+  id                    String    @id @default(uuid())
+  areaInKm              Float     @map("area_in_km")
+  plantedQuantityInKg   Int       @map("planted_quantity_in_kg")
+  plantedDate           DateTime  @map("planted_date")
+  harvestedQuantityInKg Int?      @map("harvested_quantity_in_kg")
+  harvestedDate         DateTime? @map("harvested_date")
+  isActive              Boolean   @default(true) @map("is_active")
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+  siteId                String    @map("site_id")
+  site                  Site      @relation(fields: [siteId], references: [id])
+  plantationTypeId      String    @map("plantation_type_id")
+  plantationType        CropType  @relation(fields: [plantationTypeId], references: [id])
 
   @@map("plantations")
 }
