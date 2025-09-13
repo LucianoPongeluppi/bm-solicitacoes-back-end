@@ -1,4 +1,3 @@
-import { v4 as uuid } from 'uuid';
 import { Citizen } from '@/domain/entities/Citizen';
 import { Cpf } from '@/domain/value-objects/Cpf';
 import { Phone } from '@/domain/value-objects/Phone';
@@ -21,7 +20,6 @@ export class CitizenFactory {
     userId: string;
   }): Citizen {
     const citizen = new Citizen({
-      id: uuid(),
       name: data.name,
       cpf: new Cpf(data.cpf),
       phone: new Phone(data.phone),

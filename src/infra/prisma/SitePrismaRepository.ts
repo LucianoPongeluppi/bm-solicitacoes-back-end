@@ -72,8 +72,7 @@ export class SitePrismaRepository implements ISiteRepository {
 
   async findByUserId(userId: string): Promise<Site[]> {
     const sites = await prisma.site.findMany({
-      where: { citizen: { userId }
-      },
+      where: { citizen: { userId } },
       include: { address: true }
     });
 
@@ -106,23 +105,23 @@ export class SitePrismaRepository implements ISiteRepository {
       });
 
       if (!updated || !updated.address) {
-        throw new AppError('Erro ao atualizar cidadão: dados inválidos');
+        throw new AppError('Erro ao atualizar sítio: dados inválidos');
       }
 
       return this.mapToEntity(updated);
     } catch (error) {
       if (error instanceof AppError) throw error;
-      throw new AppError('Erro ao atualizar cidadão. Verifique os dados informados.');
+      throw new AppError('Erro ao atualizar sítio. Verifique os dados informados.');
     }
   }
 
   async delete(id: string): Promise<void> {
-    const existing = await prisma.citizen.findUnique({ where: { id } });
+    const existing = await prisma.site.findUnique({ where: { id } });
     if (!existing) {
-      throw new AppError('Cidadão não encontrado');
+      throw new AppError('Sítio não encontrado');
     }
 
-    await prisma.citizen.delete({ where: { id } });
+    await prisma.site.delete({ where: { id } });
   }
 
   private mapToEntity(site: PrismaSite): Site {
