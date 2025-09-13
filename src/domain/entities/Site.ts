@@ -1,6 +1,7 @@
 import { Address } from './Address';
 
 type SiteProps = {
+  id?: string | null;
   citizenId: string;
   name: string;
   areaInKm: number;
@@ -11,6 +12,7 @@ type SiteProps = {
 };
 
 export class Site {
+  public readonly id: string | null;
   public readonly citizenId: string;
   public readonly name: string;
   public readonly areaInKm: number;
@@ -20,6 +22,7 @@ export class Site {
   public readonly address: Address;
 
   constructor(props: SiteProps) {
+    this.id = props.id ?? null;
     this.citizenId = props.citizenId;
     this.name = props.name;
     this.areaInKm = props.areaInKm;

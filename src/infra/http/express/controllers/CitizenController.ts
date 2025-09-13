@@ -36,20 +36,20 @@ export class CitizenController {
     }
   };
 
-  findById = async (req: Request, res: Response) => {
+  async findById(req: Request, res: Response): Promise<Response> {
     try {
       const citizen = await this.citizenUseCases.findById(req.params.id);
 
       const viewModel = CitizenPresenter.toResponse(citizen);
 
-      res.json(viewModel);
+      return res.json(viewModel);
     } catch (error) {
       if (error instanceof AppError) {
         return res.status(error.statusCode).json({ message: error.message });
       }
       throw error;
     }
-  };
+  }
 
   update = async (req: Request, res: Response) => {
     try {

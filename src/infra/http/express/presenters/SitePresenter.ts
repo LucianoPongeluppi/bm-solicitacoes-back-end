@@ -1,0 +1,37 @@
+import { Site } from '@/domain/entities/Site';
+
+interface SiteResponse {
+  id: string | null;
+  name: string;
+  areaInKm: number;
+  latitude: number;
+  longitude: number;
+  workers: number;
+  address: {
+    zipCode: string;
+    state: string;
+    city: string;
+    district: string;
+    street: string;
+    number: number;
+    complement?: string | null;
+  };
+}
+
+export class SitePresenter {
+  static toResponse(site: Site): SiteResponse {
+    return {
+      id: site.id,
+      name: site.name,
+      areaInKm: site.areaInKm,
+      latitude: site.latitude,
+      longitude: site.longitude,
+      workers: site.workers,
+      address: site.address
+    };
+  }
+
+  static toListResponse(sites: Site[]): SiteResponse[] {
+    return sites.map(this.toResponse);
+  }
+}

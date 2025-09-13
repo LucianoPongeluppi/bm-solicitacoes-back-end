@@ -4,6 +4,7 @@ import { DeleteSite } from '@/application/use-cases/site/DeleteSite';
 import { FindAllSites } from '@/application/use-cases/site/FindAllSites';
 import { FindByIdSite } from '@/application/use-cases/site/FindByIdSite';
 import { UpdateSite } from '@/application/use-cases/site/UpdateSite';
+import { SitePresenter } from '@/infra/http/express/presenters/SitePresenter';
 
 export class SiteController {
   constructor(
@@ -17,27 +18,35 @@ export class SiteController {
   async create(req: Request, res: Response): Promise<Response> {
     const site = await this.createSite.execute(req.body);
 
-    return res.status(201).json(site);
+    const viewModel = SitePresenter.toResponse(site);
+
+    return res.status(201).json(viewModel);
   }
 
   async findAll(req: Request, res: Response): Promise<Response> {
     const sites = await this.findAllSites.execute();
 
-    return res.json(sites);
+    const viewModel = SitePresenter.toListResponse(sites);
+
+    return res.json(viewModel);
   }
 
   async findById(req: Request, res: Response): Promise<Response> {
     const { id } = req.params;
     const site = await this.findByIdSite.execute(id);
 
-    return res.json(site);
+    const viewModel = SitePresenter.toResponse(site);
+
+    return res.json(viewModel);
   }
 
   async update(req: Request, res: Response): Promise<Response> {
     const { id } = req.params;
     const site = await this.updateSite.execute(id, req.body);
 
-    return res.json(site);
+    const viewModel = SitePresenter.toResponse(site);
+
+    return res.json(viewModel);
   }
 
   async delete(req: Request, res: Response): Promise<Response> {
