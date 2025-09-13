@@ -1,3 +1,4 @@
+import { UpdateSiteDTO } from '@/application/dtos/SiteDTO';
 import { Site } from '@/domain/entities/Site';
 import { ISiteRepository } from '@/domain/repositories/ISiteRepository';
 import { AppError } from '@/shared/error/AppError';
@@ -5,27 +6,14 @@ import { AppError } from '@/shared/error/AppError';
 export class UpdateSite {
   constructor(private siteRepository: ISiteRepository) {}
 
-  async execute(input: {
-    id: string;
-    name: string;
-    area: number;
-    cropType: string;
-    plantedQuantity: number;
-    harvestedQuantity: number;
-    workers: number;
-  }): Promise<Site> {
-    const site = await this.siteRepository.findById(input.id);
+  async execute(id: string, data: UpdateSiteDTO): Promise<Site> {
+    const site = await this.siteRepository.findById(id);
     if (!site) {
-      throw new AppError('Site not found', 404);
+      throw new AppError('Sítio não encontrado', 404);
     }
 
-    site.name = input.name;
-    site.area = input.area;
-    site.cropType = input.cropType;
-    site.plantedQuantity = input.plantedQuantity;
-    site.harvestedQuantity = input.harvestedQuantity;
-    site.workers = input.workers;
+    Object.assign(site, data);
 
-    return await this.siteRepository.update(site);
+    return await this.siteRepository.update(id, site);
   }
 }

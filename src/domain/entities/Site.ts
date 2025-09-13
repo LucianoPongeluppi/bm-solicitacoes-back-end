@@ -3,7 +3,9 @@ import { Address } from './Address';
 type SiteProps = {
   citizenId: string;
   name: string;
-  area: number;
+  areaInKm: number;
+  latitude: number;
+  longitude: number;
   workers: number;
   address: Address;
 };
@@ -11,14 +13,18 @@ type SiteProps = {
 export class Site {
   public readonly citizenId: string;
   public readonly name: string;
-  public readonly area: number;
+  public readonly areaInKm: number;
+  public readonly latitude: number;
+  public readonly longitude: number;
   public readonly workers: number;
   public readonly address: Address;
 
   constructor(props: SiteProps) {
     this.citizenId = props.citizenId;
     this.name = props.name;
-    this.area = props.area;
+    this.areaInKm = props.areaInKm;
+    this.latitude = props.latitude;
+    this.longitude = props.longitude;
     this.workers = props.workers;
     this.address = props.address;
   }

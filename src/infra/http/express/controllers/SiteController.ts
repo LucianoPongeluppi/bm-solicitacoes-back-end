@@ -35,16 +35,7 @@ export class SiteController {
 
   async update(req: Request, res: Response): Promise<Response> {
     const { id } = req.params;
-    const { name, area, cropType, plantedQuantity, harvestedQuantity, workers } = req.body;
-    const site = await this.updateSite.execute({
-      id,
-      name,
-      area,
-      cropType,
-      plantedQuantity,
-      harvestedQuantity,
-      workers
-    });
+    const site = await this.updateSite.execute(id, req.body);
 
     return res.json(site);
   }

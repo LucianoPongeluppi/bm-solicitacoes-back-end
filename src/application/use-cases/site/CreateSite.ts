@@ -9,7 +9,9 @@ export class CreateSite {
     const site = new Site({
       citizenId: data.citizenId,
       name: data.name,
-      area: data.area,
+      areaInKm: data.areaInKm,
+      latitude: data.latitude,
+      longitude: data.longitude,
       workers: data.workers,
       address: data.address
     });

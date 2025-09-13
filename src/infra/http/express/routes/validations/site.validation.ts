@@ -3,7 +3,9 @@ import { z } from 'zod';
 const createSiteSchema = z.object({
   body: z.object({
     name: z.string().min(1, 'Nome é obrigatório'),
-    area: z.number().min(0, 'Área deve ser um número positivo'),
+    areaInKm: z.number().min(0, 'Área deve ser um número positivo'),
+    latitude: z.number(),
+    longitude: z.number(),
     workers: z.number().min(0, 'Quantidade de trabalhadores deve ser um número positivo')
   })
 });
@@ -11,10 +13,9 @@ const createSiteSchema = z.object({
 const updateSiteSchema = z.object({
   body: z.object({
     name: z.string().optional(),
-    area: z.number().optional(),
-    cropType: z.string().optional(),
-    plantedQuantity: z.number().optional(),
-    harvestedQuantity: z.number().optional(),
+    areaInKm: z.number().optional(),
+    latitude: z.number().optional(),
+    longitude: z.number().optional(),
     workers: z.number().optional()
   })
 });

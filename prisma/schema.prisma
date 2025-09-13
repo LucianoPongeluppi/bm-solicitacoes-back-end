@@ -29,15 +29,14 @@ model User {
 }
 
 model Citizen {
-  id       String    @id @default(uuid())
-  name     String    @db.VarChar(100)
-  cpf      String    @unique @db.VarChar(14)
-  phone    String    @db.VarChar(20)
-  isActive Boolean   @default(true) @map("is_active")
-  userId   String    @unique @map("user_id")
-  user     User      @relation(fields: [userId], references: [id])
+  id       String   @id @default(uuid())
+  name     String   @db.VarChar(100)
+  cpf      String   @unique @db.VarChar(14)
+  phone    String   @db.VarChar(20)
+  isActive Boolean  @default(true) @map("is_active")
+  userId   String   @unique @map("user_id")
+  user     User     @relation(fields: [userId], references: [id])
   address  Address?
-  requests Request[]
   sites    Site[]
 
   @@map("citizens")
@@ -101,30 +100,47 @@ model Address {
 }
 
 model Site {
-  id         String       @id @default(uuid())
-  name       String       @db.VarChar(100)
-  workers    Int
-  area       Int
-  address    Address?
-  citizenId  String       @map("citizen_id")
-  citizen    Citizen      @relation(fields: [citizenId], references: [id])
-  Plantation Plantation[]
-  Request    Request[]
+  id          String       @id @default(uuid())
+  name        String       @db.VarChar(100)
+  workers     Int
+  areaInKm    Int          @map("area_in_km")
+  latitude    Float
+  longitude   Float
+  address     Address?
+  citizenId   String       @map("citizen_id")
+  citizen     Citizen      @relation(fields: [citizenId], references: [id])
+  plantations Plantation[]
+  requests    Request[]
 
   @@map("sites")
 }
 
+model PlantationType {
+  id          String       @id @default(uuid())
+  name        String       @unique @db.VarChar(100)
+  description String?      @db.VarChar(255)
+  isActive    Boolean      @default(true) @map("is_active")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  plantations Plantation[]
+
+  @@map("plantation_types")
+}
+
 model Plantation {
-  id                String   @id @default(uuid())
-  area              Float
-  cropType          String   @map("crop_type") @db.VarChar(50)
-  plantedQuantity   Int      @map("planted_quantity")
-  harvestedQuantity Int      @map("harvested_quantity")
-  isActive          Boolean  @default(true) @map("is_active")
-  createdAt         DateTime @default(now()) @map("created_at")
-  updatedAt         DateTime @updatedAt @map("updated_at")
-  siteId            String   @map("site_id")
-  site              Site     @relation(fields: [siteId], references: [id])
+  id                    String         @id @default(uuid())
+  areaInKm              Float          @map("area_in_km")
+  plantedQuantityInKg   Int            @map("planted_quantity_in_kg")
+  plantedDate           DateTime       @map("planted_date")
+  harvestedQuantityInKg Int?           @map("harvested_quantity_in_kg")
+  harvestedDate         DateTime?      @map("harvested_date")
+  isActive              Boolean        @default(true) @map("is_active")
+  createdAt             DateTime       @default(now()) @map("created_at")
+  updatedAt             DateTime       @updatedAt @map("updated_at")
+  siteId                String         @map("site_id")
+  site                  Site           @relation(fields: [siteId], references: [id])
+  plantationTypeId      String         @map("plantation_type_id")
+  plantationType        PlantationType @relation(fields: [plantationTypeId], references: [id])
 
   @@map("plantations")
 }
@@ -150,14 +166,10 @@ model Request {
   description String        @db.VarChar(500)
   createdAt   DateTime      @default(now()) @map("created_at")
   updatedAt   DateTime      @updatedAt @map("updated_at")
-  latitude    Float
-  longitude   Float
-  citizenId   String        @map("citizen_id")
-  citizen     Citizen       @relation(fields: [citizenId], references: [id])
+  siteId      String        @map("site_id")
+  site        Site          @relation(fields: [siteId], references: [id])
   categoryId  String        @map("category_id")
   category    Category      @relation(fields: [categoryId], references: [id])
-  siteId      String?       @map("site_id")
-  site        Site?         @relation(fields: [siteId], references: [id])
   images      Image[]
 
   @@map("requests")

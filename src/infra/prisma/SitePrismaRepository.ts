@@ -21,7 +21,9 @@ type PrismaSite = {
     id: string;
     name: string;
     workers: number;
-    area: number;
+    areaInKm: number;
+    latitude: number;
+    longitude: number;
     citizenId: string;
 };
 
@@ -31,8 +33,10 @@ export class SitePrismaRepository implements ISiteRepository {
       data: {
         citizenId: site.citizenId,
         name: site.name,
-        area: site.area,
+        areaInKm: site.areaInKm,
         workers: site.workers,
+        latitude: site.latitude,
+        longitude: site.longitude,
         address: {
           create: {
             zipCode: site.address.zipCode,
@@ -89,7 +93,9 @@ export class SitePrismaRepository implements ISiteRepository {
     const updateData = {
       name: data.name ?? existing.name,
       workers: data.workers ?? existing.workers,
-      area: data.area ?? existing.area,
+      areaInKm: data.areaInKm ?? existing.areaInKm,
+      latitude: data.latitude ?? existing.latitude,
+      longitude: data.longitude ?? existing.longitude,
     };
 
     try {
@@ -129,7 +135,9 @@ export class SitePrismaRepository implements ISiteRepository {
     return new Site({
       citizenId: site.citizenId,
       name: site.name,
-      area: site.area,
+      areaInKm: site.areaInKm,
+      latitude: site.latitude,
+      longitude: site.longitude,
       workers: site.workers,
       address: new Address(addressData),
     });
