@@ -5,18 +5,22 @@ import { FindAllSites } from '@/application/use-cases/site/FindAllSites';
 import { FindByIdSite } from '@/application/use-cases/site/FindByIdSite';
 import { UpdateSite } from '@/application/use-cases/site/UpdateSite';
 import { SitePresenter } from '@/infra/http/express/presenters/SitePresenter';
+import { FindByCitizenId } from '@/application/use-cases/site/FindSiteByCitizenId';
 
 export class SiteController {
   constructor(
     private createSite: CreateSite,
     private findAllSites: FindAllSites,
     private findByIdSite: FindByIdSite,
+    private findSitesByCitizenId: FindByCitizenId,
     private updateSite: UpdateSite,
     private deleteSite: DeleteSite
   ) {}
 
   async create(req: Request, res: Response): Promise<Response> {
+    console.log(req.body);
     const site = await this.createSite.execute(req.body);
+    console.log(site);
 
     const viewModel = SitePresenter.toResponse(site);
 
@@ -36,6 +40,15 @@ export class SiteController {
     const site = await this.findByIdSite.execute(id);
 
     const viewModel = SitePresenter.toResponse(site);
+
+    return res.json(viewModel);
+  }
+
+  async findByCitizenId(req: Request, res: Response): Promise<Response> {
+    const { citizenId } = req.params;
+    const sites = await this.findSitesByCitizenId.execute(citizenId);
+
+    const viewModel = SitePresenter.toListResponse(sites);
 
     return res.json(viewModel);
   }

@@ -8,7 +8,7 @@ export class FindByIdSite {
   async execute(id: string): Promise<Site> {
     const site = await this.siteRepository.findById(id);
     if (!site) {
-      throw new AppError('Site not found', 404);
+      throw new AppError('Sítio não encontrado', 404);
     }
 
     return site;

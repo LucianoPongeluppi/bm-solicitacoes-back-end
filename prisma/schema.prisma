@@ -140,8 +140,8 @@ model Plantation {
   updatedAt             DateTime  @updatedAt @map("updated_at")
   siteId                String    @map("site_id")
   site                  Site      @relation(fields: [siteId], references: [id])
-  plantationTypeId      String    @map("plantation_type_id")
-  plantationType        CropType  @relation(fields: [plantationTypeId], references: [id])
+  cropTypeId            String    @map("crop_type_id")
+  cropType              CropType  @relation(fields: [cropTypeId], references: [id])
 
   @@map("plantations")
 }

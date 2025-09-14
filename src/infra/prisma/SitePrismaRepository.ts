@@ -70,9 +70,9 @@ export class SitePrismaRepository implements ISiteRepository {
     return site ? this.mapToEntity(site) : null;
   }
 
-  async findByUserId(userId: string): Promise<Site[]> {
+  async findByCitizenId(citizenId: string): Promise<Site[]> {
     const sites = await prisma.site.findMany({
-      where: { citizen: { userId } },
+      where: { citizen: { id: citizenId } },
       include: { address: true }
     });
 
@@ -133,6 +133,7 @@ export class SitePrismaRepository implements ISiteRepository {
 
     return new Site({
       citizenId: site.citizenId,
+      id: site.id,
       name: site.name,
       areaInKm: site.areaInKm,
       latitude: site.latitude,
