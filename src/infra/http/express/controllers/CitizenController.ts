@@ -1,29 +1,40 @@
 import { Request, Response } from 'express';
-import { ICitizenUseCases } from '@/application/interfaces/ICitizenUseCases';
 import { CitizenPresenter } from '@/infra/http/express/presenters/CitizenPresenter';
 import { AppError } from '@/shared/error/AppError';
+import { CreateCitizen } from '@/application/use-cases/citizen/CreateCitizen';
+import { FindAllCitizen } from '@/application/use-cases/citizen/FindAllCitizen';
+import { FindByIdCitizen } from '@/application/use-cases/citizen/FindByIdCitizen';
+import { UpdateCitizen } from '@/application/use-cases/citizen/UpdateCitizen';
+import { DeleteCitizen } from '@/application/use-cases/citizen/DeleteCitizen';
 
 export class CitizenController {
-  constructor(private citizenUseCases: ICitizenUseCases) {}
+  constructor(
+      private createCitizen: CreateCitizen,
+      private findAllCitizens: FindAllCitizen,
+      private findByIdCitizen: FindByIdCitizen,
+      private updateCitizen: UpdateCitizen,
+      private deleteCitizen: DeleteCitizen
+  ) {}
 
-  create = async (req: Request, res: Response) => {
+  async create(req: Request, res: Response) {
     try {
-      const citizen = await this.citizenUseCases.create(req.body);
+      const citizen = await this.createCitizen.execute(req.body);
 
       const viewModel = CitizenPresenter.toResponse(citizen);
 
       res.status(201).json(viewModel);
     } catch (error) {
+      console.log('AAAAAAA', error);
       if (error instanceof AppError) {
         return res.status(error.statusCode).json({ message: error.message });
       }
       throw error;
     }
-  };
+  }
 
-  findAll = async (_: Request, res: Response) => {
+  async findAll(_: Request, res: Response) {
     try {
-      const citizens = await this.citizenUseCases.findAll();
+      const citizens = await this.findAllCitizens.execute();
 
       const viewModel = CitizenPresenter.toListResponse(citizens);
 
@@ -34,11 +45,11 @@ export class CitizenController {
       }
       throw error;
     }
-  };
+  }
 
   async findById(req: Request, res: Response): Promise<Response> {
     try {
-      const citizen = await this.citizenUseCases.findById(req.params.id);
+      const citizen = await this.findByIdCitizen.execute(req.params.id);
 
       const viewModel = CitizenPresenter.toResponse(citizen);
 
@@ -51,9 +62,9 @@ export class CitizenController {
     }
   }
 
-  update = async (req: Request, res: Response) => {
+  async update(req: Request, res: Response) {
     try {
-      const citizen = await this.citizenUseCases.update(req.params.id, req.body);
+      const citizen = await this.updateCitizen.execute(req.params.id, req.body);
 
       const viewModel = CitizenPresenter.toResponse(citizen);
 
@@ -64,11 +75,11 @@ export class CitizenController {
       }
       throw error;
     }
-  };
+  }
 
-  delete = async (req: Request, res: Response) => {
+  async delete(req: Request, res: Response) {
     try {
-      await this.citizenUseCases.delete(req.params.id);
+      await this.deleteCitizen.execute(req.params.id);
 
       res.status(204).send();
     } catch (error) {
@@ -77,5 +88,5 @@ export class CitizenController {
       }
       throw error;
     }
-  };
+  }
 }

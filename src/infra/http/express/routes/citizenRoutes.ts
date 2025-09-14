@@ -31,24 +31,29 @@ const findByIdCitizen = new FindByIdCitizen(citizenRepository);
 const updateCitizen = new UpdateCitizen(citizenRepository);
 const deleteCitizen = new DeleteCitizen(citizenRepository);
 
-const citizenController = new CitizenController({
-  create: (data) => createCitizen.execute(data),
-  findAll: () => findAllCitizen.execute(),
-  findById: (id) => findByIdCitizen.execute(id),
-  update: (id, data) => updateCitizen.execute(id, {
-    cpf: data.cpf?.getValue(),
-    name: data.name,
-    phone: data.phone?.getValue(),
-    address: data.address,
-  }),
-  delete: (id) => deleteCitizen.execute(id),
-});
+const citizenController = new CitizenController(
+  createCitizen,
+  findAllCitizen,
+  findByIdCitizen,
+  updateCitizen,
+  deleteCitizen
+);
 
-router.post('/', validateRequest(createCitizenSchema), citizenController.create);
-router.get('/', authMiddleware, citizenController.findAll);
-router.get('/:id', authMiddleware, citizenController.findById);
-router.put('/:id', authMiddleware, validateRequest(updateCitizenSchema), citizenController.update);
-router.delete('/:id', authMiddleware, citizenController.delete);
+router.post('/', validateRequest(createCitizenSchema), (req, res) =>
+  citizenController.create(req, res)
+);
+router.get('/', authMiddleware, (req, res) =>
+  citizenController.findAll(req, res)
+);
+router.get('/:id', authMiddleware, (req, res) =>
+  citizenController.findById(req, res)
+);
+router.put('/:id', authMiddleware, validateRequest(updateCitizenSchema), (req, res) =>
+  citizenController.update(req, res)
+);
+router.delete('/:id', authMiddleware, (req, res) =>
+  citizenController.delete(req, res)
+);
 
 export default router;
 
