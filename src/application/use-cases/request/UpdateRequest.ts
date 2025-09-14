@@ -14,7 +14,7 @@ export class UpdateRequest {
     const existingRequest = await this.requestRepository.findById(id);
 
     if (!existingRequest) {
-      throw new AppError('Request not found', 404);
+      throw new AppError('Registro de problema não encontrado', 404);
     }
 
     let category = existingRequest.category;
@@ -22,7 +22,7 @@ export class UpdateRequest {
     if (data.categoryId) {
       const foundCategory = await this.categoryRepository.findById(data.categoryId);
       if (!foundCategory) {
-        throw new AppError('Category not found', 404);
+        throw new AppError('Categoria não encontrada', 404);
       }
       category = foundCategory;
     }

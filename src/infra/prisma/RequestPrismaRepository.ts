@@ -37,7 +37,6 @@ type PrismaRequest = {
 
 export class RequestPrismaRepository implements IRequestRepository {
   async create(request: Request): Promise<Request> {
-    console.log('RequestPrismaRepository instantiated', request);
     const created = await prisma.request.create({
       data: {
         siteId: request.siteId,
@@ -88,12 +87,12 @@ export class RequestPrismaRepository implements IRequestRepository {
     return requests.map(request => this.mapToDomain(request));
   }
 
-  async findByUserId(userId: string): Promise<Request[]> {
+  async findByCitizenId(citizenId: string): Promise<Request[]> {
     const requests = await prisma.request.findMany({
       where: {
         site: {
           citizen: {
-            userId: userId
+            id: citizenId
           }
         }
       },
@@ -141,7 +140,7 @@ export class RequestPrismaRepository implements IRequestRepository {
 
   async update(request: Request): Promise<Request> {
     if (!request.id) {
-      throw new AppError('Request ID is required for update');
+      throw new AppError('ID do registro é obrigatório para atualização', 400);
     }
 
     const updated = await prisma.request.update({

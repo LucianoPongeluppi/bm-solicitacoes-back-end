@@ -8,7 +8,7 @@ export class DeleteRequest {
     const request = await this.requestRepository.findById(id);
 
     if (!request) {
-      throw new AppError('Request not found', 404);
+      throw new AppError('Registro de problema não encontrado', 404);
     }
 
     await this.requestRepository.delete(id);

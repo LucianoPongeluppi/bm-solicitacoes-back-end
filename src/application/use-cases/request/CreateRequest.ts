@@ -29,7 +29,6 @@ export class CreateRequest {
       category,
       images
     });
-    console.log('CONTROLLER CREATE REQUEST', request);
 
     return await this.requestRepository.create(request);
   }
