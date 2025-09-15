@@ -173,9 +173,6 @@ Após passar pelo middleware de autenticação, os dados do usuário ficam dispo
 ```typescript
 export function someController(req: Request, res: Response) {
   const user = (req as any).user; // TokenPayload
-  console.log(user.userId);
-  console.log(user.email);
-  console.log(user.userType);
 }
 ```
 

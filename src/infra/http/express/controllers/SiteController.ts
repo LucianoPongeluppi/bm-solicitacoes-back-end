@@ -18,9 +18,7 @@ export class SiteController {
   ) {}
 
   async create(req: Request, res: Response): Promise<Response> {
-    console.log(req.body);
     const site = await this.createSite.execute(req.body);
-    console.log(site);
 
     const viewModel = SitePresenter.toResponse(site);
 

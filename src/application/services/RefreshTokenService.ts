@@ -1,4 +1,4 @@
-import { randomBytes } from 'crypto';
+import { randomBytes, randomUUID } from 'crypto';
 import { RefreshToken } from '@/domain/entities/RefreshToken';
 import { IRefreshTokenRepository } from '@/domain/repositories/IRefreshTokenRepository';
 import { AppError } from '@/shared/error/AppError';
@@ -14,7 +14,7 @@ export class RefreshTokenService {
     expiresAt.setDate(expiresAt.getDate() + 7); // 7 days
 
     const refreshToken = new RefreshToken(
-      '',
+      randomUUID(), // Gera um UUID válido
       token,
       userId,
       expiresAt,

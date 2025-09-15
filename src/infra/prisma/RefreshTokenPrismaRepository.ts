@@ -8,7 +8,6 @@ export class RefreshTokenPrismaRepository implements IRefreshTokenRepository {
   async create(token: RefreshToken): Promise<RefreshToken> {
     const refreshToken = await this.prisma.refreshToken.create({
       data: {
-        id: token.id,
         token: token.token,
         userId: token.userId,
         expiresAt: token.expiresAt,
