@@ -9,6 +9,7 @@ import { Password } from '@/domain/value-objects/Password';
 import { Cpf } from '@/domain/value-objects/Cpf';
 import { Phone } from '@/domain/value-objects/Phone';
 import { Address } from '@/domain/entities/Address';
+import { UserType } from '@/domain/enums/UserType';
 
 describe('CitizenRegistrationService', () => {
   let citizenRegistrationService: CitizenRegistrationService;
@@ -51,6 +52,7 @@ describe('CitizenRegistrationService', () => {
       'user-id',
       new Email('john@example.com'),
       new Password(hashedPassword),
+      UserType.CITIZEN,
       new Date(),
       new Date()
     );
@@ -137,6 +139,7 @@ describe('CitizenRegistrationService', () => {
       'user-id',
       new Email('john@example.com'),
       new Password(hashedPassword),
+      UserType.CITIZEN,
       new Date(),
       new Date()
     );

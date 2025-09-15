@@ -7,6 +7,7 @@ import { Password } from '@/domain/value-objects/Password';
 import { Cpf } from '@/domain/value-objects/Cpf';
 import { Phone } from '@/domain/value-objects/Phone';
 import { Address } from '@/domain/entities/Address';
+import { UserType } from '@/domain/enums/UserType';
 
 describe('CreateCitizen', () => {
   let createCitizen: CreateCitizen;
@@ -25,6 +26,7 @@ describe('CreateCitizen', () => {
       'user-id',
       new Email('john@example.com'),
       new Password('Strong@123'),
+      UserType.CITIZEN,
       new Date(),
       new Date()
     );
