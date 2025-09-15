@@ -1,6 +1,7 @@
 import { Citizen } from '@/domain/entities/Citizen';
 import { CitizenRegistrationService } from '@/domain/services/CitizenRegistrationService';
 import { CreateCitizenDTO } from '@/application/dtos/CitizenDTO';
+import { UserType } from '@/domain/enums/UserType';
 
 export class CreateCitizen {
   constructor(
@@ -11,7 +12,8 @@ export class CreateCitizen {
     const { citizen } = await this.citizenRegistrationService.registerNewCitizen(
       {
         email: data.email,
-        password: data.password
+        password: data.password,
+        userType: UserType.CITIZEN,
       },
       {
         name: data.name,

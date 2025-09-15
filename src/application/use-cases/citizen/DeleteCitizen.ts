@@ -12,9 +12,7 @@ export class DeleteCitizen {
     if (!citizen) {
       throw new AppError('Cidadão não encontrado');
     }
-    console.log(citizen);
 
     await this.citizenRepository.delete(id);
-    console.log('fé');
   }
 }
