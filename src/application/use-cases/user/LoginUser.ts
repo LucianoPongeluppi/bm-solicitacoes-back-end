@@ -34,6 +34,10 @@ export class LoginUser {
       { expiresIn: '1h' }
     );
 
+    if (!user.id) {
+      throw new AppError('Usuário sem ID válido');
+    }
+
     const refreshToken = await this.refreshTokenService.generateRefreshToken(user.id);
 
     return {

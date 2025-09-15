@@ -18,8 +18,7 @@ export class UserController {
       return res.status(201).json({
         id: user.id,
         email: user.email.getValue(),
-        createdAt: user.createdAt,
-        updatedAt: user.updatedAt,
+        userType: user.userType,
       });
     } catch (e) {
       return res.status(400).json({ error: (e as Error).message });

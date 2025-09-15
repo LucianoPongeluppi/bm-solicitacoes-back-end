@@ -81,6 +81,7 @@ describe('CreateCitizen', () => {
       {
         email: createCitizenDTO.email,
         password: createCitizenDTO.password,
+        userType: UserType.CITIZEN,
       },
       {
         name: createCitizenDTO.name,
