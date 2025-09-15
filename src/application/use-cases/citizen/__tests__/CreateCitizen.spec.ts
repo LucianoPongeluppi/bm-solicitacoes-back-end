@@ -22,14 +22,16 @@ describe('CreateCitizen', () => {
   });
 
   it('should create a new citizen successfully', async () => {
-    const mockUser = new User(
-      'user-id',
-      new Email('john@example.com'),
-      new Password('Strong@123'),
-      UserType.CITIZEN,
-      new Date(),
-      new Date()
-    );
+    const mockUser = new User({
+      id: 'user-id',
+      email: new Email('john@example.com'),
+      password: new Password('Strong@123'),
+      userType: UserType.CITIZEN,
+    });
+
+    if (!mockUser?.id) {
+      throw new Error('User ID is missing');
+    }
 
     const mockAddress = new Address({
       id: 'address-id',
