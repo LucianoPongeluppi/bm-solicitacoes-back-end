@@ -48,14 +48,16 @@ describe('CitizenRegistrationService', () => {
     const hashedPassword = 'StrongP@ssw0rd';
     passwordHasher.hash.mockResolvedValue(hashedPassword);
 
-    const mockUser = new User(
-      'user-id',
-      new Email('john@example.com'),
-      new Password(hashedPassword),
-      UserType.CITIZEN,
-      new Date(),
-      new Date()
-    );
+    const mockUser = new User({
+      id: 'user-id',
+      email: new Email('john@example.com'),
+      password: new Password(hashedPassword),
+      userType: UserType.CITIZEN,
+    });
+
+    if (mockUser.id === null) {
+      throw new Error('User ID should not be null');
+    }
 
     const mockAddress = new Address({
       zipCode: '08695-430',
@@ -82,6 +84,7 @@ describe('CitizenRegistrationService', () => {
       {
         email: 'john@example.com',
         password: 'StrongP@ssw0rd',
+        userType: UserType.CITIZEN,
       },
       {
         name: 'John Doe',
@@ -113,6 +116,7 @@ describe('CitizenRegistrationService', () => {
         {
           email: 'john@example.com',
           password: 'Strong@123',
+          userType: UserType.CITIZEN,
         },
         {
           name: 'John Doe',
@@ -135,14 +139,12 @@ describe('CitizenRegistrationService', () => {
     const hashedPassword = 'StrongP@ssw0rd';
     passwordHasher.hash.mockResolvedValue(hashedPassword);
 
-    const mockUser = new User(
-      'user-id',
-      new Email('john@example.com'),
-      new Password(hashedPassword),
-      UserType.CITIZEN,
-      new Date(),
-      new Date()
-    );
+    const mockUser = new User({
+      id: 'user-id',
+      email: new Email('john@example.com'),
+      password: new Password(hashedPassword),
+      userType: UserType.CITIZEN,
+    });
 
     userRepository.create.mockResolvedValue(mockUser);
     const error = new Error('Failed to create citizen');
@@ -153,6 +155,7 @@ describe('CitizenRegistrationService', () => {
         {
           email: 'john@example.com',
           password: 'StrongP@ssw0rd',
+          userType: UserType.CITIZEN,
         },
         {
           name: 'John Doe',

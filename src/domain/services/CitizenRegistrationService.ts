@@ -7,6 +7,7 @@ import { ICitizenRepository } from '@/domain/repositories/ICitizenRepository';
 import { PasswordHasher } from '@/application/services/PasswordHasher';
 import { Address } from '@/domain/entities/Address';
 import { AppError } from '@/shared/error/AppError';
+import { UserType } from '../enums/UserType';
 
 export class CitizenRegistrationService {
   constructor(
@@ -16,7 +17,7 @@ export class CitizenRegistrationService {
   ) {}
 
   async registerNewCitizen(
-    userData: { email: string; password: string },
+    userData: { email: string; password: string; userType: string },
     citizenData: { name: string; cpf: string; phone: string; address: Address }
   ): Promise<{ user: User; citizen: Citizen }> {
 
@@ -29,10 +30,15 @@ export class CitizenRegistrationService {
     const user = await UserFactory.createWithHashedPassword(
       userData.email,
       userData.password,
+      UserType.CITIZEN,
       this.hasher
     );
 
     const savedUser = await this.userRepository.create(user);
+
+    if (!savedUser.id) {
+      throw new AppError('Erro ao criar usuário');
+    }
 
     const citizen = CitizenFactory.create({
       ...citizenData,

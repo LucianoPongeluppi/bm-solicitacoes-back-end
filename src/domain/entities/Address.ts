@@ -1,4 +1,3 @@
-
 type CitizenProps = {
   id?: string | null;
   zipCode: string;

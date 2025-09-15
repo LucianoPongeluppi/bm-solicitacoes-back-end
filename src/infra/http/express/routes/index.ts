@@ -9,6 +9,7 @@ import { requestRoutes } from './requestRoutes';
 import { plantationRoutes } from './plantationRoutes';
 
 const router = Router();
+console.log('fé');
 
 router.use('/auth', authRoutes);
 router.use('/categories', categoryRoutes);

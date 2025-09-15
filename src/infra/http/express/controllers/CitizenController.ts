@@ -24,7 +24,6 @@ export class CitizenController {
 
       res.status(201).json(viewModel);
     } catch (error) {
-      console.log('AAAAAAA', error);
       if (error instanceof AppError) {
         return res.status(error.statusCode).json({ message: error.message });
       }
