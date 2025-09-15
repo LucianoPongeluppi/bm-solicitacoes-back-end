@@ -1,32 +1,33 @@
 import jwt from 'jsonwebtoken';
 import { IUserRepository } from '@/domain/repositories/IUserRepository';
-import { User } from '@/domain/entities/User';
+import { RefreshTokenService } from '@/application/services/RefreshTokenService';
 import { env } from '@/config/env';
 import { AppError } from '@/shared/error/AppError';
-
-interface JwtPayload {
-  userId: string;
-  email: string;
-  iat: number;
-  exp: number;
-}
+import { UserType } from '@/domain/enums/UserType';
 
 interface RefreshTokenInput {
-  token: string;
+  refreshToken: string;
+}
+
+interface UserResponse {
+  id: string;
+  email: string;
+  userType: UserType;
 }
 
 export class RefreshToken {
-  constructor(private userRepository: IUserRepository) {}
+  constructor(
+    private userRepository: IUserRepository,
+    private refreshTokenService: RefreshTokenService
+  ) {}
 
-  async execute({ token }: RefreshTokenInput): Promise<{ token: string; user: User }> {
+  async execute({ refreshToken }: RefreshTokenInput): Promise<{ token: string; refreshToken: string; user: UserResponse }> {
     try {
-      const decoded = jwt.verify(token, env.JWT_SECRET) as JwtPayload;
+      // Validate refresh token
+      const validRefreshToken = await this.refreshTokenService.validateRefreshToken(refreshToken);
 
-      if (decoded.exp * 1000 < Date.now()) {
-        throw new AppError('Token expirado', 401);
-      }
-
-      const user = await this.userRepository.findById(decoded.userId);
+      // Get user
+      const user = await this.userRepository.findById(validRefreshToken.userId);
 
       if (!user) {
         throw new AppError('Usuário não encontrado', 404);
@@ -35,13 +36,24 @@ export class RefreshToken {
       const newToken = jwt.sign(
         {
           userId: user.id,
-          email: user.email.getValue()
+          email: user.email.getValue(),
+          userType: user.userType
         },
         env.JWT_SECRET,
         { expiresIn: '1h' }
       );
 
-      return { token: newToken, user };
+      const newRefreshToken = await this.refreshTokenService.generateRefreshToken(user.id);
+
+      return {
+        token: newToken,
+        refreshToken: newRefreshToken.token,
+        user: {
+          id: user.id,
+          email: user.email.getValue(),
+          userType: user.userType
+        }
+      };
     } catch (error) {
       if (error instanceof AppError) {
         throw error;

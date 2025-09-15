@@ -2,6 +2,7 @@ import { User } from '@/domain/entities/User';
 import { IUserRepository } from '@/domain/repositories/IUserRepository';
 import { Email } from '@/domain/value-objects/Email';
 import { Password } from '@/domain/value-objects/Password';
+import { UserType } from '@/domain/enums/UserType';
 import { prisma } from '@/config/prisma';
 
 export class UserPrismaRepository implements IUserRepository {
@@ -11,6 +12,7 @@ export class UserPrismaRepository implements IUserRepository {
         id: user.id,
         email: user.email.getValue(),
         password: user.password.getValue(),
+        userType: user.userType,
         createdAt: user.createdAt,
         updatedAt: user.updatedAt,
       },
@@ -20,6 +22,7 @@ export class UserPrismaRepository implements IUserRepository {
       created.id,
       new Email(created.email),
       new Password(created.password),
+      created.userType as UserType,
       created.createdAt,
       created.updatedAt
     );
@@ -33,6 +36,7 @@ export class UserPrismaRepository implements IUserRepository {
         user.id,
         new Email(user.email),
         new Password(user.password),
+        user.userType as UserType,
         user.createdAt,
         user.updatedAt
       )
@@ -47,6 +51,7 @@ export class UserPrismaRepository implements IUserRepository {
         user.id,
         new Email(user.email),
         new Password(user.password),
+        user.userType as UserType,
         user.createdAt,
         user.updatedAt
       )

@@ -1,12 +1,14 @@
 import jwt from 'jsonwebtoken';
 import { IUserRepository } from '@/domain/repositories/IUserRepository';
 import { PasswordHasher } from '@/application/services/PasswordHasher';
+import { RefreshTokenService } from '@/application/services/RefreshTokenService';
 import { AppError } from '@/shared/error/AppError';
 
 export class LoginUser {
   constructor(
     private userRepository: IUserRepository,
-    private hasher: PasswordHasher
+    private hasher: PasswordHasher,
+    private refreshTokenService: RefreshTokenService
   ) {}
 
   async execute(data: { email: string; password: string }) {
@@ -23,11 +25,25 @@ export class LoginUser {
     }
 
     const token = jwt.sign(
-      { userId: user.id, email: user.email.getValue() },
+      {
+        userId: user.id,
+        email: user.email.getValue(),
+        userType: user.userType
+      },
       process.env.JWT_SECRET || 'secret',
       { expiresIn: '1h' }
     );
 
-    return { token, user };
+    const refreshToken = await this.refreshTokenService.generateRefreshToken(user.id);
+
+    return {
+      token,
+      refreshToken: refreshToken.token,
+      user: {
+        id: user.id,
+        email: user.email.getValue(),
+        userType: user.userType
+      }
+    };
   }
 }
