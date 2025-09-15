@@ -78,13 +78,13 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-yarn-
 
-      # Instalar as dependências NPM/Yarn
-      - name: Install dependencies
-        run: yarn
+      # # Instalar as dependências NPM/Yarn
+      # - name: Install dependencies
+      #   run: yarn
 
-      # Executar a build
-      - name: Run Build
-        run: yarn build
+      # # Executar a build
+      # - name: Run Build
+      #   run: yarn build
 
       #Executar os testes
       # - name: Run Tests
@@ -99,7 +99,7 @@ jobs:
           port: 22
           key: ${{ secrets.SSH_KEY }}
           source: ".,!node_modules"
-          target:  "~/apps/estuda-backend"
+          target:  "~/apps/sparkz-backend"
 
       # Executar yarn no digital ocean
       - name: Run production scripts
@@ -110,6 +110,6 @@ jobs:
           port: 22
           key: ${{ secrets.SSH_KEY }}
           script:  |
-            cd ~/apps/estuda-backend
+            cd ~/apps/sparkz-backend
             yarn
-            pm2 restart estuda-api
+            pm2 restart sparkz-api
