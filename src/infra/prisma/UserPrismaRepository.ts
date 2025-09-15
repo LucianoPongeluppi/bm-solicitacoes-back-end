@@ -9,37 +9,31 @@ export class UserPrismaRepository implements IUserRepository {
   async create(user: User): Promise<User> {
     const created = await prisma.user.create({
       data: {
-        id: user.id,
+        id: user.id || undefined,
         email: user.email.getValue(),
         password: user.password.getValue(),
         userType: user.userType,
-        createdAt: user.createdAt,
-        updatedAt: user.updatedAt,
       },
     });
 
-    return new User(
-      created.id,
-      new Email(created.email),
-      new Password(created.password),
-      created.userType as UserType,
-      created.createdAt,
-      created.updatedAt
-    );
+    return new User({
+      id: created.id,
+      email: new Email(created.email),
+      password: new Password(created.password),
+      userType: created.userType as UserType
+    });
   }
 
   async findByEmail(email: string): Promise<User | null> {
     const user = await prisma.user.findUnique({ where: { email } });
 
     return user
-      ? new User(
-        user.id,
-        new Email(user.email),
-        new Password(user.password),
-        user.userType as UserType,
-        user.createdAt,
-        user.updatedAt
-      )
+      ? new User({
+        id: user.id,
+        email: new Email(user.email),
+        password: new Password(user.password),
+        userType: user.userType as UserType
+      })
       : null;
   }
 
@@ -47,14 +41,12 @@ export class UserPrismaRepository implements IUserRepository {
     const user = await prisma.user.findUnique({ where: { id } });
 
     return user
-      ? new User(
-        user.id,
-        new Email(user.email),
-        new Password(user.password),
-        user.userType as UserType,
-        user.createdAt,
-        user.updatedAt
-      )
+      ? new User({
+        id: user.id,
+        email: new Email(user.email),
+        password: new Password(user.password),
+        userType: user.userType as UserType
+      })
       : null;
   }
 }

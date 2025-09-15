@@ -5,6 +5,7 @@ import { User } from '@/domain/entities/User';
 import { IUserRepository } from '@/domain/repositories/IUserRepository';
 import { PasswordHasher } from '@/application/services/PasswordHasher';
 import { AppError } from '@/shared/error/AppError';
+import { UserType } from '@/domain/enums/UserType';
 
 export class CreateUser {
   constructor(
@@ -25,7 +26,12 @@ export class CreateUser {
     const hash = await this.hasher.hash(rawPassword.getValue());
     const hashed = new Password(hash);
 
-    const user = new User(uuid(), email, hashed, new Date(), new Date());
+    const user = new User({
+      id: uuid(),
+      email: email,
+      password: hashed,
+      userType: UserType.MASTER
+    });
 
     return this.userRepository.create(user);
   }

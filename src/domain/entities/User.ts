@@ -2,7 +2,7 @@ import { Email } from '@/domain/value-objects/Email';
 import { Password } from '@/domain/value-objects/Password';
 import { UserType } from '@/domain/enums/UserType';
 
-type SiteProps = {
+type UserProps = {
   id?: string | null;
   email: Email;
   password: Password;
@@ -15,7 +15,7 @@ export class User {
   public readonly password: Password;
   public readonly userType: UserType;
 
-  constructor(props: SiteProps) {
+  constructor(props: UserProps) {
     this.id = props.id ?? null;
     this.email = props.email;
     this.password = props.password;
