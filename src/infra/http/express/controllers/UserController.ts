@@ -31,7 +31,7 @@ export class UserController {
     try {
       const user = (req as any).user;
 
-      if (!user || !user.id) {
+      if (!user || !user.userId) {
         return res.status(401).json({ error: 'Usuário não autenticado' });
       }
 
@@ -39,7 +39,7 @@ export class UserController {
       const citizenRepo = new CitizenPrismaRepository();
       const useCase = new GetUserWithCitizen(userRepo, citizenRepo);
 
-      const result = await useCase.execute(user.id);
+      const result = await useCase.execute(user.userId);
 
       return res.json({
         user: {
