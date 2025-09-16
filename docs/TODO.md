@@ -1,15 +1,17 @@
 # Lista de Tarefas
 
 ## 📋 Pendentes
-- [ ] Adicionar refreshToken na autenticação
-- [ ] Adicionar presenter na autenticação
-- [ ] Verificar tipo de usuário por token (Master ou Citizen)
 - [ ] Criar end point "user/me" (que retorna todas as informações do usuário logado)
 - [ ] Implementar testes unitários para Requests e Plantations
 - [ ] Implementar testes unitários para Categories e CropTypes
 - [ ] Adicionar validações nos endpoints
 - [ ] Completar use cases de Plantation (FindById, Update, Delete)
 - [ ] Criar documentação do projeto
+- [ ] Soft delete de usuário
+- [ ] Adicionar service de salvar imagem (Brevo)
+- [ ] Adicionar provider de enviar e-mail de recuperação de senha (cloudnary)
+- [ ] Retornar entidade Site na Request
+- [ ] Ajustar rotas para receber query params ao invés de path params
 
 ## ✅ Concluídas
 - [x] Criar entidades, repositórios, DTOs e use cases
@@ -19,6 +21,8 @@
 - [x] Implementar CRUD básico de Plantations
 - [x] Implementar CRUD básico de CropTypes
 - [x] Implementar CRUD básico de Categories
+- [x] Adicionar refreshToken na autenticação
+- [x] Verificar tipo de usuário por token (Master ou Citizen)
 
 ## 🚀 Próximos Passos
 - [ ] Revisar código/testar fluxo completo

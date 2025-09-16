@@ -69,6 +69,15 @@ export class CitizenPrismaRepository implements ICitizenRepository {
     return citizen ? this.mapToEntity(citizen) : null;
   }
 
+  async findByUserId(userId: string): Promise<Citizen | null> {
+    const citizen = await prisma.citizen.findUnique({
+      where: { userId },
+      include: { address: true },
+    });
+
+    return citizen ? this.mapToEntity(citizen) : null;
+  }
+
   async update(id: string, data: Partial<Citizen>): Promise<Citizen> {
     const existing = await prisma.citizen.findUnique({
       where: { id },

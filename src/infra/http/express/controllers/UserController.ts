@@ -1,6 +1,8 @@
 import { Request, Response } from 'express';
 import { CreateUser } from '@/application/use-cases/user/CreateUser';
+import { GetUserWithCitizen } from '@/application/use-cases/user/GetUserWithCitizen';
 import { UserPrismaRepository } from '@/infra/prisma/UserPrismaRepository';
+import { CitizenPrismaRepository } from '@/infra/prisma/CitizenPrismaRepository';
 import { BcryptPasswordHasher } from '@/infra/security/BcryptPasswordHasher';
 
 export class UserController {
@@ -22,6 +24,48 @@ export class UserController {
       });
     } catch (e) {
       return res.status(400).json({ error: (e as Error).message });
+    }
+  }
+
+  static async getMe(req: Request, res: Response) {
+    try {
+      const user = (req as any).user;
+
+      if (!user || !user.id) {
+        return res.status(401).json({ error: 'Usuário não autenticado' });
+      }
+
+      const userRepo = new UserPrismaRepository();
+      const citizenRepo = new CitizenPrismaRepository();
+      const useCase = new GetUserWithCitizen(userRepo, citizenRepo);
+
+      const result = await useCase.execute(user.id);
+
+      return res.json({
+        user: {
+          id: result.user.id,
+          email: result.user.email.getValue(),
+          userType: result.user.userType,
+        },
+        citizen: result.citizen ? {
+          id: result.citizen.id,
+          name: result.citizen.name,
+          cpf: result.citizen.cpf.getValue(),
+          phone: result.citizen.phone.getValue(),
+          address: {
+            id: result.citizen.address.id,
+            zipCode: result.citizen.address.zipCode,
+            street: result.citizen.address.street,
+            number: result.citizen.address.number,
+            complement: result.citizen.address.complement,
+            district: result.citizen.address.district,
+            city: result.citizen.address.city,
+            state: result.citizen.address.state,
+          }
+        } : null
+      });
+    } catch (e) {
+      return res.status(500).json({ error: (e as Error).message });
     }
   }
 }
