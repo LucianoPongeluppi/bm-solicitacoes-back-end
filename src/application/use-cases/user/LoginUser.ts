@@ -15,6 +15,7 @@ export class LoginUser {
     const user = await this.userRepository.findByEmail(data.email);
 
     if (!user) {
+      console.log(new AppError('E-mail e/ou senha inválidos', 401));
       throw new AppError('E-mail e/ou senha inválidos');
     }
 

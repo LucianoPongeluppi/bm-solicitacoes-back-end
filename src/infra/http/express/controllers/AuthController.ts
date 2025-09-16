@@ -9,57 +9,45 @@ import { prisma } from '@/config/prisma';
 
 export class AuthController {
   static async login(req: Request, res: Response) {
-    try {
-      const userRepo = new UserPrismaRepository();
-      const refreshTokenRepo = new RefreshTokenPrismaRepository(prisma);
-      const hasher = new BcryptPasswordHasher();
-      const refreshTokenService = new RefreshTokenService(refreshTokenRepo);
+    const userRepo = new UserPrismaRepository();
+    const refreshTokenRepo = new RefreshTokenPrismaRepository(prisma);
+    const hasher = new BcryptPasswordHasher();
+    const refreshTokenService = new RefreshTokenService(refreshTokenRepo);
 
-      const useCase = new LoginUser(userRepo, hasher, refreshTokenService);
+    const useCase = new LoginUser(userRepo, hasher, refreshTokenService);
 
-      const result = await useCase.execute({
-        email: req.body.email,
-        password: req.body.password,
-      });
+    const result = await useCase.execute({
+      email: req.body.email,
+      password: req.body.password,
+    });
 
-      return res.json(result);
-    } catch (err) {
-      return res.status(401).json({ error: (err as Error).message });
-    }
+    return res.json(result);
   }
 
   static async refreshToken(req: Request, res: Response) {
-    try {
-      const userRepo = new UserPrismaRepository();
-      const refreshTokenRepo = new RefreshTokenPrismaRepository(prisma);
-      const refreshTokenService = new RefreshTokenService(refreshTokenRepo);
+    const userRepo = new UserPrismaRepository();
+    const refreshTokenRepo = new RefreshTokenPrismaRepository(prisma);
+    const refreshTokenService = new RefreshTokenService(refreshTokenRepo);
 
-      const useCase = new RefreshToken(userRepo, refreshTokenService);
+    const useCase = new RefreshToken(userRepo, refreshTokenService);
 
-      const result = await useCase.execute({
-        refreshToken: req.body.refreshToken,
-      });
+    const result = await useCase.execute({
+      refreshToken: req.body.refreshToken,
+    });
 
-      return res.json(result);
-    } catch (err) {
-      return res.status(401).json({ error: (err as Error).message });
-    }
+    return res.json(result);
   }
 
   static async logout(req: Request, res: Response) {
-    try {
-      const refreshTokenRepo = new RefreshTokenPrismaRepository(prisma);
-      const refreshTokenService = new RefreshTokenService(refreshTokenRepo);
+    const refreshTokenRepo = new RefreshTokenPrismaRepository(prisma);
+    const refreshTokenService = new RefreshTokenService(refreshTokenRepo);
 
-      const { refreshToken } = req.body;
+    const { refreshToken } = req.body;
 
-      if (refreshToken) {
-        await refreshTokenService.revokeRefreshToken(refreshToken);
-      }
-
-      return res.json({ message: 'Logout realizado com sucesso' });
-    } catch (err) {
-      return res.status(500).json({ error: (err as Error).message });
+    if (refreshToken) {
+      await refreshTokenService.revokeRefreshToken(refreshToken);
     }
+
+    return res.json({ message: 'Logout realizado com sucesso' });
   }
 }

@@ -7,65 +7,57 @@ import { BcryptPasswordHasher } from '@/infra/security/BcryptPasswordHasher';
 
 export class UserController {
   static async create(req: Request, res: Response) {
-    try {
-      const repo = new UserPrismaRepository();
-      const hasher = new BcryptPasswordHasher();
-      const useCase = new CreateUser(repo, hasher);
+    const repo = new UserPrismaRepository();
+    const hasher = new BcryptPasswordHasher();
+    const useCase = new CreateUser(repo, hasher);
 
-      const user = await useCase.execute({
-        email: req.body.email,
-        password: req.body.password,
-      });
+    const user = await useCase.execute({
+      email: req.body.email,
+      password: req.body.password,
+    });
 
-      return res.status(201).json({
-        id: user.id,
-        email: user.email.getValue(),
-        userType: user.userType,
-      });
-    } catch (e) {
-      return res.status(400).json({ error: (e as Error).message });
-    }
+    return res.status(201).json({
+      id: user.id,
+      email: user.email.getValue(),
+      userType: user.userType,
+    });
   }
 
   static async getMe(req: Request, res: Response) {
-    try {
-      const user = (req as any).user;
+    const user = (req as any).user;
 
-      if (!user || !user.userId) {
-        return res.status(401).json({ error: 'Usuário não autenticado' });
-      }
-
-      const userRepo = new UserPrismaRepository();
-      const citizenRepo = new CitizenPrismaRepository();
-      const useCase = new GetUserWithCitizen(userRepo, citizenRepo);
-
-      const result = await useCase.execute(user.userId);
-
-      return res.json({
-        user: {
-          id: result.user.id,
-          email: result.user.email.getValue(),
-          userType: result.user.userType,
-        },
-        citizen: result.citizen ? {
-          id: result.citizen.id,
-          name: result.citizen.name,
-          cpf: result.citizen.cpf.getValue(),
-          phone: result.citizen.phone.getValue(),
-          address: {
-            id: result.citizen.address.id,
-            zipCode: result.citizen.address.zipCode,
-            street: result.citizen.address.street,
-            number: result.citizen.address.number,
-            complement: result.citizen.address.complement,
-            district: result.citizen.address.district,
-            city: result.citizen.address.city,
-            state: result.citizen.address.state,
-          }
-        } : null
-      });
-    } catch (e) {
-      return res.status(500).json({ error: (e as Error).message });
+    if (!user || !user.userId) {
+      return res.status(401).json({ error: 'Usuário não autenticado' });
     }
+
+    const userRepo = new UserPrismaRepository();
+    const citizenRepo = new CitizenPrismaRepository();
+    const useCase = new GetUserWithCitizen(userRepo, citizenRepo);
+
+    const result = await useCase.execute(user.userId);
+
+    return res.json({
+      user: {
+        id: result.user.id,
+        email: result.user.email.getValue(),
+        userType: result.user.userType,
+      },
+      citizen: result.citizen ? {
+        id: result.citizen.id,
+        name: result.citizen.name,
+        cpf: result.citizen.cpf.getValue(),
+        phone: result.citizen.phone.getValue(),
+        address: {
+          id: result.citizen.address.id,
+          zipCode: result.citizen.address.zipCode,
+          street: result.citizen.address.street,
+          number: result.citizen.address.number,
+          complement: result.citizen.address.complement,
+          district: result.citizen.address.district,
+          city: result.citizen.address.city,
+          state: result.citizen.address.state,
+        }
+      } : null
+    });
   }
 }

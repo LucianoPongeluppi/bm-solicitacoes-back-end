@@ -1,6 +1,5 @@
 import { Request, Response } from 'express';
 import { CitizenPresenter } from '@/infra/http/express/presenters/CitizenPresenter';
-import { AppError } from '@/shared/error/AppError';
 import { CreateCitizen } from '@/application/use-cases/citizen/CreateCitizen';
 import { FindAllCitizen } from '@/application/use-cases/citizen/FindAllCitizen';
 import { FindByIdCitizen } from '@/application/use-cases/citizen/FindByIdCitizen';
@@ -17,75 +16,40 @@ export class CitizenController {
   ) {}
 
   async create(req: Request, res: Response) {
-    try {
-      const citizen = await this.createCitizen.execute(req.body);
+    const citizen = await this.createCitizen.execute(req.body);
 
-      const viewModel = CitizenPresenter.toResponse(citizen);
+    const viewModel = CitizenPresenter.toResponse(citizen);
 
-      res.status(201).json(viewModel);
-    } catch (error) {
-      if (error instanceof AppError) {
-        return res.status(error.statusCode).json({ message: error.message });
-      }
-      throw error;
-    }
+    res.status(201).json(viewModel);
   }
 
   async findAll(_: Request, res: Response) {
-    try {
-      const citizens = await this.findAllCitizens.execute();
+    const citizens = await this.findAllCitizens.execute();
 
-      const viewModel = CitizenPresenter.toListResponse(citizens);
+    const viewModel = CitizenPresenter.toListResponse(citizens);
 
-      res.json(viewModel);
-    } catch (error) {
-      if (error instanceof AppError) {
-        return res.status(error.statusCode).json({ message: error.message });
-      }
-      throw error;
-    }
+    res.json(viewModel);
   }
 
   async findById(req: Request, res: Response): Promise<Response> {
-    try {
-      const citizen = await this.findByIdCitizen.execute(req.params.id);
+    const citizen = await this.findByIdCitizen.execute(req.params.id);
 
-      const viewModel = CitizenPresenter.toResponse(citizen);
+    const viewModel = CitizenPresenter.toResponse(citizen);
 
-      return res.json(viewModel);
-    } catch (error) {
-      if (error instanceof AppError) {
-        return res.status(error.statusCode).json({ message: error.message });
-      }
-      throw error;
-    }
+    return res.json(viewModel);
   }
 
   async update(req: Request, res: Response) {
-    try {
-      const citizen = await this.updateCitizen.execute(req.params.id, req.body);
+    const citizen = await this.updateCitizen.execute(req.params.id, req.body);
 
-      const viewModel = CitizenPresenter.toResponse(citizen);
+    const viewModel = CitizenPresenter.toResponse(citizen);
 
-      res.json(viewModel);
-    } catch (error) {
-      if (error instanceof AppError) {
-        return res.status(error.statusCode).json({ message: error.message });
-      }
-      throw error;
-    }
+    res.json(viewModel);
   }
 
   async delete(req: Request, res: Response) {
-    try {
-      await this.deleteCitizen.execute(req.params.id);
+    await this.deleteCitizen.execute(req.params.id);
 
-      res.status(204).send();
-    } catch (error) {
-      if (error instanceof AppError) {
-        return res.status(error.statusCode).json({ message: error.message });
-      }
-      throw error;
-    }
+    res.status(204).send();
   }
 }
