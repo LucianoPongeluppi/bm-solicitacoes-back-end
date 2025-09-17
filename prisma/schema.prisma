@@ -23,6 +23,7 @@ model User {
   email         String         @unique @db.VarChar(150)
   password      String         @db.VarChar(255)
   userType      UserType       @default(CITIZEN) @map("user_type")
+  deletedAt     DateTime?      @map("deleted_at")
   createdAt     DateTime       @default(now()) @map("created_at")
   updatedAt     DateTime       @updatedAt @map("updated_at")
   roles         UserRole[]

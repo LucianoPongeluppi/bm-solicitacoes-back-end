@@ -1,6 +1,8 @@
 import { Request, Response } from 'express';
 import { CreateUser } from '@/application/use-cases/user/CreateUser';
 import { GetUserWithCitizen } from '@/application/use-cases/user/GetUserWithCitizen';
+import { SoftDeleteUser } from '@/application/use-cases/user/SoftDeleteUser';
+import { RestoreUser } from '@/application/use-cases/user/RestoreUser';
 import { UserPrismaRepository } from '@/infra/prisma/UserPrismaRepository';
 import { CitizenPrismaRepository } from '@/infra/prisma/CitizenPrismaRepository';
 import { BcryptPasswordHasher } from '@/infra/security/BcryptPasswordHasher';
@@ -59,5 +61,35 @@ export class UserController {
         }
       } : null
     });
+  }
+
+  static async softDelete(req: Request, res: Response) {
+    const { id } = req.params;
+
+    const repo = new UserPrismaRepository();
+    const useCase = new SoftDeleteUser(repo);
+
+    try {
+      await useCase.execute(id);
+
+      return res.status(200).json({ message: 'Usuário removido com sucesso' });
+    } catch (error: any) {
+      return res.status(400).json({ error: error.message });
+    }
+  }
+
+  static async restore(req: Request, res: Response) {
+    const { id } = req.params;
+
+    const repo = new UserPrismaRepository();
+    const useCase = new RestoreUser(repo);
+
+    try {
+      await useCase.execute(id);
+
+      return res.status(200).json({ message: 'Usuário restaurado com sucesso' });
+    } catch (error: any) {
+      return res.status(400).json({ error: error.message });
+    }
   }
 }

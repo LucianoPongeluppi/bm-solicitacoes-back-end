@@ -20,33 +20,114 @@ export class UserPrismaRepository implements IUserRepository {
       id: created.id,
       email: new Email(created.email),
       password: new Password(created.password),
-      userType: created.userType as UserType
+      userType: created.userType as UserType,
+      deletedAt: created.deletedAt,
+      createdAt: created.createdAt,
+      updatedAt: created.updatedAt
     });
   }
 
   async findByEmail(email: string): Promise<User | null> {
-    const user = await prisma.user.findUnique({ where: { email } });
+    const user = await prisma.user.findFirst({
+      where: {
+        email,
+        deletedAt: null
+      }
+    });
 
     return user
       ? new User({
         id: user.id,
         email: new Email(user.email),
         password: new Password(user.password),
-        userType: user.userType as UserType
+        userType: user.userType as UserType,
+        deletedAt: user.deletedAt,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt
       })
       : null;
   }
 
   async findById(id: string): Promise<User | null> {
-    const user = await prisma.user.findUnique({ where: { id } });
+    const user = await prisma.user.findFirst({
+      where: {
+        id,
+        deletedAt: null
+      }
+    });
 
     return user
       ? new User({
         id: user.id,
         email: new Email(user.email),
         password: new Password(user.password),
-        userType: user.userType as UserType
+        userType: user.userType as UserType,
+        deletedAt: user.deletedAt,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt
       })
       : null;
+  }
+
+  async findByIdIncludingDeleted(id: string): Promise<User | null> {
+    const user = await prisma.user.findUnique({
+      where: { id }
+    });
+
+    return user
+      ? new User({
+        id: user.id,
+        email: new Email(user.email),
+        password: new Password(user.password),
+        userType: user.userType as UserType,
+        deletedAt: user.deletedAt,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt
+      })
+      : null;
+  }
+
+  async findAllActive(): Promise<User[]> {
+    const users = await prisma.user.findMany({
+      where: {
+        deletedAt: null
+      }
+    });
+
+    return users.map(user => new User({
+      id: user.id,
+      email: new Email(user.email),
+      password: new Password(user.password),
+      userType: user.userType as UserType,
+      deletedAt: user.deletedAt,
+      createdAt: user.createdAt,
+      updatedAt: user.updatedAt
+    }));
+  }
+
+  async softDelete(id: string): Promise<void> {
+    await prisma.user.update({
+      where: { id  },
+      include: { citizen: true },
+      data: {
+        deletedAt: new Date(),
+        citizen: {
+          update: {
+            cpf: '',
+            phone: '',
+            name: '',
+          }
+        }
+      }
+    });
+  }
+
+  async restore(id: string): Promise<void> {
+    await prisma.user.update({
+      where: { id },
+      data: {
+        deletedAt: null
+      }
+    });
   }
 }
