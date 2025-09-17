@@ -44,12 +44,11 @@ router.use(authMiddleware);
 router.post('/', validateRequest(requestValidations.create), (req, res) =>
   requestController.create(req, res)
 );
-router.get('/', (req, res) => requestController.findAll(req, res));
+router.get('/', validateRequest(requestValidations.findAll), (req, res) => requestController.findAll(req, res));
 router.get('/:id', (req, res) => requestController.findById(req, res));
 router.get('/citizen/:citizenId', (req, res) => requestController.findByCitizenId(req, res));
 router.get('/status/:status', (req, res) => requestController.findByStatus(req, res));
 router.get('/site/:siteId', (req, res) => requestController.findBySiteId(req, res));
-
 router.put('/:id', validateRequest(requestValidations.update), (req, res) =>
   requestController.update(req, res)
 );

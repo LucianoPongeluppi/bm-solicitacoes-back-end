@@ -9,4 +9,4 @@ router.post('/login', validateRequest(authValidations.authentication), AuthContr
 router.post('/refresh-token', validateRequest(authValidations.refreshToken), AuthController.refreshToken);
 router.post('/logout', AuthController.logout);
 
-export default router;
+export { router as authRoutes };

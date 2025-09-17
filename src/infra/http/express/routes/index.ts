@@ -1,10 +1,10 @@
 import { Router } from 'express';
-import authRoutes from './authRoutes';
-import citizenRoutes from './citizenRoutes';
-import userRoutes from './userRoutes';
-import siteRoutes from './siteRoutes';
-import categoryRoutes from './categoryRoutes';
-import cropTypeRoutes from './cropTypeRoutes';
+import { authRoutes } from './authRoutes';
+import { citizenRoutes } from './citizenRoutes';
+import { userRoutes } from './userRoutes';
+import { siteRoutes } from './siteRoutes';
+import { categoryRoutes } from './categoryRoutes';
+import { cropTypeRoutes } from './cropTypeRoutes';
 import { requestRoutes } from './requestRoutes';
 import { plantationRoutes } from './plantationRoutes';
 

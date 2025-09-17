@@ -1,7 +1,6 @@
 # Lista de Tarefas
 
 ## 📋 Pendentes
-- [ ] Criar end point "user/me" (que retorna todas as informações do usuário logado)
 - [ ] Implementar testes unitários para Requests e Plantations
 - [ ] Implementar testes unitários para Categories e CropTypes
 - [ ] Adicionar validações nos endpoints
@@ -23,6 +22,7 @@
 - [x] Implementar CRUD básico de Categories
 - [x] Adicionar refreshToken na autenticação
 - [x] Verificar tipo de usuário por token (Master ou Citizen)
+- [x] Criar end point "user/me" (que retorna todas as informações do usuário logado)
 
 ## 🚀 Próximos Passos
 - [ ] Revisar código/testar fluxo completo

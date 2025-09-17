@@ -25,7 +25,23 @@ const updateRequestSchema = z.object({
   })
 });
 
+const findAllRequestSchema = z.object({
+  query: z.object({
+    siteId: z.string().optional(),
+    citizenId: z.string().optional(),
+    status: z.enum(['OPEN', 'FINISHED', 'CANCELED']).optional(),
+    categoryId: z.string().optional(),
+    startDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
+      message: 'Data inicial inválida',
+    }).optional(),
+    endDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
+      message: 'Data final inválida',
+    }).optional(),
+  })
+});
+
 export const requestValidations = {
   create: createRequestSchema,
   update: updateRequestSchema,
+  findAll: findAllRequestSchema,
 };

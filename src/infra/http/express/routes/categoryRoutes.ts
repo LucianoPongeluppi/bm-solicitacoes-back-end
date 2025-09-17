@@ -45,4 +45,4 @@ router.delete('/:id', (req, res) =>
   categoryController.delete(req, res)
 );
 
-export default router;
+export { router as categoryRoutes };

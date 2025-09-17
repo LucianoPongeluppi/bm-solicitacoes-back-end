@@ -46,4 +46,4 @@ router.delete('/:id', requireMaster, (req, res) =>
   cropTypeController.delete(req, res)
 );
 
-export default router;
+export { router as cropTypeRoutes };

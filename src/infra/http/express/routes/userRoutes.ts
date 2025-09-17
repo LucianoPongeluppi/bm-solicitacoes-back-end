@@ -7,4 +7,4 @@ const router = Router();
 router.post('/', UserController.create);
 router.get('/me', authMiddleware, UserController.getMe);
 
-export default router;
+export { router as userRoutes };

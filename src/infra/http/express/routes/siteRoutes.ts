@@ -50,4 +50,4 @@ router.delete('/:id', (req, res) =>
   siteController.delete(req, res)
 );
 
-export default router;
+export { router as siteRoutes };

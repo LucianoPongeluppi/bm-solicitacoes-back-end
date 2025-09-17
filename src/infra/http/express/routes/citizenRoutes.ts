@@ -55,7 +55,7 @@ router.delete('/:id', authMiddleware, (req, res) =>
   citizenController.delete(req, res)
 );
 
-export default router;
+export { router as citizenRoutes };
 
 /**
  * @swagger
