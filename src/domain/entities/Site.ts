@@ -8,7 +8,7 @@ type SiteProps = {
   latitude: number;
   longitude: number;
   workers: number;
-  address: Address;
+  address?: Address;
 };
 
 export class Site {
@@ -19,7 +19,7 @@ export class Site {
   public readonly latitude: number;
   public readonly longitude: number;
   public readonly workers: number;
-  public readonly address: Address;
+  public readonly address?: Address;
 
   constructor(props: SiteProps) {
     this.id = props.id ?? null;

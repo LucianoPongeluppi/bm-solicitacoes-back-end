@@ -1,39 +1,25 @@
 import { Request } from '@/domain/entities/Request';
-import { IRequestRepository } from '@/domain/repositories/IRequestRepository';
+import { IRequestRepository, FindAllParams } from '@/domain/repositories/IRequestRepository';
 import { prisma } from '@/config/prisma';
 import { Category } from '@/domain/entities/Category';
 import { Image } from '@/domain/entities/Image';
 import { RequestStatus } from '@/domain/enums/RequestStatus';
 import { AppError } from '@/shared/error/AppError';
-import { $Enums } from '@prisma/client';
+import { Prisma } from '@prisma/client';
+import { Site } from '@/domain/entities/Site';
+import { Address } from '@/domain/entities/Address';
 
-type PrismaRequest = {
-    category: {
-        id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        name: string;
-        color: string;
-        isActive: boolean;
-        adminId: string | null;
+type RequestWithIncludes = Prisma.RequestGetPayload<{
+  include: {
+    category: true;
+    images: true;
+    site: {
+      include: {
+        address: true;
+      };
     };
-    images: {
-        id: string;
-        createdAt: Date;
-        updatedAt: Date;
-        url: string;
-        requestId: string;
-    }[];
-} & {
-    id: string;
-    status: $Enums.RequestStatus;
-    date: Date;
-    description: string;
-    createdAt: Date;
-    updatedAt: Date;
-    siteId: string;
-    categoryId: string;
-}
+  };
+}>;
 
 export class RequestPrismaRepository implements IRequestRepository {
   async create(request: Request): Promise<Request> {
@@ -52,7 +38,10 @@ export class RequestPrismaRepository implements IRequestRepository {
       },
       include: {
         category: true,
-        images: true
+        images: true,
+        site: {
+          include: { address: true }
+        },
       }
     });
 
@@ -64,7 +53,10 @@ export class RequestPrismaRepository implements IRequestRepository {
       where: { id },
       include: {
         category: true,
-        images: true
+        images: true,
+        site: {
+          include: { address: true }
+        },
       }
     });
 
@@ -73,11 +65,47 @@ export class RequestPrismaRepository implements IRequestRepository {
     return this.mapToDomain(request);
   }
 
-  async findAll(): Promise<Request[]> {
+  async findAll(params: FindAllParams): Promise<Request[]> {
+    const where: Prisma.RequestWhereInput = {};
+
+    if (params.siteId) {
+      where.siteId = params.siteId;
+    }
+
+    if (params.citizenId) {
+      where.site = {
+        citizen: {
+          id: params.citizenId
+        }
+      };
+    }
+
+    if (params.status) {
+      where.status = params.status;
+    }
+
+    if (params.categoryId) {
+      where.categoryId = params.categoryId;
+    }
+
+    if (params.startDate || params.endDate) {
+      where.date = {};
+      if (params.startDate) {
+        where.date.gte = params.startDate;
+      }
+      if (params.endDate) {
+        where.date.lte = params.endDate;
+      }
+    }
+
     const requests = await prisma.request.findMany({
+      where,
       include: {
         category: true,
-        images: true
+        images: true,
+        site: {
+          include: { address: true }
+        },
       },
       orderBy: {
         createdAt: 'desc'
@@ -98,7 +126,10 @@ export class RequestPrismaRepository implements IRequestRepository {
       },
       include: {
         category: true,
-        images: true
+        images: true,
+        site: {
+          include: { address: true }
+        },
       },
       orderBy: {
         createdAt: 'desc'
@@ -113,7 +144,10 @@ export class RequestPrismaRepository implements IRequestRepository {
       where: { siteId },
       include: {
         category: true,
-        images: true
+        images: true,
+        site: {
+          include: { address: true }
+        },
       },
       orderBy: {
         createdAt: 'desc'
@@ -128,7 +162,10 @@ export class RequestPrismaRepository implements IRequestRepository {
       where: { status },
       include: {
         category: true,
-        images: true
+        images: true,
+        site: {
+          include: { address: true }
+        },
       },
       orderBy: {
         createdAt: 'desc'
@@ -153,7 +190,10 @@ export class RequestPrismaRepository implements IRequestRepository {
       },
       include: {
         category: true,
-        images: true
+        images: true,
+        site: {
+          include: { address: true }
+        },
       }
     });
 
@@ -166,7 +206,7 @@ export class RequestPrismaRepository implements IRequestRepository {
     });
   }
 
-  private mapToDomain(prismaRequest: PrismaRequest): Request {
+  private mapToDomain(prismaRequest: RequestWithIncludes): Request {
     const category = new Category({
       id: prismaRequest.category.id,
       name: prismaRequest.category.name,
@@ -174,12 +214,32 @@ export class RequestPrismaRepository implements IRequestRepository {
       isActive: prismaRequest.category.isActive
     });
 
-    const images = prismaRequest.images?.map((image: {url: string; id: string}) =>
+    const images = prismaRequest.images?.map((image) =>
       new Image({
         id: image.id,
         url: image.url
       })
     ) || [];
+
+    const site = prismaRequest.site ? new Site({
+      id: prismaRequest.site.id,
+      name: prismaRequest.site.name,
+      workers: prismaRequest.site.workers,
+      areaInKm: prismaRequest.site.areaInKm,
+      latitude: prismaRequest.site.latitude,
+      longitude: prismaRequest.site.longitude,
+      citizenId: prismaRequest.site.citizenId,
+      address: prismaRequest.site.address ? new Address({
+        id: prismaRequest.site.address.id,
+        street: prismaRequest.site.address.street,
+        city: prismaRequest.site.address.city,
+        state: prismaRequest.site.address.state,
+        zipCode: prismaRequest.site.address.zipCode,
+        district: prismaRequest.site.address.district,
+        number: prismaRequest.site.address.number,
+        complement: prismaRequest.site.address.complement
+      }) : undefined,
+    }) : undefined;
 
     return new Request({
       id: prismaRequest.id,
@@ -188,7 +248,8 @@ export class RequestPrismaRepository implements IRequestRepository {
       date: prismaRequest.date,
       description: prismaRequest.description,
       category: category,
-      images
+      images,
+      site: site,
     });
   }
 }

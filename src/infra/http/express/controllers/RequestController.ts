@@ -27,9 +27,16 @@ export class RequestController {
     res.status(201).json(request);
   }
 
-  async findAll(_: Request, res: Response) {
+  async findAll(req: Request, res: Response) {
+    const params = req.query;
 
-    const requests = await this.findAllRequests.execute();
+    const processedParams = {
+      ...params,
+      startDate: params.startDate ? new Date(params.startDate as string) : undefined,
+      endDate: params.endDate ? new Date(params.endDate as string) : undefined,
+    };
+
+    const requests = await this.findAllRequests.execute(processedParams);
 
     res.json(requests);
   }

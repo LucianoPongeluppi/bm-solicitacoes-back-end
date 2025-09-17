@@ -1,6 +1,7 @@
 import { RequestStatus } from '../enums/RequestStatus';
 import { Image } from './Image';
 import { Category } from './Category';
+import { Site } from './Site';
 
 type RequestProps = {
   id?: string | null;
@@ -10,6 +11,7 @@ type RequestProps = {
   description: string;
   category: Category;
   images?: Image[];
+  site?: Site;
 };
 
 export class Request {
@@ -20,6 +22,7 @@ export class Request {
   public readonly description: string;
   public readonly category: Category;
   public readonly images: Image[];
+  public readonly site: Site;
 
   constructor(props: RequestProps) {
     this.id = props.id ?? null;
@@ -29,5 +32,6 @@ export class Request {
     this.description = props.description;
     this.category = props.category;
     this.images = props.images || [];
+    this.site = props.site!;
   }
 }
