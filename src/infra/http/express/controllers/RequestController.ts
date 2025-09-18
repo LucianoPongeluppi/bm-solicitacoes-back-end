@@ -8,6 +8,7 @@ import { FindByCitizenIdRequest } from '@/application/use-cases/request/FindByCi
 import { FindByStatusRequest } from '@/application/use-cases/request/FindByStatusRequests';
 import { FindBySiteIdRequest } from '@/application/use-cases/request/FindBySiteIdRequests';
 import { RequestStatus } from '@/domain/enums/RequestStatus';
+import { RequestPresenter } from '@/infra/http/express/presenters/RequestPresenter';
 
 export class RequestController {
   constructor(
@@ -24,7 +25,8 @@ export class RequestController {
   async create(req: Request, res: Response) {
     const request = await this.createRequest.execute(req.body);
 
-    res.status(201).json(request);
+    const viewModel = RequestPresenter.toResponse(request);
+    res.status(201).json(viewModel);
   }
 
   async findAll(req: Request, res: Response) {
@@ -38,20 +40,24 @@ export class RequestController {
 
     const requests = await this.findAllRequests.execute(processedParams);
 
-    res.json(requests);
+    const viewModel = RequestPresenter.toListResponse(requests);
+    res.json(viewModel);
   }
 
   async findById(req: Request, res: Response) {
     const { id } = req.params;
     const request = await this.findByIdRequest.execute(id);
 
-    res.json(request);
+    const viewModel = RequestPresenter.toResponse(request);
+    res.json(viewModel);
   }
 
   async findByCitizenId(req: Request, res: Response) {
     const { citizenId } = req.params;
     const requests = await this.findByCitizenIdRequest.execute(citizenId);
-    res.json(requests);
+
+    const viewModel = RequestPresenter.toListResponse(requests);
+    res.json(viewModel);
   }
 
   async findByStatus(req: Request, res: Response) {
@@ -64,20 +70,25 @@ export class RequestController {
     }
 
     const requests = await this.findByStatusRequest.execute(statusEnum);
-    res.json(requests);
+
+    const viewModel = RequestPresenter.toListResponse(requests);
+    res.json(viewModel);
   }
 
   async findBySiteId(req: Request, res: Response) {
     const { siteId } = req.params;
     const requests = await this.findBySiteIdRequest.execute(siteId);
-    res.json(requests);
+
+    const viewModel = RequestPresenter.toListResponse(requests);
+    res.json(viewModel);
   }
 
   async update(req: Request, res: Response) {
     const { id } = req.params;
     const request = await this.updateRequest.execute(id, req.body);
 
-    res.json(request);
+    const viewModel = RequestPresenter.toResponse(request);
+    res.json(viewModel);
   }
 
   async delete(req: Request, res: Response) {

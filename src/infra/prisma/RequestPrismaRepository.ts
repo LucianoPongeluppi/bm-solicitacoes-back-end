@@ -45,7 +45,7 @@ export class RequestPrismaRepository implements IRequestRepository {
       }
     });
 
-    return this.mapToDomain(created);
+    return this.mapToDomain(created as RequestWithIncludes);
   }
 
   async findById(id: string): Promise<Request | null> {
@@ -239,7 +239,7 @@ export class RequestPrismaRepository implements IRequestRepository {
         number: prismaRequest.site.address.number,
         complement: prismaRequest.site.address.complement
       }) : undefined,
-    }) : undefined;
+    }) : null;
 
     return new Request({
       id: prismaRequest.id,
