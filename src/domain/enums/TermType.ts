@@ -1,0 +1,4 @@
+export enum TermType {
+  PRIVACY_POLICY = 'PRIVACY_POLICY',
+  TERMS_OF_SERVICE = 'TERMS_OF_SERVICE',
+}

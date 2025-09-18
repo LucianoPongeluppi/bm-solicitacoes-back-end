@@ -18,6 +18,11 @@ enum UserType {
   CITIZEN
 }
 
+enum TermType {
+  PRIVACY_POLICY
+  TERMS_OF_SERVICE
+}
+
 model User {
   id            String         @id @default(uuid())
   email         String         @unique @db.VarChar(150)
@@ -205,4 +210,15 @@ model Image {
   request   Request  @relation(fields: [requestId], references: [id])
 
   @@map("images")
+}
+
+model Term {
+  id        String   @id @default(uuid())
+  content   String   @db.Text
+  type      TermType @unique
+  version   Int      @default(1)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("terms")
 }

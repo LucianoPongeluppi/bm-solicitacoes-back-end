@@ -7,6 +7,7 @@ import { categoryRoutes } from './categoryRoutes';
 import { cropTypeRoutes } from './cropTypeRoutes';
 import { requestRoutes } from './requestRoutes';
 import { plantationRoutes } from './plantationRoutes';
+import { termRoutes } from './termRoutes';
 
 const router = Router();
 
@@ -17,6 +18,7 @@ router.use('/crop-types', cropTypeRoutes);
 router.use('/plantations', plantationRoutes);
 router.use('/requests', requestRoutes);
 router.use('/sites', siteRoutes);
+router.use('/terms', termRoutes);
 router.use('/users', userRoutes);
 
 export { router };
