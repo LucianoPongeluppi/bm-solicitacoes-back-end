@@ -11,9 +11,9 @@ export class TermController {
   ) {}
 
   async create(req: Request, res: Response): Promise<Response> {
-    const cropType = await this.upsertTerm.execute(req.body);
+    const term = await this.upsertTerm.execute(req.body);
 
-    return res.status(201).json(cropType);
+    return res.status(201).json(term);
   }
 
   async findByType(req: Request, res: Response): Promise<Response> {

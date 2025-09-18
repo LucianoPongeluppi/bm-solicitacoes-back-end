@@ -9,8 +9,8 @@ export class UpsertTerm {
     const term = new Term({
       id: data.id,
       content: data.content,
-      type: data.termType,
-      version: data.version,
+      type: data.type,
+      version: data.version || 1,
     });
 
     await this.termRepository.upsert(term);

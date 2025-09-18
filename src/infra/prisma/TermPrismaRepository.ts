@@ -16,17 +16,19 @@ type PrismaTerm = {
 export class TermPrismaRepository implements ITermRepository {
   async upsert(data: Term): Promise<Term> {
     const term = await prisma.term.upsert({
-      where: { id: data.id || '' },
+      where: {
+        type: data.type
+      },
       update: {
         content: data.content,
-        version: data.version,
-        type: data.type,
+        version: data.version + 1,
+        updatedAt: new Date()
       },
       create: {
         content: data.content,
         version: data.version,
-        type: data.type,
-      },
+        type: data.type
+      }
     });
 
     return this.mapToEntity(term);

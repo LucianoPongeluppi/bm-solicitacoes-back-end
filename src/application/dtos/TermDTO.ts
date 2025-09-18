@@ -3,6 +3,6 @@ import { TermType } from '@/domain/enums/TermType';
 export type UpsertTermDTO = {
   id?: string;
   content: string;
-  termType: TermType;
+  type: TermType;
   version: number;
 };
