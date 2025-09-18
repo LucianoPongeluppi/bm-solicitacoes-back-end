@@ -37,7 +37,7 @@ export class SitePrismaRepository implements ISiteRepository {
         workers: site.workers,
         latitude: site.latitude,
         longitude: site.longitude,
-        address: {
+        address: site.address && {
           create: {
             zipCode: site.address.zipCode,
             street: site.address.street,
@@ -125,11 +125,9 @@ export class SitePrismaRepository implements ISiteRepository {
   }
 
   private mapToEntity(site: PrismaSite): Site {
-    if (!site.address) {
-      throw new AppError('Sítio sem endereço cadastrado');
-    }
-
-    const { citizenId: _citizenId, ...addressData } = site.address;
+    const addressData = site.address
+      ? { ...site.address, citizenId: undefined }
+      : null;
 
     return new Site({
       citizenId: site.citizenId,
@@ -139,7 +137,7 @@ export class SitePrismaRepository implements ISiteRepository {
       latitude: site.latitude,
       longitude: site.longitude,
       workers: site.workers,
-      address: new Address(addressData),
+      address: addressData ? new Address(addressData) : undefined,
     });
   }
 }
