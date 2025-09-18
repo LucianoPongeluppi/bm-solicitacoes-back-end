@@ -105,6 +105,23 @@ export class UserPrismaRepository implements IUserRepository {
     }));
   }
 
+  async changePassword(id: string, newPassword: string): Promise<User> {
+    const updated = await prisma.user.update({
+      where: { id },
+      data: { password: newPassword }
+    });
+
+    return new User({
+      id: updated.id,
+      email: new Email(updated.email),
+      password: new Password(updated.password),
+      userType: updated.userType as UserType,
+      deletedAt: updated.deletedAt,
+      createdAt: updated.createdAt,
+      updatedAt: updated.updatedAt
+    });
+  }
+
   async softDelete(id: string): Promise<void> {
     await prisma.user.update({
       where: { id  },

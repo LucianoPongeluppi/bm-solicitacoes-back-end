@@ -6,6 +6,7 @@ export interface IUserRepository {
   findById(id: string): Promise<User | null>;
   findByIdIncludingDeleted(id: string): Promise<User | null>;
   findAllActive(): Promise<User[]>;
+  changePassword(id: string, newPassword: string): Promise<User>;
   softDelete(id: string): Promise<void>;
   restore(id: string): Promise<void>;
 }

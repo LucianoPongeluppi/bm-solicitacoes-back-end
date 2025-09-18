@@ -1,4 +1,3 @@
-import { v4 as uuid } from 'uuid';
 import { Email } from '@/domain/value-objects/Email';
 import { Password } from '@/domain/value-objects/Password';
 import { User } from '@/domain/entities/User';
@@ -27,7 +26,6 @@ export class CreateUser {
     const hashed = new Password(hash);
 
     const user = new User({
-      id: uuid(),
       email: email,
       password: hashed,
       userType: UserType.MASTER

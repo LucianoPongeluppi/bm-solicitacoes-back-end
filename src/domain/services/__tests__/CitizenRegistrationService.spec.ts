@@ -24,6 +24,7 @@ describe('CitizenRegistrationService', () => {
       findById: jest.fn(),
       findAllActive: jest.fn(),
       findByIdIncludingDeleted: jest.fn(),
+      changePassword: jest.fn(),
       softDelete: jest.fn(),
       restore: jest.fn(),
     };

@@ -6,6 +6,15 @@ import { RestoreUser } from '@/application/use-cases/user/RestoreUser';
 import { UserPrismaRepository } from '@/infra/prisma/UserPrismaRepository';
 import { CitizenPrismaRepository } from '@/infra/prisma/CitizenPrismaRepository';
 import { BcryptPasswordHasher } from '@/infra/security/BcryptPasswordHasher';
+import { ChangePassword } from '@/application/use-cases/user/ChangePassword';
+
+interface AuthenticatedRequest extends Request {
+  user?: {
+    userId: string;
+    email: string;
+    userType: string;
+  };
+}
 
 export class UserController {
   static async create(req: Request, res: Response) {
@@ -25,8 +34,8 @@ export class UserController {
     });
   }
 
-  static async getMe(req: Request, res: Response) {
-    const user = (req as any).user;
+  static async getMe(req: AuthenticatedRequest, res: Response) {
+    const user = req.user;
 
     if (!user || !user.userId) {
       return res.status(401).json({ error: 'Usuário não autenticado' });
@@ -63,19 +72,57 @@ export class UserController {
     });
   }
 
+  static async changePassword(req: AuthenticatedRequest, res: Response) {
+    const user = req.user;
+    const { currentPassword, newPassword } = req.body;
+
+    if (!user || !user.userId) {
+      return res.status(401).json({ error: 'Usuário não autenticado' });
+    }
+
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ error: 'Senha atual e nova senha são obrigatórias' });
+    }
+
+    const repo = new UserPrismaRepository();
+    const hasher = new BcryptPasswordHasher();
+    const useCase = new ChangePassword(repo, hasher);
+
+    try {
+      const updatedUser = await useCase.execute(user.userId, {
+        currentPassword,
+        newPassword
+      });
+
+      return res.status(200).json({
+        message: 'Senha alterada com sucesso',
+        user: {
+          id: updatedUser.id,
+          email: updatedUser.email.getValue(),
+          userType: updatedUser.userType,
+        }
+      });
+    } catch (error: unknown) {
+      const errorMessage = error instanceof Error ? error.message : 'Erro interno do servidor';
+      const statusCode = error instanceof Error && 'statusCode' in error
+        ? (error as { statusCode: number }).statusCode
+        : 500;
+
+      return res.status(statusCode).json({
+        error: errorMessage
+      });
+    }
+  }
+
   static async softDelete(req: Request, res: Response) {
     const { id } = req.params;
 
     const repo = new UserPrismaRepository();
     const useCase = new SoftDeleteUser(repo);
 
-    try {
-      await useCase.execute(id);
+    await useCase.execute(id);
 
-      return res.status(200).json({ message: 'Usuário removido com sucesso' });
-    } catch (error: any) {
-      return res.status(400).json({ error: error.message });
-    }
+    return res.status(200).json({ message: 'Usuário removido com sucesso' });
   }
 
   static async restore(req: Request, res: Response) {
@@ -84,12 +131,8 @@ export class UserController {
     const repo = new UserPrismaRepository();
     const useCase = new RestoreUser(repo);
 
-    try {
-      await useCase.execute(id);
+    await useCase.execute(id);
 
-      return res.status(200).json({ message: 'Usuário restaurado com sucesso' });
-    } catch (error: any) {
-      return res.status(400).json({ error: error.message });
-    }
+    return res.status(200).json({ message: 'Usuário restaurado com sucesso' });
   }
 }
