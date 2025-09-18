@@ -159,7 +159,7 @@ model Plantation {
   createdAt             DateTime  @default(now()) @map("created_at")
   updatedAt             DateTime  @updatedAt @map("updated_at")
   siteId                String    @map("site_id")
-  site                  Site      @relation(fields: [siteId], references: [id])
+  site                  Site      @relation(fields: [siteId], references: [id], onDelete: Cascade)
   cropTypeId            String    @map("crop_type_id")
   cropType              CropType  @relation(fields: [cropTypeId], references: [id])
 
