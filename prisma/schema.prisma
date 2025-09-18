@@ -187,8 +187,8 @@ model Request {
   description String        @db.VarChar(500)
   createdAt   DateTime      @default(now()) @map("created_at")
   updatedAt   DateTime      @updatedAt @map("updated_at")
-  siteId      String        @map("site_id")
-  site        Site          @relation(fields: [siteId], references: [id])
+  siteId      String?       @map("site_id")
+  site        Site?         @relation(fields: [siteId], references: [id], onDelete: SetNull)
   categoryId  String        @map("category_id")
   category    Category      @relation(fields: [categoryId], references: [id])
   images      Image[]
