@@ -1,7 +1,7 @@
 import { Request } from '@/domain/entities/Request';
 import { RequestStatus } from '@/domain/enums/RequestStatus';
 
-export interface FindAllParams {
+export interface FindAllRequestsParams {
   siteId?: string;
   citizenId?: string;
   status?: RequestStatus;
@@ -16,7 +16,7 @@ export interface IRequestRepository {
   findByCitizenId(citizenId: string): Promise<Request[]>;
   findBySiteId(siteId: string): Promise<Request[]>;
   findByStatus(status: RequestStatus, userId?: string): Promise<Request[]>;
-  findAll(params: FindAllParams): Promise<Request[]>;
+  findAll(params: FindAllRequestsParams): Promise<Request[]>;
   update(request: Request): Promise<Request>;
   delete(id: string): Promise<void>;
 }

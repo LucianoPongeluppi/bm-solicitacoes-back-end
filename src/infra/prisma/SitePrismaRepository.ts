@@ -3,6 +3,8 @@ import { prisma } from '@/config/prisma';
 import { Address } from '@/domain/entities/Address';
 import { AppError } from '@/shared/error/AppError';
 import { Site } from '@/domain/entities/Site';
+import { FindAllRequestsParams } from '@/domain/repositories/IRequestRepository';
+import { Prisma } from '@prisma/client';
 
 type PrismaSite = {
     address: {
@@ -55,8 +57,17 @@ export class SitePrismaRepository implements ISiteRepository {
     return this.mapToEntity(created);
   }
 
-  async findAll(): Promise<Site[]> {
-    const sites = await prisma.site.findMany({ include: { address: true } });
+  async findAll(params: FindAllRequestsParams): Promise<Site[]> {
+    const where: Prisma.SiteWhereInput = {};
+
+    if (params.citizenId) {
+      where.citizenId = params.citizenId;
+    }
+
+    const sites = await prisma.site.findMany({
+      where: where,
+      include: { address: true }
+    });
 
     return sites.map(this.mapToEntity);
   }

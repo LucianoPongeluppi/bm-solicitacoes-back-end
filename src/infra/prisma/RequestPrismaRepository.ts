@@ -1,5 +1,5 @@
 import { Request } from '@/domain/entities/Request';
-import { IRequestRepository, FindAllParams } from '@/domain/repositories/IRequestRepository';
+import { IRequestRepository, FindAllRequestsParams } from '@/domain/repositories/IRequestRepository';
 import { prisma } from '@/config/prisma';
 import { Category } from '@/domain/entities/Category';
 import { Image } from '@/domain/entities/Image';
@@ -65,7 +65,7 @@ export class RequestPrismaRepository implements IRequestRepository {
     return this.mapToDomain(request);
   }
 
-  async findAll(params: FindAllParams): Promise<Request[]> {
+  async findAll(params: FindAllRequestsParams): Promise<Request[]> {
     const where: Prisma.RequestWhereInput = {};
 
     if (params.siteId) {

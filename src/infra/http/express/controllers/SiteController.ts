@@ -6,6 +6,7 @@ import { FindByIdSite } from '@/application/use-cases/site/FindByIdSite';
 import { UpdateSite } from '@/application/use-cases/site/UpdateSite';
 import { SitePresenter } from '@/infra/http/express/presenters/SitePresenter';
 import { FindByCitizenId } from '@/application/use-cases/site/FindSiteByCitizenId';
+import { AuthenticatedRequest } from '../types/AuthRequest';
 
 export class SiteController {
   constructor(
@@ -25,16 +26,24 @@ export class SiteController {
     return res.status(201).json(viewModel);
   }
 
-  async findAll(req: Request, res: Response): Promise<Response> {
-    const sites = await this.findAllSites.execute();
+  async findAll(req: AuthenticatedRequest, res: Response): Promise<Response> {
+    const params = req.query;
+    const user = req.user;
+
+    if (user) {
+      params.citizenId = user.userType === 'citizen' ? user.userId : undefined;
+    }
+
+    const sites = await this.findAllSites.execute(params);
 
     const viewModel = SitePresenter.toListResponse(sites);
 
     return res.json(viewModel);
   }
 
-  async findById(req: Request, res: Response): Promise<Response> {
+  async findById(req: AuthenticatedRequest, res: Response): Promise<Response> {
     const { id } = req.params;
+
     const site = await this.findByIdSite.execute(id);
 
     const viewModel = SitePresenter.toResponse(site);
