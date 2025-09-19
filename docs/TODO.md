@@ -4,7 +4,6 @@
 - [ ] Implementar testes unitários para Requests e Plantations
 - [ ] Implementar testes unitários para Categories e CropTypes
 - [ ] Adicionar validações nos endpoints
-- [ ] Completar use cases de Plantation (FindById, Update, Delete)
 - [ ] Criar documentação do projeto
 - [ ] Adicionar swagger nas rotas
 - [ ] Adicionar service de salvar imagem (cloudnary)
@@ -26,6 +25,7 @@
 - [x] Soft delete de usuário
 - [x] Alterar senha do usuário
 - [x] Implementar CRUD de termos de uso e política de privacidade
+- [x] Completar use cases de Plantation (FindById, Update, Delete)
 
 ## 🚀 Próximos Passos
 - [ ] Ajustar rotas para receber query params ao invés de path params

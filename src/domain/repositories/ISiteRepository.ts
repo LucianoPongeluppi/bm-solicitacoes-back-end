@@ -1,7 +1,7 @@
 import { Site } from '@/domain/entities/Site';
 
 export interface FindAllSitesParams {
-  citizenId?: string;
+  userId?: string;
 }
 
 export interface ISiteRepository {
