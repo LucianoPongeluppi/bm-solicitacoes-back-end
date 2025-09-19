@@ -1,11 +1,15 @@
 import { Request, Response } from 'express';
 import { CreatePlantation } from '@/application/use-cases/plantation/CreatePlantation';
 import { FindAllPlantations } from '@/application/use-cases/plantation/FindAllPlantations';
+import { UpdatePlantation } from '@/application/use-cases/plantation/UpdatePlantation';
+import { DeletePlantation } from '@/application/use-cases/plantation/DeletePlantation';
 
 export class PlantationController {
   constructor(
     private createPlantation: CreatePlantation,
-    private findAllPlantations: FindAllPlantations
+    private findAllPlantations: FindAllPlantations,
+    private updatePlantation: UpdatePlantation,
+    private deletePlantation: DeletePlantation
   ) {}
 
   async create(req: Request, res: Response) {
@@ -18,5 +22,18 @@ export class PlantationController {
     const plantations = await this.findAllPlantations.execute();
 
     res.json(plantations);
+  }
+
+  async update(req: Request, res: Response) {
+    const { id } = req.params;
+    const plantation = await this.updatePlantation.execute(id, req.body);
+
+    res.json(plantation);
+  }
+
+  async delete(req: Request, res: Response) {
+    const { id } = req.params;
+    await this.deletePlantation.execute(id);
+    res.status(204).send();
   }
 }

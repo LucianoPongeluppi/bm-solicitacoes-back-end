@@ -7,6 +7,8 @@ import { CropTypePrismaRepository } from '@/infra/prisma/CropTypePrismaRepositor
 import { authMiddleware } from '../middlewares/authMiddleware';
 import { plantationValidations } from './validations/plantation.validation';
 import { validateRequest } from '../middlewares/validateRequest';
+import { UpdatePlantation } from '@/application/use-cases/plantation/UpdatePlantation';
+import { DeletePlantation } from '@/application/use-cases/plantation/DeletePlantation';
 
 const router = Router();
 
@@ -15,10 +17,14 @@ const cropTypeRepository = new CropTypePrismaRepository();
 
 const createPlantation = new CreatePlantation(plantationRepository, cropTypeRepository);
 const findAllPlantations = new FindAllPlantations(plantationRepository);
+const updatePlantation = new UpdatePlantation(plantationRepository);
+const deletePlantation = new DeletePlantation(plantationRepository);
 
 const plantationController = new PlantationController(
   createPlantation,
-  findAllPlantations
+  findAllPlantations,
+  updatePlantation,
+  deletePlantation
 );
 
 router.use(authMiddleware);
@@ -27,5 +33,9 @@ router.post('/', validateRequest(plantationValidations.create), (req, res) =>
   plantationController.create(req, res)
 );
 router.get('/', (req, res) => plantationController.findAll(req, res));
+router.put('/:id', validateRequest(plantationValidations.update), (req, res) =>
+  plantationController.update(req, res)
+);
+router.delete('/:id', (req, res) => plantationController.delete(req, res));
 
 export { router as plantationRoutes };

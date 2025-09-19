@@ -7,9 +7,8 @@
 - [ ] Completar use cases de Plantation (FindById, Update, Delete)
 - [ ] Criar documentação do projeto
 - [ ] Adicionar swagger nas rotas
-- [ ] Adicionar service de salvar imagem (Brevo)
-- [ ] Adicionar provider de enviar e-mail de recuperação de senha (cloudnary)
-- [ ] Implementar CRUD de termos de uso e política de privacidade
+- [ ] Adicionar service de salvar imagem (cloudnary)
+- [ ] Adicionar provider de enviar e-mail de recuperação de senha (Brevo) 
 - [ ] Pegar o usuário pelo token
 
 ## ✅ Concluídas
@@ -26,6 +25,7 @@
 - [x] Retornar entidade Site na Request
 - [x] Soft delete de usuário
 - [x] Alterar senha do usuário
+- [x] Implementar CRUD de termos de uso e política de privacidade
 
 ## 🚀 Próximos Passos
 - [ ] Ajustar rotas para receber query params ao invés de path params

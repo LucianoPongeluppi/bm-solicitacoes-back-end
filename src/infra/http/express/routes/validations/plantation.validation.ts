@@ -24,8 +24,8 @@ const updatePlantationSchema = z.object({
       message: 'Data de colheita inválida',
     }).optional(),
     isActive: z.boolean().optional(),
-    siteId: z.string().min(1, 'ID do local é obrigatório').optional(),
-    cropTypeId: z.string().min(1, 'ID do tipo de cultura é obrigatório').optional(),
+    siteId: z.string().optional(),
+    cropTypeId: z.string().optional(),
   })
 });
 
