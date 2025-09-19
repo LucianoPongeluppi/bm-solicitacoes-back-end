@@ -15,7 +15,7 @@ export interface IRequestRepository {
   findById(id: string): Promise<Request | null>;
   findByCitizenId(citizenId: string): Promise<Request[]>;
   findBySiteId(siteId: string): Promise<Request[]>;
-  findByStatus(status: RequestStatus): Promise<Request[]>;
+  findByStatus(status: RequestStatus, userId?: string): Promise<Request[]>;
   findAll(params: FindAllParams): Promise<Request[]>;
   update(request: Request): Promise<Request>;
   delete(id: string): Promise<void>;

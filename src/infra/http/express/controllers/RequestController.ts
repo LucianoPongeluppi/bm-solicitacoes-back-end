@@ -9,6 +9,7 @@ import { FindByStatusRequest } from '@/application/use-cases/request/FindByStatu
 import { FindBySiteIdRequest } from '@/application/use-cases/request/FindBySiteIdRequests';
 import { RequestStatus } from '@/domain/enums/RequestStatus';
 import { RequestPresenter } from '@/infra/http/express/presenters/RequestPresenter';
+import { AuthenticatedRequest } from '@/infra/http/express/types/AuthRequest';
 
 export class RequestController {
   constructor(
@@ -60,7 +61,8 @@ export class RequestController {
     res.json(viewModel);
   }
 
-  async findByStatus(req: Request, res: Response) {
+  async findByStatus(req: AuthenticatedRequest, res: Response) {
+    const user = req.user;
     const { status } = req.params;
 
     const statusEnum = RequestStatus[status as keyof typeof RequestStatus];
@@ -69,7 +71,7 @@ export class RequestController {
       return res.status(400).json({ message: 'Status inválido' });
     }
 
-    const requests = await this.findByStatusRequest.execute(statusEnum);
+    const requests = await this.findByStatusRequest.execute(statusEnum, user?.userId);
 
     const viewModel = RequestPresenter.toListResponse(requests);
     res.json(viewModel);

@@ -157,14 +157,32 @@ export class RequestPrismaRepository implements IRequestRepository {
     return requests.map(request => this.mapToDomain(request));
   }
 
-  async findByStatus(status: RequestStatus): Promise<Request[]> {
+  async findByStatus(status: RequestStatus, userId?: string): Promise<Request[]> {
+    const whereCondition = {
+      status,
+      ...(userId && {
+        site: {
+          citizen: {
+            userId: userId
+          }
+        }
+      })
+    };
+
     const requests = await prisma.request.findMany({
-      where: { status },
+      where: whereCondition,
       include: {
         category: true,
         images: true,
         site: {
-          include: { address: true }
+          include: {
+            address: true,
+            citizen: {
+              include: {
+                user: true
+              }
+            }
+          }
         },
       },
       orderBy: {
