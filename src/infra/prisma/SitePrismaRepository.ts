@@ -61,7 +61,7 @@ export class SitePrismaRepository implements ISiteRepository {
     const where: Prisma.SiteWhereInput = {};
 
     if (params.citizenId) {
-      where.citizenId = params.citizenId;
+      where.citizen = { id: params.citizenId };
     }
 
     const sites = await prisma.site.findMany({

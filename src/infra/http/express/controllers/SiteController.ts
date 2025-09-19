@@ -31,7 +31,7 @@ export class SiteController {
     const user = req.user;
 
     if (user) {
-      params.citizenId = user.userType === 'citizen' ? user.userId : undefined;
+      params.citizenId = user.userType === 'CITIZEN' ? user.userId : undefined;
     }
 
     const sites = await this.findAllSites.execute(params);
