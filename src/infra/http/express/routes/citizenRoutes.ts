@@ -12,6 +12,7 @@ import { UserPrismaRepository } from '@/infra/prisma/UserPrismaRepository';
 import { CitizenPrismaRepository } from '@/infra/prisma/CitizenPrismaRepository';
 import { BcryptPasswordHasher } from '@/infra/security/BcryptPasswordHasher';
 import { authMiddleware } from '../middlewares/authMiddleware';
+import { requireMaster } from '../middlewares/authorizationMiddleware';
 
 const router = Router();
 
@@ -42,7 +43,7 @@ const citizenController = new CitizenController(
 router.post('/', validateRequest(createCitizenSchema), (req, res) =>
   citizenController.create(req, res)
 );
-router.get('/', authMiddleware, (req, res) =>
+router.get('/', requireMaster, (req, res) =>
   citizenController.findAll(req, res)
 );
 router.get('/:id', authMiddleware, (req, res) =>

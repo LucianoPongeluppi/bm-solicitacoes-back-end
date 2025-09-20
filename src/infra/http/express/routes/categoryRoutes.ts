@@ -10,6 +10,7 @@ import { validateRequest } from '@/infra/http/express/middlewares/validateReques
 import { authMiddleware } from '@/infra/http/express/middlewares/authMiddleware';
 import { categoryValidations } from './validations/category.validation';
 import { FindActiveCategories } from '@/application/use-cases/category/FindActiveCategories';
+import { requireMaster } from '../middlewares/authorizationMiddleware';
 
 const categoryRepository = new CategoryPrismaRepository();
 
@@ -33,15 +34,15 @@ const router = Router();
 
 router.use(authMiddleware);
 
-router.post('/', validateRequest(categoryValidations.create), (req, res) =>
+router.post('/', requireMaster, validateRequest(categoryValidations.create), (req, res) =>
   categoryController.create(req, res)
 );
-router.get('/', (req, res) => categoryController.findAll(req, res));
+router.get('/', requireMaster, (req, res) => categoryController.findAll(req, res));
 router.get('/active', (req, res) => categoryController.findActive(req, res));
-router.put('/:id', validateRequest(categoryValidations.update), (req, res) =>
+router.put('/:id', requireMaster, validateRequest(categoryValidations.update), (req, res) =>
   categoryController.update(req, res)
 );
-router.delete('/:id', (req, res) =>
+router.delete('/:id', requireMaster, (req, res) =>
   categoryController.delete(req, res)
 );
 
