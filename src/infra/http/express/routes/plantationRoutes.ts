@@ -9,6 +9,7 @@ import { plantationValidations } from './validations/plantation.validation';
 import { validateRequest } from '../middlewares/validateRequest';
 import { UpdatePlantation } from '@/application/use-cases/plantation/UpdatePlantation';
 import { DeletePlantation } from '@/application/use-cases/plantation/DeletePlantation';
+import { FindBySiteIdPlantation } from '@/application/use-cases/plantation/FindBySiteIdPlantation';
 
 const router = Router();
 
@@ -17,12 +18,14 @@ const cropTypeRepository = new CropTypePrismaRepository();
 
 const createPlantation = new CreatePlantation(plantationRepository, cropTypeRepository);
 const findAllPlantations = new FindAllPlantations(plantationRepository);
+const findBySiteId = new FindBySiteIdPlantation(plantationRepository);
 const updatePlantation = new UpdatePlantation(plantationRepository);
 const deletePlantation = new DeletePlantation(plantationRepository);
 
 const plantationController = new PlantationController(
   createPlantation,
   findAllPlantations,
+  findBySiteId,
   updatePlantation,
   deletePlantation
 );
@@ -33,6 +36,7 @@ router.post('/', validateRequest(plantationValidations.create), (req, res) =>
   plantationController.create(req, res)
 );
 router.get('/', (req, res) => plantationController.findAll(req, res));
+router.get('/site/:siteId', (req, res) => plantationController.findBySiteId(req, res));
 router.put('/:id', validateRequest(plantationValidations.update), (req, res) =>
   plantationController.update(req, res)
 );
