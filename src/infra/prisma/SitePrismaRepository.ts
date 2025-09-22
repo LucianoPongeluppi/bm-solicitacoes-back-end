@@ -56,11 +56,22 @@ export class SitePrismaRepository implements ISiteRepository {
     return this.mapToEntity(created);
   }
 
-  async findAll(params: FindAllSitesParams): Promise<Site[]> {
+  async findAll(params?: FindAllSitesParams): Promise<Site[]> {
     const where: Prisma.SiteWhereInput = {};
 
-    if (params.userId) {
+    if (params?.userId) {
       where.citizen = { user: { id: params.userId } };
+    }
+
+    if (params?.startDate || params?.endDate) {
+      where.requests = {
+        some: {
+          date: {
+            ...(params.startDate && { gte: params.startDate }),
+            ...(params.endDate && { lte: params.endDate })
+          }
+        }
+      };
     }
 
     const sites = await prisma.site.findMany({
@@ -112,6 +123,17 @@ export class SitePrismaRepository implements ISiteRepository {
       areaInKm: data.areaInKm ?? existing.areaInKm,
       latitude: data.latitude ?? existing.latitude,
       longitude: data.longitude ?? existing.longitude,
+      address: {
+        update: {
+          zipCode: data.address?.zipCode ?? existing.address.zipCode,
+          street: data.address?.street ?? existing.address.street,
+          number: data.address?.number ?? existing.address.number,
+          complement: data.address?.complement ?? existing.address.complement,
+          district: data.address?.district ?? existing.address.district,
+          city: data.address?.city ?? existing.address.city,
+          state: data.address?.state ?? existing.address.state,
+        },
+      },
     };
 
     try {

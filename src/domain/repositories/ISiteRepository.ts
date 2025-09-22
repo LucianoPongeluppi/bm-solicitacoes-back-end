@@ -2,6 +2,8 @@ import { Site } from '@/domain/entities/Site';
 
 export interface FindAllSitesParams {
   userId?: string;
+  startDate?: Date;
+  endDate?: Date;
 }
 
 export interface ISiteRepository {
