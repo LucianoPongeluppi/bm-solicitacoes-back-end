@@ -5,8 +5,17 @@ import { env } from '@/config/env';
 import { swaggerSpec } from '@/config/swagger';
 import { errorHandler } from './middlewares/errorHandler';
 import { router as routes } from './routes';
+import cors from 'cors';
 
 const app: Express = express();
+
+app.use(
+  cors({
+    credentials: true,
+  }),
+);
+
+app.use(express.urlencoded({ extended: true }));
 
 app.use(json());
 
