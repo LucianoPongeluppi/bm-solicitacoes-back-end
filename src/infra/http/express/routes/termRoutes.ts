@@ -1,6 +1,5 @@
 import { Router } from 'express';
 import { validateRequest } from '@/infra/http/express/middlewares/validateRequest';
-import { authMiddleware } from '@/infra/http/express/middlewares/authMiddleware';
 import { requireMaster } from '@/infra/http/express/middlewares/authorizationMiddleware';
 import { upsertTermSchema } from './validations/term.validation';
 import { UpsertTerm } from '@/application/use-cases/Term/UpsertTerm';
@@ -22,8 +21,6 @@ const termController = new TermController(
 );
 
 const router = Router();
-
-router.use(authMiddleware);
 
 router.post('/', requireMaster, validateRequest(upsertTermSchema), (req, res) =>
   termController.create(req, res)

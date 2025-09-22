@@ -1,8 +1,9 @@
-import { Request, Response, NextFunction } from 'express';
+import {  Response, NextFunction } from 'express';
 import { UserType } from '@/domain/enums/UserType';
+import { AuthenticatedRequest } from '../types/AuthRequest';
 
-export function requireMaster(req: Request, res: Response, next: NextFunction) {
-  const user = (req as any).user;
+export function requireMaster(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+  const user = req.user;
 
   if (!user) {
     return res.status(401).json({ error: 'Token missing' });
@@ -15,8 +16,8 @@ export function requireMaster(req: Request, res: Response, next: NextFunction) {
   return next();
 }
 
-export function requireCitizen(req: Request, res: Response, next: NextFunction) {
-  const user = (req as any).user;
+export function requireCitizen(req: AuthenticatedRequest, res: Response, next: NextFunction) {
+  const user = req.user;
 
   if (!user) {
     return res.status(401).json({ error: 'Token missing' });
@@ -30,14 +31,14 @@ export function requireCitizen(req: Request, res: Response, next: NextFunction) 
 }
 
 export function requireUserType(...allowedTypes: UserType[]) {
-  return (req: Request, res: Response, next: NextFunction) => {
-    const user = (req as any).user;
+  return (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    const user = req.user;
 
     if (!user) {
       return res.status(401).json({ error: 'Token missing' });
     }
 
-    if (!allowedTypes.includes(user.userType)) {
+    if (!allowedTypes.includes(user.userType as UserType)) {
       return res.status(403).json({
         error: `Acesso negado. Tipos de usuário permitidos: ${allowedTypes.join(', ')}`
       });

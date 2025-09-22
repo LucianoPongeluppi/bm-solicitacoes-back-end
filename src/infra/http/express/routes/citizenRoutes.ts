@@ -43,7 +43,7 @@ const citizenController = new CitizenController(
 router.post('/', validateRequest(createCitizenSchema), (req, res) =>
   citizenController.create(req, res)
 );
-router.get('/', requireMaster, (req, res) =>
+router.get('/', authMiddleware, requireMaster, (req, res) =>
   citizenController.findAll(req, res)
 );
 router.get('/:id', authMiddleware, (req, res) =>
