@@ -11,6 +11,7 @@ import { UpdatePlantation } from '@/application/use-cases/plantation/UpdatePlant
 import { DeletePlantation } from '@/application/use-cases/plantation/DeletePlantation';
 import { FindBySiteIdPlantation } from '@/application/use-cases/plantation/FindBySiteIdPlantation';
 import { requireMaster } from '../middlewares/authorizationMiddleware';
+import { FindByIdPlantation } from '@/application/use-cases/plantation/FindByIdPlantation';
 
 const router = Router();
 
@@ -19,6 +20,7 @@ const cropTypeRepository = new CropTypePrismaRepository();
 
 const createPlantation = new CreatePlantation(plantationRepository, cropTypeRepository);
 const findAllPlantations = new FindAllPlantations(plantationRepository);
+const findByIdPlantation = new FindByIdPlantation(plantationRepository);
 const findBySiteId = new FindBySiteIdPlantation(plantationRepository);
 const updatePlantation = new UpdatePlantation(plantationRepository);
 const deletePlantation = new DeletePlantation(plantationRepository);
@@ -26,6 +28,7 @@ const deletePlantation = new DeletePlantation(plantationRepository);
 const plantationController = new PlantationController(
   createPlantation,
   findAllPlantations,
+  findByIdPlantation,
   findBySiteId,
   updatePlantation,
   deletePlantation
@@ -37,6 +40,7 @@ router.post('/', validateRequest(plantationValidations.create), (req, res) =>
   plantationController.create(req, res)
 );
 router.get('/', requireMaster, (req, res) => plantationController.findAll(req, res));
+router.get('/:id', (req, res) => plantationController.findById(req, res));
 router.get('/site/:siteId', (req, res) => plantationController.findBySiteId(req, res));
 router.put('/:id', validateRequest(plantationValidations.update), (req, res) =>
   plantationController.update(req, res)

@@ -4,11 +4,13 @@ import { FindAllPlantations } from '@/application/use-cases/plantation/FindAllPl
 import { UpdatePlantation } from '@/application/use-cases/plantation/UpdatePlantation';
 import { DeletePlantation } from '@/application/use-cases/plantation/DeletePlantation';
 import { FindBySiteIdPlantation } from '@/application/use-cases/plantation/FindBySiteIdPlantation';
+import { FindByIdPlantation } from '@/application/use-cases/plantation/FindByIdPlantation';
 
 export class PlantationController {
   constructor(
     private createPlantation: CreatePlantation,
     private findAllPlantations: FindAllPlantations,
+    private findByIdPlantation: FindByIdPlantation,
     private findBySiteIdPlantation: FindBySiteIdPlantation,
     private updatePlantation: UpdatePlantation,
     private deletePlantation: DeletePlantation
@@ -24,6 +26,13 @@ export class PlantationController {
     const plantations = await this.findAllPlantations.execute();
 
     res.json(plantations);
+  }
+
+  async findById(req: Request, res: Response) {
+    const { id } = req.params;
+    const plantation = await this.findByIdPlantation.execute(id);
+
+    res.json(plantation);
   }
 
   async findBySiteId(req: Request, res: Response) {
