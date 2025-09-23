@@ -5,28 +5,13 @@ import { Address } from '@/domain/entities/Address';
 import { Cpf } from '@/domain/value-objects/Cpf';
 import { Phone } from '@/domain/value-objects/Phone';
 import { AppError } from '@/shared/error/AppError';
+import { Prisma } from '@prisma/client';
 
-type PrismaCitizen = {
-    address: {
-        number: number;
-        citizenId: string | null;
-        id: string;
-        zipCode: string;
-        state: string;
-        city: string;
-        district: string;
-        street: string;
-        complement: string | null;
-        siteId: string | null;
-    } | null;
-} & {
-    name: string;
-    id: string;
-    cpf: string;
-    phone: string;
-    isActive: boolean;
-    userId: string;
-};
+type PrismaCitizen = Prisma.CitizenGetPayload<{
+  include: {
+    address: true;
+  };
+}>;
 
 export class CitizenPrismaRepository implements ICitizenRepository {
   async create(citizen: Citizen): Promise<Citizen> {
@@ -114,7 +99,7 @@ export class CitizenPrismaRepository implements ICitizenRepository {
         update: {
           zipCode: data.address.zipCode ?? existing.address.zipCode,
           street: data.address.street ?? existing.address.street,
-          number: data.address.number ?? existing.address.number,
+          number: data.address.number ?? existing.address.number ?? undefined,
           complement: data.address.complement ?? existing.address.complement,
           district: data.address.district ?? existing.address.district,
           city: data.address.city ?? existing.address.city,

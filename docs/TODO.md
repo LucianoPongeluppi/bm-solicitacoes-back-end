@@ -3,12 +3,16 @@
 ## 📋 Pendentes
 - [ ] Implementar testes unitários para Requests e Plantations
 - [ ] Implementar testes unitários para Categories e CropTypes
-- [ ] Adicionar validações nos endpoints
 - [ ] Criar documentação do projeto
 - [ ] Adicionar swagger nas rotas
-- [ ] Adicionar service de salvar imagem (cloudnary)
 - [ ] Adicionar provider de enviar e-mail de recuperação de senha (Brevo) 
-- [ ] Pegar o usuário pelo token
+- [ ] Adicionar status a plantação ("Em andamento" e "Finalizada")
+- [ ] Rota para finalizar plantação
+- [ ] Master ver problema de Requests/Plantations sem Site (problema da latitude/longitude)
+- [ ] Paginar rotas master
+- [ ] Mapa com agricultores apenas (filtrar por tipo de plantação, quantidade de trabalhadores, problemas)
+- [ ] Identificar plantação por lote - (tipo de cultura, data e local) - gerar automaticamente
+- [ ] Dashboard (gráfico de linha por tipo de cultura, por área de plantação, área total x área de plantação)
 
 ## ✅ Concluídas
 - [x] Criar entidades, repositórios, DTOs e use cases
@@ -26,7 +30,16 @@
 - [x] Alterar senha do usuário
 - [x] Implementar CRUD de termos de uso e política de privacidade
 - [x] Completar use cases de Plantation (FindById, Update, Delete)
+- [x] Ajustar rotas para receber query params ao invés de path params
+- [x] Pegar o usuário pelo token
+- [x] Adicionar validações nos endpoints
+- [x] Alterar atributos de colheita para uma Entidade de colheitas
 
 ## 🚀 Próximos Passos
-- [ ] Ajustar rotas para receber query params ao invés de path params
 - [ ] Revisar código/testar fluxo completo
+- [ ] Verificar cpf e lançar erro
+- [ ] Lançar erro ao alterar a senha (quando a senha atual estiver errada)
+
+## ➕ Adicionais
+- [ ] KML
+- [ ] Novo usuário - estudante da FATEC (alguma forma de comunicação entre ele e o agricultor)

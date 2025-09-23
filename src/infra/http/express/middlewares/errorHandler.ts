@@ -14,7 +14,11 @@ export function errorHandler(
     });
   }
   if (err instanceof Error) {
-    return res.status(500).json({
+    const statusCode = err instanceof Error && 'statusCode' in err
+      ? (err as { statusCode: number }).statusCode
+      : 500;
+
+    return res.status(statusCode).json({
       status: 'error',
       message: err.message,
     });
