@@ -27,6 +27,11 @@ export class CitizenRegistrationService {
       throw new AppError('E-mail já está cadastrado');
     }
 
+    const existingCpf = await this.userRepository.findByCpf(citizenData.cpf);
+    if (existingCpf) {
+      throw new AppError('CPF já cadastrado');
+    }
+
     const user = await UserFactory.createWithHashedPassword(
       userData.email,
       userData.password,

@@ -48,6 +48,32 @@ export class UserPrismaRepository implements IUserRepository {
       : null;
   }
 
+  async findByCpf(cpf: string): Promise<User | null> {
+    const user = await prisma.user.findFirst({
+      where: {
+        citizen: {
+          cpf
+        },
+        deletedAt: null
+      },
+      include: {
+        citizen: true
+      }
+    });
+
+    return user
+      ? new User({
+        id: user.id,
+        email: new Email(user.email),
+        password: new Password(user.password),
+        userType: user.userType as UserType,
+        deletedAt: user.deletedAt,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt
+      })
+      : null;
+  }
+
   async findById(id: string): Promise<User | null> {
     const user = await prisma.user.findFirst({
       where: {

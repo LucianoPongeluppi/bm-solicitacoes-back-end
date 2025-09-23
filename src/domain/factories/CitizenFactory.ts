@@ -14,7 +14,7 @@ export class CitizenFactory {
       city: string;
       district: string;
       street: string;
-      number: number;
+      number: number | null;
       complement?: string | null;
     };
     userId: string;

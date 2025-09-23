@@ -34,11 +34,11 @@
 - [x] Pegar o usuário pelo token
 - [x] Adicionar validações nos endpoints
 - [x] Alterar atributos de colheita para uma Entidade de colheitas
+- [x] Lançar erro ao alterar a senha (quando a senha atual estiver errada)
+- [x] Verificar cpf e lançar erro
 
 ## 🚀 Próximos Passos
 - [ ] Revisar código/testar fluxo completo
-- [ ] Verificar cpf e lançar erro
-- [ ] Lançar erro ao alterar a senha (quando a senha atual estiver errada)
 
 ## ➕ Adicionais
 - [ ] KML

@@ -17,9 +17,8 @@ export class CreateUser {
     const rawPassword = new Password(data.password);
 
     const existing = await this.userRepository.findByEmail(email.getValue());
-
     if (existing) {
-      throw new AppError('Usuário já cadastrado');
+      throw new AppError('E-mail já cadastrado');
     }
 
     const hash = await this.hasher.hash(rawPassword.getValue());

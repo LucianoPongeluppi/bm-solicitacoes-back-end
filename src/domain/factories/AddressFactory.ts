@@ -7,7 +7,7 @@ export class AddressFactory {
     city: string;
     district: string;
     street: string;
-    number: number;
+    number: number | null;
     complement?: string | null;
   }): Address {
     return new Address(data);
