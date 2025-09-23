@@ -4,7 +4,7 @@ type SiteProps = {
   id?: string | null;
   citizenId: string;
   name: string;
-  areaInKm: number;
+  areaInSquareMt: number;
   latitude: number;
   longitude: number;
   workers: number;
@@ -15,7 +15,7 @@ export class Site {
   public readonly id: string | null;
   public readonly citizenId: string;
   public readonly name: string;
-  public readonly areaInKm: number;
+  public readonly areaInSquareMt: number;
   public readonly latitude: number;
   public readonly longitude: number;
   public readonly workers: number;
@@ -25,7 +25,7 @@ export class Site {
     this.id = props.id ?? null;
     this.citizenId = props.citizenId;
     this.name = props.name;
-    this.areaInKm = props.areaInKm;
+    this.areaInSquareMt = props.areaInSquareMt;
     this.latitude = props.latitude;
     this.longitude = props.longitude;
     this.workers = props.workers;

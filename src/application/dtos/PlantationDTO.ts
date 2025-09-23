@@ -1,9 +1,7 @@
 export type CreatePlantationDTO = {
-  areaInKm: number;
-  plantedQuantityInKg: number;
+  areaInSquareMt: number;
+  plantedQuantity: number;
   plantedDate: Date;
-  harvestedQuantityInKg?: number;
-  harvestedDate?: Date;
   siteId: string;
   cropTypeId: string;
 };
@@ -12,11 +10,9 @@ export type UpdatePlantationDTO = Partial<Omit<CreatePlantationDTO, 'siteId'>>;
 
 export type PlantationResponseDTO = {
   id: string;
-  areaInKm: number;
-  plantedQuantityInKg: number;
+  areaInSquareMt: number;
+  plantedQuantity: number;
   plantedDate: Date;
-  harvestedQuantityInKg: number | null;
-  harvestedDate: Date | null;
   isActive: boolean;
   siteId: string;
   cropType: {

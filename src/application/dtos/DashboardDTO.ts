@@ -11,7 +11,6 @@ export interface RequestStatsDTO {
   requestsByCategory: Array<{
     categoryName: string;
     count: number;
-    color: string;
   }>;
 }
 

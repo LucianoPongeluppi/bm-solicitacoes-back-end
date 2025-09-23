@@ -18,11 +18,9 @@ export class CreatePlantation {
     }
 
     const plantation = new Plantation({
-      areaInKm: data.areaInKm,
-      plantedQuantityInKg: data.plantedQuantityInKg,
+      areaInSquareMt: data.areaInSquareMt,
+      plantedQuantity: data.plantedQuantity,
       plantedDate: data.plantedDate,
-      harvestedQuantityInKg: data.harvestedQuantityInKg,
-      harvestedDate: data.harvestedDate,
       siteId: data.siteId,
       cropType
     });

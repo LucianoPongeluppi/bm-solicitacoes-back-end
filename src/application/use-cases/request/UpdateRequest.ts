@@ -34,7 +34,6 @@ export class UpdateRequest {
       date: data.date || existingRequest.date,
       description: data.description || existingRequest.description,
       category,
-      images: existingRequest.images
     });
 
     return await this.requestRepository.update(updatedRequest);

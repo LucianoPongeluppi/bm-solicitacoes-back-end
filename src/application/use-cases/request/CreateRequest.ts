@@ -1,5 +1,4 @@
 import { Request } from '@/domain/entities/Request';
-import { Image } from '@/domain/entities/Image';
 import { IRequestRepository } from '@/domain/repositories/IRequestRepository';
 import { ICategoryRepository } from '@/domain/repositories/ICategoryRepository';
 import { CreateRequestDTO } from '@/application/dtos/RequestDTO';
@@ -19,15 +18,12 @@ export class CreateRequest {
       throw new AppError('Categoria não encontrada', 404);
     }
 
-    const images = data.images?.map((img) => new Image({ url: img.url })) || [];
-
     const request = new Request({
       siteId: data.siteId,
       status: RequestStatus.OPEN,
       date: data.date,
       description: data.description,
       category,
-      images
     });
 
     return await this.requestRepository.create(request);

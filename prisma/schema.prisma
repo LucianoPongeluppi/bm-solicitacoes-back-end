@@ -112,7 +112,7 @@ model Address {
   city       String  @db.VarChar(100)
   district   String  @db.VarChar(100)
   street     String  @db.VarChar(150)
-  number     Int
+  number     Int?
   complement String? @db.VarChar(100)
 
   citizenId String? @unique @map("citizen_id")
@@ -125,56 +125,66 @@ model Address {
 }
 
 model Site {
-  id          String       @id @default(uuid())
-  name        String       @db.VarChar(100)
-  workers     Int
-  areaInKm    Int          @map("area_in_km")
-  latitude    Float
-  longitude   Float
-  address     Address?
-  citizenId   String       @map("citizen_id")
-  citizen     Citizen      @relation(fields: [citizenId], references: [id])
-  plantations Plantation[]
-  requests    Request[]
+  id             String       @id @default(uuid())
+  name           String       @db.VarChar(100)
+  workers        Int
+  areaInSquareMt Int          @map("area_in_square_mt")
+  latitude       Float
+  longitude      Float
+  address        Address?
+  citizenId      String       @map("citizen_id")
+  citizen        Citizen      @relation(fields: [citizenId], references: [id])
+  plantations    Plantation[]
+  requests       Request[]
 
   @@map("sites")
 }
 
 model CropType {
-  id               String       @id @default(uuid())
-  name             String       @unique @db.VarChar(100)
-  description      String?      @db.VarChar(255)
-  colorHexadecimal String       @map("color_hexadecimal") @db.VarChar(20)
-  isActive         Boolean      @default(true) @map("is_active")
-  createdAt        DateTime     @default(now()) @map("created_at")
-  updatedAt        DateTime     @updatedAt @map("updated_at")
-  plantations      Plantation[]
+  id          String       @id @default(uuid())
+  name        String       @unique @db.VarChar(100)
+  description String?      @db.VarChar(255)
+  isActive    Boolean      @default(true) @map("is_active")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+  plantations Plantation[]
 
   @@map("plantation_types")
 }
 
 model Plantation {
-  id                    String    @id @default(uuid())
-  areaInKm              Float     @map("area_in_km")
-  plantedQuantityInKg   Int       @map("planted_quantity_in_kg")
-  plantedDate           DateTime  @map("planted_date")
-  harvestedQuantityInKg Int?      @map("harvested_quantity_in_kg")
-  harvestedDate         DateTime? @map("harvested_date")
-  isActive              Boolean   @default(true) @map("is_active")
-  createdAt             DateTime  @default(now()) @map("created_at")
-  updatedAt             DateTime  @updatedAt @map("updated_at")
-  siteId                String    @map("site_id")
-  site                  Site      @relation(fields: [siteId], references: [id], onDelete: Cascade)
-  cropTypeId            String    @map("crop_type_id")
-  cropType              CropType  @relation(fields: [cropTypeId], references: [id])
+  id              String    @id @default(uuid())
+  plot            String    @map("plot") @db.VarChar(50)
+  areaInSquareMt  Float     @map("area_in_square_mt")
+  plantedQuantity Int       @map("planted_quantity")
+  plantedDate     DateTime  @map("planted_date")
+  isActive        Boolean   @default(true) @map("is_active")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  updatedAt       DateTime  @updatedAt @map("updated_at")
+  siteId          String    @map("site_id")
+  site            Site      @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  cropTypeId      String    @map("crop_type_id")
+  cropType        CropType  @relation(fields: [cropTypeId], references: [id])
+  harvest         Harvest[]
 
   @@map("plantations")
+}
+
+model Harvest {
+  id           String     @id @default(uuid())
+  quantityInKg Int        @map("quantity_in_kg")
+  harvestDate  DateTime   @map("harvest_date")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  plantationId String     @map("plantation_id")
+  plantation   Plantation @relation(fields: [plantationId], references: [id], onDelete: Cascade)
+
+  @@map("harvests")
 }
 
 model Category {
   id        String    @id @default(uuid())
   name      String    @db.VarChar(100)
-  color     String    @db.VarChar(20)
   isActive  Boolean   @default(true) @map("is_active")
   createdAt DateTime  @default(now()) @map("created_at")
   updatedAt DateTime  @updatedAt @map("updated_at")
@@ -196,20 +206,8 @@ model Request {
   site        Site?         @relation(fields: [siteId], references: [id], onDelete: SetNull)
   categoryId  String        @map("category_id")
   category    Category      @relation(fields: [categoryId], references: [id])
-  images      Image[]
 
   @@map("requests")
-}
-
-model Image {
-  id        String   @id @default(uuid())
-  url       String
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
-  requestId String   @map("request_id")
-  request   Request  @relation(fields: [requestId], references: [id])
-
-  @@map("images")
 }
 
 model Term {

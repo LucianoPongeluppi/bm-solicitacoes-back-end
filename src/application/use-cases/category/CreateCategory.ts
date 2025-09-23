@@ -8,7 +8,6 @@ export class CreateCategory {
   async execute(data: CreateCategoryDTO): Promise<Category> {
     const category = new Category({
       name: data.name,
-      color: data.color,
       isActive: true
     });
 

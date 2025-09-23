@@ -5,7 +5,6 @@ export class CropTypeFactory {
     id?: string;
     name: string;
     description?: string;
-    colorHexadecimal: string;
     isActive?: boolean;
   }): CropType {
 
@@ -13,7 +12,6 @@ export class CropTypeFactory {
       id: data.id,
       name: data.name,
       description: data.description,
-      colorHexadecimal: data.colorHexadecimal,
       isActive: data.isActive ?? true,
     });
   }

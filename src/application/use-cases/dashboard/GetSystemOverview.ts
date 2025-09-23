@@ -48,7 +48,6 @@ export class GetSystemOverview {
       return {
         categoryName: category.name,
         count,
-        color: category.color
       };
     });
 

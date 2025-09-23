@@ -9,7 +9,6 @@ const createRequestSchema = z.object({
     }),
     description: z.string(),
     categoryId: z.string(),
-    images: z.array(z.object({ url: z.string() })).optional(),
   })
 });
 
@@ -21,7 +20,6 @@ const updateRequestSchema = z.object({
     }).optional(),
     description: z.string().optional(),
     categoryId: z.string().optional(),
-    images: z.array(z.object({ url: z.string() })).optional(),
   })
 });
 

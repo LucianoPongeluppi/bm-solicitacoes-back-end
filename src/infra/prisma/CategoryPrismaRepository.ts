@@ -6,7 +6,6 @@ import { Category } from '@/domain/entities/Category';
 type PrismaCategory = {
     id: string;
     name: string;
-    color: string;
     isActive: boolean;
 };
 
@@ -15,7 +14,6 @@ export class CategoryPrismaRepository implements ICategoryRepository {
     const created = await prisma.category.create({
       data: {
         name: category.name,
-        color: category.color,
         isActive: category.isActive,
       },
     });
@@ -56,7 +54,6 @@ export class CategoryPrismaRepository implements ICategoryRepository {
 
     const updateData = {
       name: data.name ?? existing.name,
-      color: data.color ?? existing.color,
       isActive: data.isActive ?? existing.isActive,
     };
 
@@ -87,7 +84,6 @@ export class CategoryPrismaRepository implements ICategoryRepository {
     return new Category({
       id: category.id,
       name: category.name,
-      color: category.color,
       isActive: category.isActive,
     });
   }

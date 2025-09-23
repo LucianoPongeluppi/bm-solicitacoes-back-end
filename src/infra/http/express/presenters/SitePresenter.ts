@@ -3,7 +3,7 @@ import { Site } from '@/domain/entities/Site';
 interface SiteResponse {
   id: string | null;
   name: string;
-  areaInKm: number;
+  areaInSquareMt: number;
   latitude: number;
   longitude: number;
   workers: number;
@@ -23,7 +23,7 @@ export class SitePresenter {
     return {
       id: site.id,
       name: site.name,
-      areaInKm: site.areaInKm,
+      areaInSquareMt: site.areaInSquareMt,
       latitude: site.latitude,
       longitude: site.longitude,
       workers: site.workers,

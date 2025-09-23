@@ -5,7 +5,7 @@ type CitizenProps = {
   city: string;
   district: string;
   street: string;
-  number: number;
+  number: number | null;
   complement?: string | null;
 };
 
@@ -16,7 +16,7 @@ export class Address {
   public readonly city: string;
   public readonly district: string;
   public readonly street: string;
-  public readonly number: number;
+  public readonly number: number | null;
   public readonly complement?: string | null;
 
   constructor(props: CitizenProps) {

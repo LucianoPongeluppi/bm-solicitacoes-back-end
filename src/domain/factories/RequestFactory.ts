@@ -1,7 +1,6 @@
 import { Request } from '../entities/Request';
 import { RequestStatus } from '../enums/RequestStatus';
 import { Category } from '../entities/Category';
-import { Image } from '../entities/Image';
 
 type RequestFactoryProps = {
   id?: string;
@@ -10,7 +9,6 @@ type RequestFactoryProps = {
   date: Date;
   description: string;
   category: Category;
-  images?: Image[];
 };
 
 export class RequestFactory {
@@ -21,7 +19,6 @@ export class RequestFactory {
       date: data.date,
       description: data.description,
       category: data.category,
-      images: data.images || [],
     });
   }
 }

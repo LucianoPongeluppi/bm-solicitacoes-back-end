@@ -1,7 +1,7 @@
 export type CreateSiteDTO = {
   citizenId: string;
   name: string;
-  areaInKm: number;
+  areaInSquareMt: number;
   latitude: number;
   longitude: number;
   workers: number;

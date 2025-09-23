@@ -5,28 +5,11 @@ import { AppError } from '@/shared/error/AppError';
 import { Site } from '@/domain/entities/Site';
 import { Prisma } from '@prisma/client';
 
-type PrismaSite = {
-    address: {
-        number: number;
-        id: string;
-        citizenId: string | null;
-        zipCode: string;
-        state: string;
-        city: string;
-        district: string;
-        street: string;
-        complement: string | null;
-        siteId: string | null;
-    } | null;
-} & {
-    id: string;
-    name: string;
-    workers: number;
-    areaInKm: number;
-    latitude: number;
-    longitude: number;
-    citizenId: string;
-};
+type PrismaSite = Prisma.SiteGetPayload<{
+  include: {
+    address: true;
+  };
+}>;
 
 export class SitePrismaRepository implements ISiteRepository {
   async create(site: Site): Promise<Site> {
@@ -34,7 +17,7 @@ export class SitePrismaRepository implements ISiteRepository {
       data: {
         citizenId: site.citizenId,
         name: site.name,
-        areaInKm: site.areaInKm,
+        areaInSquareMt: site.areaInSquareMt,
         workers: site.workers,
         latitude: site.latitude,
         longitude: site.longitude,
@@ -120,7 +103,7 @@ export class SitePrismaRepository implements ISiteRepository {
     const updateData = {
       name: data.name ?? existing.name,
       workers: data.workers ?? existing.workers,
-      areaInKm: data.areaInKm ?? existing.areaInKm,
+      areaInSquareMt: data.areaInSquareMt ?? existing.areaInSquareMt,
       latitude: data.latitude ?? existing.latitude,
       longitude: data.longitude ?? existing.longitude,
       address: {
@@ -172,7 +155,7 @@ export class SitePrismaRepository implements ISiteRepository {
       citizenId: site.citizenId,
       id: site.id,
       name: site.name,
-      areaInKm: site.areaInKm,
+      areaInSquareMt: site.areaInSquareMt,
       latitude: site.latitude,
       longitude: site.longitude,
       workers: site.workers,

@@ -9,18 +9,13 @@ type RequestResponse = {
   category: {
     id: string;
     name: string;
-    color: string;
     isActive: boolean;
   };
-  images: Array<{
-    id: string;
-    url: string;
-  }>;
   site: {
     id: string;
     name: string;
     workers: number;
-    areaInKm: number;
+    areaInSquareMt: number;
     latitude: number;
     longitude: number;
     citizenId: string;
@@ -48,18 +43,13 @@ export class RequestPresenter {
       category: {
         id: request.category.id!,
         name: request.category.name,
-        color: request.category.color,
         isActive: request.category.isActive,
       },
-      images: request.images.map(image => ({
-        id: image.id!,
-        url: image.url,
-      })),
       site: request.site ? {
         id: request.site.id!,
         name: request.site.name,
         workers: request.site.workers,
-        areaInKm: request.site.areaInKm,
+        areaInSquareMt: request.site.areaInSquareMt,
         latitude: request.site.latitude,
         longitude: request.site.longitude,
         citizenId: request.site.citizenId,

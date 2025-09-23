@@ -2,8 +2,8 @@ import { z } from 'zod';
 
 const createPlantationSchema = z.object({
   body: z.object({
-    areaInKm: z.number().min(0.1, 'Área deve ser maior que 0'),
-    plantedQuantityInKg: z.number().min(0.1, 'Quantidade plantada deve ser maior que 0'),
+    areaInSquareMt: z.number().min(0.1, 'Área deve ser maior que 0'),
+    plantedQuantity: z.number().min(0.1, 'Quantidade plantada deve ser maior que 0'),
     plantedDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
       message: 'Data de plantio inválida',
     }),
@@ -14,14 +14,10 @@ const createPlantationSchema = z.object({
 
 const updatePlantationSchema = z.object({
   body: z.object({
-    areaInKm: z.number().min(0.1, 'Área deve ser maior que 0').optional(),
-    plantedQuantityInKg: z.number().min(0.1, 'Quantidade plantada deve ser maior que 0').optional(),
+    areaInSquareMt: z.number().min(0.1, 'Área deve ser maior que 0').optional(),
+    plantedQuantity: z.number().min(0.1, 'Quantidade plantada deve ser maior que 0').optional(),
     plantedDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
       message: 'Data de plantio inválida',
-    }).optional(),
-    harvestedQuantityInKg: z.number().min(0, 'Quantidade colhida deve ser maior ou igual a 0').optional(),
-    harvestedDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
-      message: 'Data de colheita inválida',
     }).optional(),
     isActive: z.boolean().optional(),
     siteId: z.string().optional(),

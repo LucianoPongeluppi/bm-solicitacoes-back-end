@@ -1,44 +1,33 @@
 import { Plantation } from '@/domain/entities/Plantation';
 import { CropType } from '@/domain/entities/CropType';
+import { Harvest } from '@/domain/entities/Harvest';
 import { IPlantationRepository } from '@/domain/repositories/IPlantationRepository';
 import { prisma } from '@/config/prisma';
 import { AppError } from '@/shared/error/AppError';
+import { Prisma } from '@prisma/client';
 
-type PrismaCropType = {
-    cropType: {
-        id: string;
-        isActive: boolean;
-        name: string;
-        description: string | null;
-        colorHexadecimal: string;
-    };
-} & {
-    id: string;
-    areaInKm: number;
-    plantedQuantityInKg: number;
-    plantedDate: Date;
-    harvestedQuantityInKg: number | null;
-    harvestedDate: Date | null;
-    isActive: boolean;
-    siteId: string;
-    cropTypeId: string;
-};
+type PrismaCropType = Prisma.PlantationGetPayload<{
+  include: {
+    cropType: true;
+    harvest: true;
+  };
+}>;
 
 export class PlantationPrismaRepository implements IPlantationRepository {
   async create(plantation: Plantation): Promise<Plantation> {
     const created = await prisma.plantation.create({
       data: {
-        areaInKm: plantation.areaInKm,
-        plantedQuantityInKg: plantation.plantedQuantityInKg,
+        plot: plantation.plot || 'Plot-' + Date.now(),
+        areaInSquareMt: plantation.areaInSquareMt,
+        plantedQuantity: plantation.plantedQuantity,
         plantedDate: plantation.plantedDate,
-        harvestedQuantityInKg: plantation.harvestedQuantityInKg,
-        harvestedDate: plantation.harvestedDate,
         isActive: plantation.isActive,
         siteId: plantation.siteId,
         cropTypeId: plantation.cropType.id!
       },
       include: {
-        cropType: true
+        cropType: true,
+        harvest: true
       }
     });
 
@@ -49,7 +38,8 @@ export class PlantationPrismaRepository implements IPlantationRepository {
     const plantation = await prisma.plantation.findUnique({
       where: { id },
       include: {
-        cropType: true
+        cropType: true,
+        harvest: true
       }
     });
 
@@ -61,7 +51,8 @@ export class PlantationPrismaRepository implements IPlantationRepository {
   async findAll(): Promise<Plantation[]> {
     const plantations = await prisma.plantation.findMany({
       include: {
-        cropType: true
+        cropType: true,
+        harvest: true
       },
       orderBy: {
         createdAt: 'desc'
@@ -75,7 +66,8 @@ export class PlantationPrismaRepository implements IPlantationRepository {
     const plantations = await prisma.plantation.findMany({
       where: { siteId },
       include: {
-        cropType: true
+        cropType: true,
+        harvest: true
       },
       orderBy: {
         createdAt: 'desc'
@@ -89,7 +81,8 @@ export class PlantationPrismaRepository implements IPlantationRepository {
     const plantations = await prisma.plantation.findMany({
       where: { cropTypeId },
       include: {
-        cropType: true
+        cropType: true,
+        harvest: true
       },
       orderBy: {
         createdAt: 'desc'
@@ -110,11 +103,9 @@ export class PlantationPrismaRepository implements IPlantationRepository {
     }
 
     const updateData = {
-      areaInKm: plantationData.areaInKm ?? existing.areaInKm,
-      plantedQuantityInKg: plantationData.plantedQuantityInKg ?? existing.plantedQuantityInKg,
+      areaInSquareMt: plantationData.areaInSquareMt ?? existing.areaInSquareMt,
+      plantedQuantity: plantationData.plantedQuantity ?? existing.plantedQuantity,
       plantedDate: plantationData.plantedDate ?? existing.plantedDate,
-      harvestedQuantityInKg: plantationData.harvestedQuantityInKg ?? existing.harvestedQuantityInKg,
-      harvestedDate: plantationData.harvestedDate ?? existing.harvestedDate,
       isActive: plantationData.isActive ?? existing.isActive,
       cropTypeId: plantationData.cropType?.id ?? undefined,
     };
@@ -123,7 +114,8 @@ export class PlantationPrismaRepository implements IPlantationRepository {
       where: { id },
       data: updateData,
       include: {
-        cropType: true
+        cropType: true,
+        harvest: true
       }
     });
 
@@ -140,21 +132,29 @@ export class PlantationPrismaRepository implements IPlantationRepository {
     const cropType = new CropType({
       id: prismaPlantation.cropType.id,
       name: prismaPlantation.cropType.name,
-      colorHexadecimal: prismaPlantation.cropType.colorHexadecimal,
       description: prismaPlantation.cropType.description ?? undefined,
       isActive: prismaPlantation.cropType.isActive
     });
 
+    const harvests = prismaPlantation.harvest.map(harvest => new Harvest({
+      id: harvest.id,
+      quantityInKg: harvest.quantityInKg,
+      harvestDate: harvest.harvestDate,
+      plantationId: harvest.plantationId,
+      createdAt: harvest.createdAt,
+      updatedAt: harvest.updatedAt
+    }));
+
     return new Plantation({
       id: prismaPlantation.id,
-      areaInKm: prismaPlantation.areaInKm,
-      plantedQuantityInKg: prismaPlantation.plantedQuantityInKg,
+      plot: prismaPlantation.plot,
+      areaInSquareMt: prismaPlantation.areaInSquareMt,
+      plantedQuantity: prismaPlantation.plantedQuantity,
       plantedDate: prismaPlantation.plantedDate,
-      harvestedQuantityInKg: prismaPlantation.harvestedQuantityInKg,
-      harvestedDate: prismaPlantation.harvestedDate,
       isActive: prismaPlantation.isActive,
       siteId: prismaPlantation.siteId,
-      cropType
+      cropType,
+      harvests
     });
   }
 }

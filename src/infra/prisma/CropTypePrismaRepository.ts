@@ -8,7 +8,6 @@ type PrismaCropType = {
     name: string;
     isActive: boolean;
     description: string | null;
-    colorHexadecimal: string;
 };
 
 export class CropTypePrismaRepository implements ICropTypeRepository {
@@ -17,7 +16,6 @@ export class CropTypePrismaRepository implements ICropTypeRepository {
       data: {
         name: cropType.name,
         description: cropType.description ?? null,
-        colorHexadecimal: cropType.colorHexadecimal,
         isActive: cropType.isActive,
       },
     });
@@ -58,7 +56,6 @@ export class CropTypePrismaRepository implements ICropTypeRepository {
 
     const updateData = {
       name: data.name ?? existing.name,
-      colorHexadecimal: data.colorHexadecimal?? existing.colorHexadecimal,
       description: data.description ?? existing.description,
       isActive: data.isActive ?? existing.isActive,
     };
@@ -91,7 +88,6 @@ export class CropTypePrismaRepository implements ICropTypeRepository {
       id: cropType.id,
       name: cropType.name,
       description: cropType.description ?? undefined,
-      colorHexadecimal: cropType.colorHexadecimal,
       isActive: cropType.isActive,
     });
   }

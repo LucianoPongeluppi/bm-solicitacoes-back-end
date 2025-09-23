@@ -6,9 +6,6 @@ export type CreateRequestDTO = {
   date: Date;
   description: string;
   categoryId: string;
-  images?: Array<{
-    url: string;
-  }>;
 };
 
 export type UpdateRequestDTO = Partial<Omit<CreateRequestDTO, 'siteId'>> & {

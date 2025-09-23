@@ -9,7 +9,6 @@ export class CreateCropType {
     const cropType = new CropType({
       name: data.name,
       description: data.description,
-      colorHexadecimal: data.colorHexadecimal,
       isActive: true
     });
 

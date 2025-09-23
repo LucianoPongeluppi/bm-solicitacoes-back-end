@@ -5,7 +5,7 @@ export class SiteFactory {
   static create(data: {
     citizenId: string;
     name: string;
-    areaInKm: number;
+    areaInSquareMt: number;
     latitude: number;
     longitude: number;
     workers: number;
@@ -22,7 +22,7 @@ export class SiteFactory {
     return new Site({
       citizenId: data.citizenId,
       name: data.name,
-      areaInKm: data.areaInKm,
+      areaInSquareMt: data.areaInSquareMt,
       latitude: data.latitude,
       longitude: data.longitude,
       workers: data.workers,

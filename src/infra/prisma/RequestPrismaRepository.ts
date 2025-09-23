@@ -2,7 +2,6 @@ import { Request } from '@/domain/entities/Request';
 import { IRequestRepository, FindAllRequestsParams } from '@/domain/repositories/IRequestRepository';
 import { prisma } from '@/config/prisma';
 import { Category } from '@/domain/entities/Category';
-import { Image } from '@/domain/entities/Image';
 import { RequestStatus } from '@/domain/enums/RequestStatus';
 import { AppError } from '@/shared/error/AppError';
 import { Prisma } from '@prisma/client';
@@ -12,7 +11,6 @@ import { Address } from '@/domain/entities/Address';
 type RequestWithIncludes = Prisma.RequestGetPayload<{
   include: {
     category: true;
-    images: true;
     site: {
       include: {
         address: true;
@@ -30,15 +28,9 @@ export class RequestPrismaRepository implements IRequestRepository {
         date: request.date,
         description: request.description,
         categoryId: request.category.id!,
-        images: {
-          create: request.images.map(image => ({
-            url: image.url
-          }))
-        }
       },
       include: {
         category: true,
-        images: true,
         site: {
           include: { address: true }
         },
@@ -53,7 +45,6 @@ export class RequestPrismaRepository implements IRequestRepository {
       where: { id },
       include: {
         category: true,
-        images: true,
         site: {
           include: { address: true }
         },
@@ -102,7 +93,6 @@ export class RequestPrismaRepository implements IRequestRepository {
       where,
       include: {
         category: true,
-        images: true,
         site: {
           include: { address: true }
         },
@@ -126,7 +116,6 @@ export class RequestPrismaRepository implements IRequestRepository {
       },
       include: {
         category: true,
-        images: true,
         site: {
           include: { address: true }
         },
@@ -144,7 +133,6 @@ export class RequestPrismaRepository implements IRequestRepository {
       where: { siteId },
       include: {
         category: true,
-        images: true,
         site: {
           include: { address: true }
         },
@@ -173,7 +161,6 @@ export class RequestPrismaRepository implements IRequestRepository {
       where: whereCondition,
       include: {
         category: true,
-        images: true,
         site: {
           include: {
             address: true,
@@ -208,7 +195,6 @@ export class RequestPrismaRepository implements IRequestRepository {
       },
       include: {
         category: true,
-        images: true,
         site: {
           include: { address: true }
         },
@@ -228,22 +214,14 @@ export class RequestPrismaRepository implements IRequestRepository {
     const category = new Category({
       id: prismaRequest.category.id,
       name: prismaRequest.category.name,
-      color: prismaRequest.category.color,
       isActive: prismaRequest.category.isActive
     });
-
-    const images = prismaRequest.images?.map((image) =>
-      new Image({
-        id: image.id,
-        url: image.url
-      })
-    ) || [];
 
     const site = prismaRequest.site ? new Site({
       id: prismaRequest.site.id,
       name: prismaRequest.site.name,
       workers: prismaRequest.site.workers,
-      areaInKm: prismaRequest.site.areaInKm,
+      areaInSquareMt: prismaRequest.site.areaInSquareMt,
       latitude: prismaRequest.site.latitude,
       longitude: prismaRequest.site.longitude,
       citizenId: prismaRequest.site.citizenId,
@@ -266,7 +244,6 @@ export class RequestPrismaRepository implements IRequestRepository {
       date: prismaRequest.date,
       description: prismaRequest.description,
       category: category,
-      images,
       site: site,
     });
   }
