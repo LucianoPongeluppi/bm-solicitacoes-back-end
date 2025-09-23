@@ -21,6 +21,7 @@ describe('CitizenRegistrationService', () => {
     userRepository = {
       create: jest.fn(),
       findByEmail: jest.fn(),
+      findByCpf: jest.fn(),
       findById: jest.fn(),
       findAllActive: jest.fn(),
       findByIdIncludingDeleted: jest.fn(),
