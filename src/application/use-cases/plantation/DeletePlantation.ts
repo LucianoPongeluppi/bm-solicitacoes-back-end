@@ -8,7 +8,7 @@ export class DeletePlantation {
     const plantation = await this.plantationRepository.findById(id);
 
     if (!plantation) {
-      throw new AppError('Plantaçã não encontrada', 404);
+      throw new AppError('Plantação não encontrada', 404);
     }
 
     await this.plantationRepository.delete(id);

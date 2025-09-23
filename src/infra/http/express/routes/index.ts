@@ -9,6 +9,7 @@ import { requestRoutes } from './requestRoutes';
 import { plantationRoutes } from './plantationRoutes';
 import { termRoutes } from './termRoutes';
 import { dashboardRoutes } from './dashboardRoutes';
+import { harvestRoutes } from './harvestRoutes';
 
 const router = Router();
 
@@ -18,6 +19,7 @@ router.use('/citizens', citizenRoutes);
 router.use('/crop-types', cropTypeRoutes);
 router.use('/dashboard', dashboardRoutes);
 router.use('/plantations', plantationRoutes);
+router.use('/harvests', harvestRoutes);
 router.use('/requests', requestRoutes);
 router.use('/sites', siteRoutes);
 router.use('/terms', termRoutes);

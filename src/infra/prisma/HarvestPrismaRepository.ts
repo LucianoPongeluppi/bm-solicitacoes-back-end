@@ -55,6 +55,7 @@ export class HarvestPrismaRepository implements IHarvestRepository {
   }
 
   async update(id: string, harvest: Harvest): Promise<Harvest> {
+
     const existing = await prisma.harvest.findUnique({ where: { id } });
     if (!existing) {
       throw new AppError('Colheita não encontrada');
