@@ -133,7 +133,7 @@ export class PlantationPrismaRepository implements IPlantationRepository {
       id: prismaPlantation.cropType.id,
       name: prismaPlantation.cropType.name,
       description: prismaPlantation.cropType.description ?? undefined,
-      status: prismaPlantation.cropType.status
+      isActive: prismaPlantation.cropType.isActive
     });
 
     const harvests = prismaPlantation.harvest.map(harvest => new Harvest({
