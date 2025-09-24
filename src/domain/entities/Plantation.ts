@@ -1,3 +1,4 @@
+import { PlantationStatus } from '../enums/PlantationStatus';
 import { CropType } from './CropType';
 import { Harvest } from './Harvest';
 
@@ -7,7 +8,7 @@ type PlantationProps = {
   areaInSquareMt: number;
   plantedQuantity: number;
   plantedDate: Date;
-  isActive?: boolean;
+  status?: PlantationStatus;
   siteId: string;
   cropType: CropType;
   harvests?: Harvest[];
@@ -19,7 +20,7 @@ export class Plantation {
   public readonly areaInSquareMt: number;
   public readonly plantedQuantity: number;
   public readonly plantedDate: Date;
-  public readonly isActive: boolean;
+  public readonly status: PlantationStatus;
   public readonly siteId: string;
   public readonly cropType: CropType;
   public readonly harvests: Harvest[];
@@ -30,7 +31,7 @@ export class Plantation {
     this.areaInSquareMt = props.areaInSquareMt;
     this.plantedQuantity = props.plantedQuantity;
     this.plantedDate = props.plantedDate;
-    this.isActive = props.isActive ?? true;
+    this.status = props.status ?? PlantationStatus.GROWING;
     this.siteId = props.siteId;
     this.cropType = props.cropType;
     this.harvests = props.harvests ?? [];

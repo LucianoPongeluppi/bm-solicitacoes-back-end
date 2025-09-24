@@ -19,7 +19,7 @@ const updatePlantationSchema = z.object({
     plantedDate: z.string().refine((date) => !isNaN(Date.parse(date)), {
       message: 'Data de plantio inválida',
     }).optional(),
-    isActive: z.boolean().optional(),
+    status: z.enum(['GROWING', 'FINISHED']).optional(),
     siteId: z.string().optional(),
     cropTypeId: z.string().optional(),
   })

@@ -1,3 +1,5 @@
+import { PlantationStatus } from '@/domain/enums/PlantationStatus';
+
 export type CreatePlantationDTO = {
   areaInSquareMt: number;
   plantedQuantity: number;
@@ -13,15 +15,13 @@ export type PlantationResponseDTO = {
   areaInSquareMt: number;
   plantedQuantity: number;
   plantedDate: Date;
-  isActive: boolean;
+  status: PlantationStatus;
   siteId: string;
   cropType: {
     id: string;
     name: string;
     description: string | null;
   };
-  createdAt: Date;
-  updatedAt: Date;
 };
 
 export type CreateCropTypeDTO = {

@@ -21,7 +21,7 @@ export class PlantationPrismaRepository implements IPlantationRepository {
         areaInSquareMt: plantation.areaInSquareMt,
         plantedQuantity: plantation.plantedQuantity,
         plantedDate: plantation.plantedDate,
-        isActive: plantation.isActive,
+        status: plantation.status,
         siteId: plantation.siteId,
         cropTypeId: plantation.cropType.id!
       },
@@ -106,7 +106,7 @@ export class PlantationPrismaRepository implements IPlantationRepository {
       areaInSquareMt: plantationData.areaInSquareMt ?? existing.areaInSquareMt,
       plantedQuantity: plantationData.plantedQuantity ?? existing.plantedQuantity,
       plantedDate: plantationData.plantedDate ?? existing.plantedDate,
-      isActive: plantationData.isActive ?? existing.isActive,
+      status: plantationData.status ?? existing.status,
       cropTypeId: plantationData.cropType?.id ?? undefined,
     };
 
@@ -133,7 +133,7 @@ export class PlantationPrismaRepository implements IPlantationRepository {
       id: prismaPlantation.cropType.id,
       name: prismaPlantation.cropType.name,
       description: prismaPlantation.cropType.description ?? undefined,
-      isActive: prismaPlantation.cropType.isActive
+      status: prismaPlantation.cropType.status
     });
 
     const harvests = prismaPlantation.harvest.map(harvest => new Harvest({
@@ -151,7 +151,7 @@ export class PlantationPrismaRepository implements IPlantationRepository {
       areaInSquareMt: prismaPlantation.areaInSquareMt,
       plantedQuantity: prismaPlantation.plantedQuantity,
       plantedDate: prismaPlantation.plantedDate,
-      isActive: prismaPlantation.isActive,
+      status: prismaPlantation.status,
       siteId: prismaPlantation.siteId,
       cropType,
       harvests
