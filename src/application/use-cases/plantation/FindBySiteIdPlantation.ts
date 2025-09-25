@@ -1,9 +1,9 @@
-import { IPlantationRepository } from '@/domain/repositories/IPlantationRepository';
+import { FindBySiteIdPlantationParams, IPlantationRepository } from '@/domain/repositories/IPlantationRepository';
 
 export class FindBySiteIdPlantation {
   constructor(private plantationRepository: IPlantationRepository) {}
 
-  async execute(siteId: string) {
-    return this.plantationRepository.findBySiteId(siteId);
+  async execute(params: FindBySiteIdPlantationParams) {
+    return this.plantationRepository.findBySiteId(params);
   }
 }

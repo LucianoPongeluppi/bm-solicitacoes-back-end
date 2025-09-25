@@ -37,7 +37,14 @@ export class PlantationController {
 
   async findBySiteId(req: Request, res: Response) {
     const { siteId } = req.params;
-    const plantations = await this.findBySiteIdPlantation.execute(siteId);
+    const params = req.query;
+
+    const processedParams = {
+      ...params,
+      siteId,
+    };
+
+    const plantations = await this.findBySiteIdPlantation.execute(processedParams);
 
     res.json(plantations);
   }

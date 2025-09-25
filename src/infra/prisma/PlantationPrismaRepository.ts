@@ -1,10 +1,11 @@
 import { Plantation } from '@/domain/entities/Plantation';
 import { CropType } from '@/domain/entities/CropType';
 import { Harvest } from '@/domain/entities/Harvest';
-import { IPlantationRepository } from '@/domain/repositories/IPlantationRepository';
+import { FindBySiteIdPlantationParams, IPlantationRepository } from '@/domain/repositories/IPlantationRepository';
 import { prisma } from '@/config/prisma';
 import { AppError } from '@/shared/error/AppError';
 import { Prisma } from '@prisma/client';
+import { PlantationStatus } from '@/domain/enums/PlantationStatus';
 
 type PrismaCropType = Prisma.PlantationGetPayload<{
   include: {
@@ -62,9 +63,11 @@ export class PlantationPrismaRepository implements IPlantationRepository {
     return plantations.map(plantation => this.mapToDomain(plantation));
   }
 
-  async findBySiteId(siteId: string): Promise<Plantation[]> {
+  async findBySiteId(params: FindBySiteIdPlantationParams): Promise<Plantation[]> {
+    const { siteId, status } = params;
+
     const plantations = await prisma.plantation.findMany({
-      where: { siteId },
+      where: { siteId, status },
       include: {
         cropType: true,
         harvest: true
@@ -151,7 +154,7 @@ export class PlantationPrismaRepository implements IPlantationRepository {
       areaInSquareMt: prismaPlantation.areaInSquareMt,
       plantedQuantity: prismaPlantation.plantedQuantity,
       plantedDate: prismaPlantation.plantedDate,
-      status: prismaPlantation.status,
+      status: prismaPlantation.status as PlantationStatus,
       siteId: prismaPlantation.siteId,
       cropType,
       harvests

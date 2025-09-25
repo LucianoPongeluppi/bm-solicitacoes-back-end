@@ -6,7 +6,6 @@
 - [ ] Criar documentação do projeto
 - [ ] Adicionar swagger nas rotas
 - [ ] Adicionar provider de enviar e-mail de recuperação de senha (Brevo) 
-- [ ] Adicionar status a plantação ("Em andamento" e "Finalizada")
 - [ ] Rota para finalizar plantação
 - [ ] Master ver problema de Requests/Plantations sem Site (problema da latitude/longitude)
 - [ ] Paginar rotas master
@@ -36,6 +35,7 @@
 - [x] Alterar atributos de colheita para uma Entidade de colheitas
 - [x] Lançar erro ao alterar a senha (quando a senha atual estiver errada)
 - [x] Verificar cpf e lançar erro
+- [x] Adicionar status a plantação ("Em andamento" e "Finalizada")
 
 ## 🚀 Próximos Passos
 - [ ] Revisar código/testar fluxo completo
