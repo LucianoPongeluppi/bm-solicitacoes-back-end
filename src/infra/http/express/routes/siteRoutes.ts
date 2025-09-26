@@ -36,7 +36,7 @@ router.use(authMiddleware);
 router.post('/', validateRequest(siteValidations.create), (req, res) =>
   siteController.create(req, res)
 );
-router.get('/', (req, res) => siteController.findAll(req, res));
+router.get('/', validateRequest(siteValidations.findAll), (req, res) => siteController.findAll(req, res));
 router.get('/:id', (req, res) =>
   siteController.findById(req, res)
 );

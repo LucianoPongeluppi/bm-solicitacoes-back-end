@@ -1,7 +1,13 @@
 import { Site } from '@/domain/entities/Site';
 
+type Range = { min: number; max: number };
+
 export interface FindAllSitesParams {
   userId?: string;
+  workers?: number | Range;
+  areaInSquareMt?: number | Range;
+  cropTypeIds?: string[];
+  requestTypeIds?: string[];
   startDate?: Date;
   endDate?: Date;
 }

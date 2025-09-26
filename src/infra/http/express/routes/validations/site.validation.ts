@@ -20,7 +20,25 @@ const updateSiteSchema = z.object({
   })
 });
 
+const rangeSchema = z.object({
+  min: z.coerce.number().min(0).optional(),
+  max: z.coerce.number().min(0).optional(),
+});
+
+const findAllSitesSchema = z.object({
+  query: z.object({
+    userId: z.string().optional(),
+    workers: z.union([z.coerce.number().min(0), rangeSchema]).optional(),
+    areaInSquareMt: z.union([z.coerce.number().min(0), rangeSchema]).optional(),
+    cropTypeIds: z.array(z.string()).optional(),
+    requestTypeIds: z.array(z.string()).optional(),
+    startDate: z.string().refine((date) => !date || !isNaN(Date.parse(date)), { message: 'Data de início inválida' }).optional(),
+    endDate: z.string().refine((date) => !date || !isNaN(Date.parse(date)), { message: 'Data de término inválida' }).optional()
+  })
+});
+
 export const siteValidations = {
   create: createSiteSchema,
   update: updateSiteSchema,
+  findAll: findAllSitesSchema
 };

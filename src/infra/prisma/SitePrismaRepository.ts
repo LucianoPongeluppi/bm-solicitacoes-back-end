@@ -46,6 +46,48 @@ export class SitePrismaRepository implements ISiteRepository {
       where.citizen = { user: { id: params.userId } };
     }
 
+    if (params?.workers) {
+      if (typeof params.workers === 'object' && params.workers !== null && ('min' in params.workers || 'max' in params.workers)) {
+        where.workers = {
+          ...(params.workers.min !== undefined ? { gte: Number(params.workers.min) } : {}),
+          ...(params.workers.max !== undefined ? { lte: Number(params.workers.max) } : {}),
+        };
+      } else {
+        where.workers = Number(params.workers);
+      }
+    }
+
+    if (params?.areaInSquareMt) {
+      if (typeof params.areaInSquareMt === 'object' && params.areaInSquareMt !== null && ('min' in params.areaInSquareMt || 'max' in params.areaInSquareMt)) {
+        where.areaInSquareMt = {
+          ...(params.areaInSquareMt.min !== undefined ? { gte: Number(params.areaInSquareMt.min) } : {}),
+          ...(params.areaInSquareMt.max !== undefined ? { lte: Number(params.areaInSquareMt.max) } : {}),
+        };
+      } else {
+        where.areaInSquareMt = Number(params.areaInSquareMt);
+      }
+    }
+
+    if (params?.cropTypeIds) {
+      where.plantations = {
+        some: {
+          cropType: {
+            id: { in: params.cropTypeIds }
+          }
+        }
+      };
+    }
+
+    if (params?.requestTypeIds) {
+      where.requests = {
+        some: {
+          category: {
+            id: { in: params.requestTypeIds }
+          }
+        }
+      };
+    }
+
     if (params?.startDate || params?.endDate) {
       where.requests = {
         some: {
