@@ -5,6 +5,9 @@ const envSchema = z.object({
   NODE_ENV: z.enum(['dev', 'test', 'production']).default('dev'),
   JWT_SECRET: z.string(),
   PORT: z.coerce.number().default(3333),
+  BREVO_API_KEY: z.string(),
+  BREVO_SENDER_EMAIL: z.email(),
+  BREVO_SENDER_NAME: z.string(),
 });
 
 const _env = envSchema.safeParse(process.env);

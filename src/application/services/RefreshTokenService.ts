@@ -14,7 +14,7 @@ export class RefreshTokenService {
     expiresAt.setDate(expiresAt.getDate() + 7); // 7 days
 
     const refreshToken = new RefreshToken(
-      randomUUID(), // Gera um UUID válido
+      randomUUID(),
       token,
       userId,
       expiresAt,
