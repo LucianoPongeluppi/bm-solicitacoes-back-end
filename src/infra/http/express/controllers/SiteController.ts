@@ -7,6 +7,7 @@ import { UpdateSite } from '@/application/use-cases/site/UpdateSite';
 import { SitePresenter } from '@/infra/http/express/presenters/SitePresenter';
 import { FindByCitizenId } from '@/application/use-cases/site/FindSiteByCitizenId';
 import { AuthenticatedRequest } from '../types/AuthRequest';
+import { transformQueryParams } from '@/shared/utils/queryParamsTransformer';
 
 export class SiteController {
   constructor(
@@ -27,8 +28,11 @@ export class SiteController {
   }
 
   async findAll(req: AuthenticatedRequest, res: Response): Promise<Response> {
-    const params = req.query;
     const user = req.user;
+
+    const params = transformQueryParams(req.query, {
+      dateFields: ['startDate', 'endDate']
+    });
 
     if (user) {
       params.userId = user.userType === 'CITIZEN' ? user.userId : undefined;

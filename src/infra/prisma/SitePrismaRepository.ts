@@ -42,6 +42,8 @@ export class SitePrismaRepository implements ISiteRepository {
   async findAll(params?: FindAllSitesParams): Promise<Site[]> {
     const where: Prisma.SiteWhereInput = {};
 
+    console.log('FindAllSitesParams:', params);
+
     if (params?.userId) {
       where.citizen = { user: { id: params.userId } };
     }
