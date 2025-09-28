@@ -48,6 +48,26 @@ export class UserPrismaRepository implements IUserRepository {
       : null;
   }
 
+  async findByEmailIncludingDeleted(email: string): Promise<User | null> {
+    const user = await prisma.user.findFirst({
+      where: {
+        email
+      }
+    });
+
+    return user
+      ? new User({
+        id: user.id,
+        email: new Email(user.email),
+        password: new Password(user.password),
+        userType: user.userType as UserType,
+        deletedAt: user.deletedAt,
+        createdAt: user.createdAt,
+        updatedAt: user.updatedAt
+      })
+      : null;
+  }
+
   async findByCpf(cpf: string): Promise<User | null> {
     const user = await prisma.user.findFirst({
       where: {
@@ -172,5 +192,43 @@ export class UserPrismaRepository implements IUserRepository {
         deletedAt: null
       }
     });
+  }
+
+  async restoreAndUpdateCitizen(id: string, citizenData: { name: string; cpf: string; phone: string }, addressData?: { zipCode: string; street: string; number: number; complement?: string; district: string; city: string; state: string }): Promise<void> {
+    // Restaurar o usuário e atualizar dados básicos do citizen
+    await prisma.user.update({
+      where: { id },
+      data: {
+        deletedAt: null,
+        citizen: {
+          update: {
+            name: citizenData.name,
+            cpf: citizenData.cpf,
+            phone: citizenData.phone,
+            isActive: true
+          }
+        }
+      }
+    });
+
+    // Se dados de endereço foram fornecidos, atualizar em operação separada
+    if (addressData) {
+      await prisma.citizen.update({
+        where: { userId: id },
+        data: {
+          address: {
+            update: {
+              zipCode: addressData.zipCode,
+              street: addressData.street,
+              number: addressData.number,
+              complement: addressData.complement,
+              district: addressData.district,
+              city: addressData.city,
+              state: addressData.state
+            }
+          }
+        }
+      });
+    }
   }
 }

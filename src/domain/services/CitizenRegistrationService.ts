@@ -27,6 +27,46 @@ export class CitizenRegistrationService {
       throw new AppError('E-mail já está cadastrado');
     }
 
+    const deletedUser = await this.userRepository.findByEmailIncludingDeleted(userData.email);
+
+    if (deletedUser && deletedUser.deletedAt) {
+      const existingCpf = await this.userRepository.findByCpf(citizenData.cpf);
+      if (existingCpf) {
+        throw new AppError('CPF já cadastrado');
+      }
+
+      await this.userRepository.restoreAndUpdateCitizen(deletedUser.id!, {
+        name: citizenData.name,
+        cpf: citizenData.cpf,
+        phone: citizenData.phone
+      }, {
+        zipCode: citizenData.address.zipCode,
+        street: citizenData.address.street,
+        number: citizenData.address.number || 0,
+        complement: citizenData.address.complement || undefined,
+        district: citizenData.address.district,
+        city: citizenData.address.city,
+        state: citizenData.address.state
+      });
+
+      if (userData.password) {
+        const hashedPassword = await this.hasher.hash(userData.password);
+        await this.userRepository.changePassword(deletedUser.id!, hashedPassword);
+      }
+
+      const restoredUser = await this.userRepository.findById(deletedUser.id!);
+      if (!restoredUser) {
+        throw new AppError('Erro ao restaurar usuário');
+      }
+
+      const restoredCitizen = await this.citizenRepository.findByUserId(restoredUser.id!);
+      if (!restoredCitizen) {
+        throw new AppError('Erro ao encontrar dados do cidadão restaurado');
+      }
+
+      return { user: restoredUser, citizen: restoredCitizen };
+    }
+
     const existingCpf = await this.userRepository.findByCpf(citizenData.cpf);
     if (existingCpf) {
       throw new AppError('CPF já cadastrado');

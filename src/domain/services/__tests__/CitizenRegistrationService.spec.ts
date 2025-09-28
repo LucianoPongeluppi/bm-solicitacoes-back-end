@@ -21,6 +21,7 @@ describe('CitizenRegistrationService', () => {
     userRepository = {
       create: jest.fn(),
       findByEmail: jest.fn(),
+      findByEmailIncludingDeleted: jest.fn(),
       findByCpf: jest.fn(),
       findById: jest.fn(),
       findAllActive: jest.fn(),
@@ -28,6 +29,7 @@ describe('CitizenRegistrationService', () => {
       changePassword: jest.fn(),
       softDelete: jest.fn(),
       restore: jest.fn(),
+      restoreAndUpdateCitizen: jest.fn(),
     };
 
     citizenRepository = {
@@ -179,5 +181,165 @@ describe('CitizenRegistrationService', () => {
         }
       )
     ).rejects.toThrow('Failed to create citizen');
+  });
+
+  describe('Account Recovery', () => {
+    it('should restore a deleted account when trying to create citizen with same email', async () => {
+      const userData = {
+        email: 'deleted@example.com',
+        password: 'NewPassword123@',
+        userType: UserType.CITIZEN,
+      };
+
+      const citizenData = {
+        name: 'John Restored',
+        cpf: '832.830.480-53',
+        phone: '(11) 99999-9999',
+        address: {
+          zipCode: '01234-567',
+          state: 'SP',
+          city: 'São Paulo',
+          district: 'Test District',
+          street: 'Test Street',
+          number: 123,
+        }
+      };
+
+      userRepository.findByEmail.mockResolvedValue(null);
+
+      const deletedUser = new User({
+        id: 'deleted-user-id',
+        email: new Email('deleted@example.com'),
+        password: new Password('OldPassword123@'),
+        userType: UserType.CITIZEN,
+        deletedAt: new Date('2023-01-01')
+      });
+
+      userRepository.findByEmailIncludingDeleted.mockResolvedValue(deletedUser);
+
+      userRepository.findByCpf.mockResolvedValue(null);
+
+      const hashedPassword = 'newHashedPassword';
+      passwordHasher.hash.mockResolvedValue(hashedPassword);
+
+      const restoredUser = new User({
+        id: 'deleted-user-id',
+        email: new Email('deleted@example.com'),
+        password: new Password('NewHashedPassword123@'),
+        userType: UserType.CITIZEN,
+        deletedAt: null
+      });
+      userRepository.findById.mockResolvedValue(restoredUser);
+
+      const restoredCitizen = new Citizen({
+        id: 'citizen-id',
+        name: 'John Restored',
+        cpf: new Cpf('832.830.480-53'),
+        phone: new Phone('(11) 99999-9999'),
+        userId: 'deleted-user-id',
+        address: new Address({
+          zipCode: '01234-567',
+          state: 'SP',
+          city: 'São Paulo',
+          district: 'Test District',
+          street: 'Test Street',
+          number: 123,
+        })
+      });
+      citizenRepository.findByUserId.mockResolvedValue(restoredCitizen);
+
+      userRepository.restoreAndUpdateCitizen.mockResolvedValue(undefined);
+
+      const result = await citizenRegistrationService.registerNewCitizen(userData, citizenData);
+
+      expect(userRepository.findByEmail).toHaveBeenCalledWith('deleted@example.com');
+      expect(userRepository.findByEmailIncludingDeleted).toHaveBeenCalledWith('deleted@example.com');
+      expect(userRepository.findByCpf).toHaveBeenCalledWith('832.830.480-53');
+      expect(userRepository.restoreAndUpdateCitizen).toHaveBeenCalledWith(
+        'deleted-user-id',
+        {
+          name: 'John Restored',
+          cpf: '832.830.480-53',
+          phone: '(11) 99999-9999'
+        },
+        {
+          zipCode: '01234-567',
+          street: 'Test Street',
+          number: 123,
+          complement: undefined,
+          district: 'Test District',
+          city: 'São Paulo',
+          state: 'SP'
+        }
+      );
+      expect(passwordHasher.hash).toHaveBeenCalledWith('NewPassword123@');
+      expect(userRepository.changePassword).toHaveBeenCalledWith('deleted-user-id', hashedPassword);
+      expect(userRepository.findById).toHaveBeenCalledWith('deleted-user-id');
+      expect(citizenRepository.findByUserId).toHaveBeenCalledWith('deleted-user-id');
+
+      expect(result.user).toBe(restoredUser);
+      expect(result.citizen).toBe(restoredCitizen);
+    });
+
+    it('should create new account normally when no deleted account exists', async () => {
+      const userData = {
+        email: 'newuser@example.com',
+        password: 'Password123@',
+        userType: UserType.CITIZEN,
+      };
+
+      const citizenData = {
+        name: 'Jane Doe',
+        cpf: '123.456.789-09',
+        phone: '(11) 99999-9999',
+        address: {
+          zipCode: '09876-543',
+          state: 'RJ',
+          city: 'Rio de Janeiro',
+          district: 'New District',
+          street: 'New Street',
+          number: 456,
+        }
+      };
+
+      userRepository.findByEmail.mockResolvedValue(null);
+      userRepository.findByEmailIncludingDeleted.mockResolvedValue(null);
+      userRepository.findByCpf.mockResolvedValue(null);
+
+      const hashedPassword = 'HashedPassword123@';
+      passwordHasher.hash.mockResolvedValue(hashedPassword);
+
+      const createdUser = new User({
+        id: 'new-user-id',
+        email: new Email('newuser@example.com'),
+        password: new Password('Password123@'),
+        userType: UserType.CITIZEN
+      });
+      userRepository.create.mockResolvedValue(createdUser);
+
+      const createdCitizen = new Citizen({
+        id: 'new-citizen-id',
+        name: 'Jane Doe',
+        cpf: new Cpf('123.456.789-09'),
+        phone: new Phone('(11) 99999-9999'),
+        userId: 'new-user-id',
+        address: new Address({
+          zipCode: '09876-543',
+          state: 'RJ',
+          city: 'Rio de Janeiro',
+          district: 'New District',
+          street: 'New Street',
+          number: 456,
+        })
+      });
+      citizenRepository.create.mockResolvedValue(createdCitizen);
+
+      const result = await citizenRegistrationService.registerNewCitizen(userData, citizenData);
+
+      expect(userRepository.create).toHaveBeenCalled();
+      expect(citizenRepository.create).toHaveBeenCalled();
+      expect(result.user).toBe(createdUser);
+      expect(result.citizen).toBe(createdCitizen);
+    });
   });
 });
