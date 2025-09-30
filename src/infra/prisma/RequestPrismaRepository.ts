@@ -7,6 +7,9 @@ import { AppError } from '@/shared/error/AppError';
 import { Prisma } from '@prisma/client';
 import { Site } from '@/domain/entities/Site';
 import { Address } from '@/domain/entities/Address';
+import { Citizen } from '@/domain/entities/Citizen';
+import { Cpf } from '@/domain/value-objects/Cpf';
+import { Phone } from '@/domain/value-objects/Phone';
 
 type RequestWithIncludes = Prisma.RequestGetPayload<{
   include: {
@@ -14,6 +17,12 @@ type RequestWithIncludes = Prisma.RequestGetPayload<{
     site: {
       include: {
         address: true;
+        citizen?: {
+          include: {
+            address: true;
+            user: true;
+          };
+        };
       };
     };
   };
@@ -32,7 +41,15 @@ export class RequestPrismaRepository implements IRequestRepository {
       include: {
         category: true,
         site: {
-          include: { address: true }
+          include: {
+            address: true,
+            citizen: {
+              include: {
+                address: true,
+                user: true
+              }
+            }
+          }
         },
       }
     });
@@ -46,7 +63,15 @@ export class RequestPrismaRepository implements IRequestRepository {
       include: {
         category: true,
         site: {
-          include: { address: true }
+          include: {
+            address: true,
+            citizen: {
+              include: {
+                address: true,
+                user: true
+              }
+            }
+          }
         },
       }
     });
@@ -94,7 +119,15 @@ export class RequestPrismaRepository implements IRequestRepository {
       include: {
         category: true,
         site: {
-          include: { address: true }
+          include: {
+            address: true,
+            citizen: {
+              include: {
+                address: true,
+                user: true
+              }
+            }
+          }
         },
       },
       orderBy: {
@@ -117,7 +150,15 @@ export class RequestPrismaRepository implements IRequestRepository {
       include: {
         category: true,
         site: {
-          include: { address: true }
+          include: {
+            address: true,
+            citizen: {
+              include: {
+                address: true,
+                user: true
+              }
+            }
+          }
         },
       },
       orderBy: {
@@ -134,7 +175,15 @@ export class RequestPrismaRepository implements IRequestRepository {
       include: {
         category: true,
         site: {
-          include: { address: true }
+          include: {
+            address: true,
+            citizen: {
+              include: {
+                address: true,
+                user: true
+              }
+            }
+          }
         },
       },
       orderBy: {
@@ -196,7 +245,15 @@ export class RequestPrismaRepository implements IRequestRepository {
       include: {
         category: true,
         site: {
-          include: { address: true }
+          include: {
+            address: true,
+            citizen: {
+              include: {
+                address: true,
+                user: true
+              }
+            }
+          }
         },
       }
     });
@@ -210,12 +267,36 @@ export class RequestPrismaRepository implements IRequestRepository {
     });
   }
 
-  private mapToDomain(prismaRequest: RequestWithIncludes): Request {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  private mapToDomain(prismaRequest: any): Request {
     const category = new Category({
       id: prismaRequest.category.id,
       name: prismaRequest.category.name,
       isActive: prismaRequest.category.isActive
     });
+
+    let citizen: Citizen | undefined;
+    if (prismaRequest.site?.citizen) {
+      const citizenAddress = prismaRequest.site.citizen.address ? new Address({
+        id: prismaRequest.site.citizen.address.id,
+        street: prismaRequest.site.citizen.address.street,
+        city: prismaRequest.site.citizen.address.city,
+        state: prismaRequest.site.citizen.address.state,
+        zipCode: prismaRequest.site.citizen.address.zipCode,
+        district: prismaRequest.site.citizen.address.district,
+        number: prismaRequest.site.citizen.address.number,
+        complement: prismaRequest.site.citizen.address.complement
+      }) : undefined;
+
+      citizen = new Citizen({
+        id: prismaRequest.site.citizen.id,
+        name: prismaRequest.site.citizen.name,
+        cpf: new Cpf(prismaRequest.site.citizen.cpf),
+        phone: new Phone(prismaRequest.site.citizen.phone),
+        userId: prismaRequest.site.citizen.userId,
+        address: citizenAddress!
+      });
+    }
 
     const site = prismaRequest.site ? new Site({
       id: prismaRequest.site.id,
@@ -235,6 +316,7 @@ export class RequestPrismaRepository implements IRequestRepository {
         number: prismaRequest.site.address.number,
         complement: prismaRequest.site.address.complement
       }) : undefined,
+      citizen: citizen
     }) : null;
 
     return new Request({

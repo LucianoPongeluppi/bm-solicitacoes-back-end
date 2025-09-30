@@ -36,9 +36,13 @@
 - [x] Lançar erro ao alterar a senha (quando a senha atual estiver errada)
 - [x] Verificar cpf e lançar erro
 - [x] Adicionar status a plantação ("Em andamento" e "Finalizada")
+- [x] Retornar nome no findAllRequests
 
 ## 🚀 Próximos Passos
 - [ ] Revisar código/testar fluxo completo
+- [ ] CropType/Categoria ordenar por A-Z e filtrar por nome
+- [ ] Retornar isActive no usuário
+
 
 ## ➕ Adicionais
 - [ ] KML
