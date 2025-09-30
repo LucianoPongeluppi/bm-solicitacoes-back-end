@@ -41,6 +41,7 @@ export class CitizenPrismaRepository implements ICitizenRepository {
 
   async findAll(): Promise<Citizen[]> {
     const citizens = await prisma.citizen.findMany({ include: { address: true } });
+    console.log(citizens);
 
     return citizens.map(this.mapToEntity);
   }
@@ -148,6 +149,7 @@ export class CitizenPrismaRepository implements ICitizenRepository {
       cpf: new Cpf(citizen.cpf),
       phone: new Phone(citizen.phone),
       address: new Address(addressData),
+      isActive: citizen.isActive,
       userId: citizen.userId,
     });
   }

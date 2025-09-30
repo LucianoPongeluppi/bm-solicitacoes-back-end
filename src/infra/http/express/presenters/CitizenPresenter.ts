@@ -5,6 +5,7 @@ interface CitizenResponse  {
   name: string;
   cpf: string;
   phone: string;
+  isActive: boolean;
   address: {
     id?: string | null;
     zipCode: string;
@@ -12,7 +13,7 @@ interface CitizenResponse  {
     city: string;
     district: string;
     street: string;
-    number: number;
+    number: number | null;
     complement?: string | null;
   };
   userId: string;
@@ -26,7 +27,8 @@ export class CitizenPresenter {
       cpf: citizen.cpf.getValue(),
       phone: citizen.phone.getValue(),
       address: citizen.address,
-      userId: citizen.userId
+      userId: citizen.userId,
+      isActive: citizen.isActive
     };
   }
 

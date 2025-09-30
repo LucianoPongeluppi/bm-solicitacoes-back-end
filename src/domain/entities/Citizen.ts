@@ -8,6 +8,7 @@ type CitizenProps = {
   cpf: Cpf;
   phone: Phone;
   address: Address;
+  isActive?: boolean;
   userId: string;
 };
 
@@ -18,6 +19,7 @@ export class Citizen {
   public readonly phone: Phone;
   public readonly address: Address;
   public readonly userId: string;
+  public readonly isActive: boolean;
 
   constructor(props: CitizenProps) {
     this.id = props.id ?? null;
@@ -26,5 +28,6 @@ export class Citizen {
     this.phone = props.phone;
     this.address = props.address;
     this.userId = props.userId;
+    this.isActive = props.isActive ?? true;
   }
 }
