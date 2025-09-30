@@ -5,6 +5,7 @@ import { FindAllCategories } from '@/application/use-cases/category/FindAllCateg
 import { FindByIdCategory } from '@/application/use-cases/category/FindByIdCategory';
 import { UpdateCategory } from '@/application/use-cases/category/UpdateCategory';
 import { FindActiveCategories } from '@/application/use-cases/category/FindActiveCategories';
+import { transformQueryParams } from '@/shared/utils/queryParamsTransformer';
 
 export class CategoryController {
   constructor(
@@ -23,7 +24,19 @@ export class CategoryController {
   }
 
   async findAll(req: Request, res: Response): Promise<Response> {
-    const categories = await this.findAllCategories.execute();
+    const params = transformQueryParams(req.query, {
+      excludeFields: []
+    });
+
+    const processedParams = {
+      name: params.name as string | undefined,
+      orderBy: params.orderBy as 'name' | 'createdAt' | undefined,
+      order: params.order as 'asc' | 'desc' | undefined,
+      page: params.page ? Number(params.page) : undefined,
+      limit: params.limit ? Number(params.limit) : undefined,
+    };
+
+    const categories = await this.findAllCategories.execute(processedParams);
 
     return res.json(categories);
   }

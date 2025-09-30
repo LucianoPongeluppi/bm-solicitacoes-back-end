@@ -13,7 +13,22 @@ const updateCategorySchema = z.object({
   })
 });
 
+const findAllCategoriesSchema = z.object({
+  query: z.object({
+    name: z.string().optional(),
+    orderBy: z.enum(['name', 'createdAt']).optional(),
+    order: z.enum(['asc', 'desc']).optional(),
+    page: z.string().transform((val) => parseInt(val, 10)).refine((val) => val > 0, {
+      message: 'Página deve ser um número positivo'
+    }).optional(),
+    limit: z.string().transform((val) => parseInt(val, 10)).refine((val) => val > 0 && val <= 100, {
+      message: 'Limite deve ser um número entre 1 e 100'
+    }).optional(),
+  })
+});
+
 export const categoryValidations = {
   create: createCategorySchema,
   update: updateCategorySchema,
+  findAll: findAllCategoriesSchema,
 };

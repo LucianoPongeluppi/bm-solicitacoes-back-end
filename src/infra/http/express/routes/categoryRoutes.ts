@@ -37,7 +37,7 @@ router.use(authMiddleware);
 router.post('/', requireMaster, validateRequest(categoryValidations.create), (req, res) =>
   categoryController.create(req, res)
 );
-router.get('/', requireMaster, (req, res) => categoryController.findAll(req, res));
+router.get('/', requireMaster, validateRequest(categoryValidations.findAll), (req, res) => categoryController.findAll(req, res));
 router.get('/active', (req, res) => categoryController.findActive(req, res));
 router.put('/:id', requireMaster, validateRequest(categoryValidations.update), (req, res) =>
   categoryController.update(req, res)

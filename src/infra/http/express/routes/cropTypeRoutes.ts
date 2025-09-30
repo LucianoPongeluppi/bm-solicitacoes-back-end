@@ -37,7 +37,7 @@ router.use(authMiddleware);
 router.post('/', requireMaster, validateRequest(cropTypeValidations.create), (req, res) =>
   cropTypeController.create(req, res)
 );
-router.get('/', requireMaster, (req, res) => cropTypeController.findAll(req, res));
+router.get('/', requireMaster, validateRequest(cropTypeValidations.findAll), (req, res) => cropTypeController.findAll(req, res));
 router.get('/active', (req, res) => cropTypeController.findActive(req, res));
 router.put('/:id', requireMaster, validateRequest(cropTypeValidations.update), (req, res) =>
   cropTypeController.update(req, res)

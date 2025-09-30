@@ -1,7 +1,8 @@
-import { ICropTypeRepository } from '@/domain/repositories/ICropTypeRepository';
+import { ICropTypeRepository, FindAllCropTypesParams } from '@/domain/repositories/ICropTypeRepository';
 import { prisma } from '@/config/prisma';
 import { AppError } from '@/shared/error/AppError';
 import { CropType } from '@/domain/entities/CropType';
+import { Prisma } from '@prisma/client';
 
 type PrismaCropType = {
     id: string;
@@ -23,11 +24,35 @@ export class CropTypePrismaRepository implements ICropTypeRepository {
     return this.mapToEntity(created);
   }
 
-  async findAll(): Promise<CropType[]> {
+  async findAll(params?: FindAllCropTypesParams): Promise<CropType[]> {
+    const where: Prisma.CropTypeWhereInput = {};
+
+    if (params?.name) {
+      where.name = {
+        contains: params.name,
+        mode: 'insensitive'
+      };
+    }
+
+    const orderBy: Prisma.CropTypeOrderByWithRelationInput = {};
+    const orderField = params?.orderBy;
+    const orderDirection = params?.order;
+
+    if (orderField === 'name') {
+      orderBy.name = orderDirection;
+    } else if (orderField === 'createdAt') {
+      orderBy.createdAt = orderDirection;
+    }
+
+    const page = params?.page || 1;
+    const limit = params?.limit || 25;
+    const skip = (page - 1) * limit;
+
     const cropTypes = await prisma.cropType.findMany({
-      orderBy: {
-        name: 'asc',
-      },
+      where,
+      orderBy,
+      skip,
+      take: limit,
     });
 
     return cropTypes.map(this.mapToEntity);

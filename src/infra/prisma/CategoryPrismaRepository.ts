@@ -1,7 +1,8 @@
-import { ICategoryRepository } from '@/domain/repositories/ICategoryRepository';
+import { FindAllCategoriesParams, ICategoryRepository } from '@/domain/repositories/ICategoryRepository';
 import { prisma } from '@/config/prisma';
 import { AppError } from '@/shared/error/AppError';
 import { Category } from '@/domain/entities/Category';
+import { Prisma } from '@prisma/client';
 
 type PrismaCategory = {
     id: string;
@@ -21,11 +22,35 @@ export class CategoryPrismaRepository implements ICategoryRepository {
     return this.mapToEntity(created);
   }
 
-  async findAll(): Promise<Category[]> {
+  async findAll(params?: FindAllCategoriesParams): Promise<Category[]> {
+    const where: Prisma.CategoryWhereInput = {};
+
+    if (params?.name) {
+      where.name = {
+        contains: params.name,
+        mode: 'insensitive'
+      };
+    }
+
+    const orderBy: Prisma.CategoryOrderByWithRelationInput = {};
+    const orderField = params?.orderBy;
+    const orderDirection = params?.order;
+
+    if (orderField === 'name') {
+      orderBy.name = orderDirection;
+    } else if (orderField === 'createdAt') {
+      orderBy.createdAt = orderDirection;
+    }
+
+    const page = params?.page || 1;
+    const limit = params?.limit || 25;
+    const skip = (page - 1) * limit;
+
     const categories = await prisma.category.findMany({
-      orderBy: {
-        name: 'asc',
-      },
+      where,
+      orderBy,
+      skip,
+      take: limit,
     });
 
     return categories.map(this.mapToEntity);

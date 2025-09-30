@@ -38,10 +38,10 @@
 - [x] Adicionar status a plantação ("Em andamento" e "Finalizada")
 - [x] Retornar nome no findAllRequests
 - [x] Retornar isActive no usuário
+- [x] CropType/Categoria ordenar por A-Z e filtrar por nome e paginar
 
 ## 🚀 Próximos Passos
 - [ ] Revisar código/testar fluxo completo
-- [ ] CropType/Categoria ordenar por A-Z e filtrar por nome e paginar
 
 
 ## ➕ Adicionais

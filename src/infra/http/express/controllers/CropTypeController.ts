@@ -5,6 +5,7 @@ import { FindAllCropTypes } from '@/application/use-cases/cropType/FindAllCropTy
 import { FindByIdCropType } from '@/application/use-cases/cropType/FindByIdCropType';
 import { UpdateCropType } from '@/application/use-cases/cropType/UpdateCropType';
 import { FindActiveCropTypes } from '@/application/use-cases/cropType/FindActiveCropTypes';
+import { transformQueryParams } from '@/shared/utils/queryParamsTransformer';
 
 export class CropTypeController {
   constructor(
@@ -23,7 +24,19 @@ export class CropTypeController {
   }
 
   async findAll(req: Request, res: Response): Promise<Response> {
-    const cropTypes = await this.findAllCropTypes.execute();
+    const params = transformQueryParams(req.query, {
+      excludeFields: []
+    });
+
+    const processedParams = {
+      name: params.name as string | undefined,
+      orderBy: params.orderBy as 'name' | 'createdAt' | undefined,
+      order: params.order as 'asc' | 'desc' | undefined,
+      page: params.page ? Number(params.page) : undefined,
+      limit: params.limit ? Number(params.limit) : undefined,
+    };
+
+    const cropTypes = await this.findAllCropTypes.execute(processedParams);
 
     return res.json(cropTypes);
   }
