@@ -195,7 +195,6 @@ export class UserPrismaRepository implements IUserRepository {
   }
 
   async restoreAndUpdateCitizen(id: string, citizenData: { name: string; cpf: string; phone: string }, addressData?: { zipCode: string; street: string; number: number; complement?: string; district: string; city: string; state: string }): Promise<void> {
-    // Restaurar o usuário e atualizar dados básicos do citizen
     await prisma.user.update({
       where: { id },
       data: {
@@ -211,7 +210,6 @@ export class UserPrismaRepository implements IUserRepository {
       }
     });
 
-    // Se dados de endereço foram fornecidos, atualizar em operação separada
     if (addressData) {
       await prisma.citizen.update({
         where: { userId: id },

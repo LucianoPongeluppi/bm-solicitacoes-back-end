@@ -6,10 +6,18 @@ interface TransformOptions {
 /**
  * Transforms Express query parameters to handle:
  * - Array parameters: param[0], param[1] → ['value1', 'value2']
+ * - Range parameters: param[min], param[max] → { min: value1, max: value2 }
  * - Nested object parameters: obj.prop → { prop: value }
  * - Date string conversion
  * - Numeric string conversion
  * - Object parameters: { min: 1, max: 2 }
+ *
+ * @example
+ * // Input: { 'workers[min]': '1', 'workers[max]': '30' }
+ * // Output: { workers: { min: 1, max: 30 } }
+ *
+ * // Input: { 'param[0]': 'value1', 'param[1]': 'value2' }
+ * // Output: { param: ['value1', 'value2'] }
  */
 export function transformQueryParams(
   queryParams: Record<string, unknown>,
@@ -33,6 +41,22 @@ export function transformQueryParams(
 
     if (key.includes('[') && key.includes(']')) {
       const baseKey = key.substring(0, key.indexOf('['));
+      const bracketContent = key.substring(key.indexOf('[') + 1, key.indexOf(']'));
+
+      if (bracketContent === 'min' || bracketContent === 'max') {
+        if (!transformed[baseKey]) {
+          transformed[baseKey] = {};
+        }
+
+        const numericValue = Number(value);
+        const finalValue = !isNaN(numericValue) && typeof value === 'string' && value.trim() !== ''
+          ? numericValue
+          : value;
+
+        (transformed[baseKey] as Record<string, unknown>)[bracketContent] = finalValue;
+
+        return;
+      }
 
       if (!transformed[baseKey]) {
         transformed[baseKey] = [];
