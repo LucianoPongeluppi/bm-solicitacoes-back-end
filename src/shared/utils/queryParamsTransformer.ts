@@ -6,6 +6,7 @@ interface TransformOptions {
 /**
  * Transforms Express query parameters to handle:
  * - Array parameters: param[0], param[1] → ['value1', 'value2']
+ * - Array parameters with empty brackets: param[] → ['value1', 'value2'] (keeps original array)
  * - Range parameters: param[min], param[max] → { min: value1, max: value2 }
  * - Nested object parameters: obj.prop → { prop: value }
  * - Date string conversion
@@ -18,6 +19,9 @@ interface TransformOptions {
  *
  * // Input: { 'param[0]': 'value1', 'param[1]': 'value2' }
  * // Output: { param: ['value1', 'value2'] }
+ *
+ * // Input: { 'cropTypeIds[]': ['id1', 'id2'] }
+ * // Output: { cropTypeIds: ['id1', 'id2'] }
  */
 export function transformQueryParams(
   queryParams: Record<string, unknown>,
@@ -54,6 +58,16 @@ export function transformQueryParams(
           : value;
 
         (transformed[baseKey] as Record<string, unknown>)[bracketContent] = finalValue;
+
+        return;
+      }
+
+      if (bracketContent === '') {
+        if (Array.isArray(value)) {
+          transformed[baseKey] = value;
+        } else {
+          transformed[baseKey] = [value];
+        }
 
         return;
       }
