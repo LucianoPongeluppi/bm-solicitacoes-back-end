@@ -9,6 +9,7 @@ interface TransformOptions {
  * - Nested object parameters: obj.prop → { prop: value }
  * - Date string conversion
  * - Numeric string conversion
+ * - Object parameters: { min: 1, max: 2 }
  */
 export function transformQueryParams(
   queryParams: Record<string, unknown>,
@@ -21,6 +22,12 @@ export function transformQueryParams(
     const value = queryParams[key];
 
     if (value === undefined || excludeFields.includes(key)) {
+      return;
+    }
+
+    if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
+      transformed[key] = value;
+
       return;
     }
 
