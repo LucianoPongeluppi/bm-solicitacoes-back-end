@@ -24,7 +24,11 @@ export class CropTypePrismaRepository implements ICropTypeRepository {
   }
 
   async findAll(): Promise<CropType[]> {
-    const cropTypes = await prisma.cropType.findMany();
+    const cropTypes = await prisma.cropType.findMany({
+      orderBy: {
+        name: 'asc',
+      },
+    });
 
     return cropTypes.map(this.mapToEntity);
   }

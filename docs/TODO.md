@@ -37,11 +37,11 @@
 - [x] Verificar cpf e lançar erro
 - [x] Adicionar status a plantação ("Em andamento" e "Finalizada")
 - [x] Retornar nome no findAllRequests
+- [x] Retornar isActive no usuário
 
 ## 🚀 Próximos Passos
 - [ ] Revisar código/testar fluxo completo
-- [ ] CropType/Categoria ordenar por A-Z e filtrar por nome
-- [ ] Retornar isActive no usuário
+- [ ] CropType/Categoria ordenar por A-Z e filtrar por nome e paginar
 
 
 ## ➕ Adicionais

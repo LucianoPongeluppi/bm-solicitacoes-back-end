@@ -22,7 +22,11 @@ export class CategoryPrismaRepository implements ICategoryRepository {
   }
 
   async findAll(): Promise<Category[]> {
-    const categories = await prisma.category.findMany();
+    const categories = await prisma.category.findMany({
+      orderBy: {
+        name: 'asc',
+      },
+    });
 
     return categories.map(this.mapToEntity);
   }
