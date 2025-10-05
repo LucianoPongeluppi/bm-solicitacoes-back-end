@@ -9,7 +9,7 @@ export interface FindBySiteIdPlantationParams {
 export interface PlantationStatsParams {
   startDate?: Date;
   endDate?: Date;
-  cropTypeId?: string;
+  cropTypeIds?: string[];
 }
 
 export interface PlantationByCropTypeStats {

@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { GetSystemOverview } from '@/application/use-cases/dashboard/GetSystemOverview';
 import { DashboardFiltersDTO } from '@/application/dtos/DashboardDTO';
+import { transformQueryParams } from '@/shared/utils/queryParamsTransformer';
 
 export class DashboardController {
   constructor(
@@ -8,23 +9,9 @@ export class DashboardController {
   ) {}
 
   async getOverview(req: Request, res: Response) {
-    const filters: DashboardFiltersDTO = {};
-
-    if (req.query.startDate) {
-      filters.startDate = new Date(req.query.startDate as string);
-    }
-
-    if (req.query.endDate) {
-      filters.endDate = new Date(req.query.endDate as string);
-    }
-
-    if (req.query.cropTypeId) {
-      filters.cropTypeId = req.query.cropTypeId as string;
-    }
-
-    if (req.query.categoryId) {
-      filters.categoryId = req.query.categoryId as string;
-    }
+    const filters = transformQueryParams(req.query, {
+      dateFields: ['startDate', 'endDate']
+    }) as DashboardFiltersDTO;
 
     const overview = await this.getSystemOverview.execute(filters);
 

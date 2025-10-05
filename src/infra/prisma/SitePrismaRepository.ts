@@ -221,10 +221,10 @@ export class SitePrismaRepository implements ISiteRepository {
       };
     }
 
-    if (params?.cropTypeId) {
+    if (params?.cropTypeIds && params.cropTypeIds.length > 0) {
       where.plantations = {
         some: {
-          cropTypeId: params.cropTypeId
+          cropTypeId: { in: params.cropTypeIds }
         }
       };
     }
@@ -253,10 +253,10 @@ export class SitePrismaRepository implements ISiteRepository {
       };
     }
 
-    if (params?.cropTypeId) {
+    if (params?.cropTypeIds && params.cropTypeIds.length > 0) {
       where.plantations = {
         some: {
-          cropTypeId: params.cropTypeId
+          cropTypeId: { in: params.cropTypeIds }
         }
       };
     }

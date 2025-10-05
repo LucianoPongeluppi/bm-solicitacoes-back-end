@@ -69,7 +69,7 @@ export class GetSystemOverview {
     const statsParams = {
       startDate: filters?.startDate,
       endDate: filters?.endDate,
-      cropTypeId: filters?.cropTypeId
+      cropTypeIds: filters?.cropTypeIds
     };
 
     const [allSites, totalWorkers, totalSiteArea] = await Promise.all([
@@ -92,7 +92,7 @@ export class GetSystemOverview {
     const statsParams = {
       startDate: filters?.startDate,
       endDate: filters?.endDate,
-      cropTypeId: filters?.cropTypeId
+      cropTypeIds: filters?.cropTypeIds
     };
 
     const [totalPlantedArea, plantationsByCropType, areaByCropType] = await Promise.all([

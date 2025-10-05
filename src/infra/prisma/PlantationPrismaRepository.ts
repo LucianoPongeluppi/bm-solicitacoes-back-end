@@ -171,8 +171,8 @@ export class PlantationPrismaRepository implements IPlantationRepository {
       };
     }
 
-    if (params?.cropTypeId) {
-      where.cropTypeId = params.cropTypeId;
+    if (params?.cropTypeIds && params.cropTypeIds.length > 0) {
+      where.cropTypeId = { in: params.cropTypeIds };
     }
 
     const result = await prisma.plantation.aggregate({
@@ -195,8 +195,8 @@ export class PlantationPrismaRepository implements IPlantationRepository {
       };
     }
 
-    if (params?.cropTypeId) {
-      where.cropTypeId = params.cropTypeId;
+    if (params?.cropTypeIds && params.cropTypeIds.length > 0) {
+      where.cropTypeId = { in: params.cropTypeIds };
     }
 
     const result = await prisma.plantation.groupBy({
@@ -239,8 +239,8 @@ export class PlantationPrismaRepository implements IPlantationRepository {
       };
     }
 
-    if (params?.cropTypeId) {
-      where.cropTypeId = params.cropTypeId;
+    if (params?.cropTypeIds && params.cropTypeIds.length > 0) {
+      where.cropTypeId = { in: params.cropTypeIds };
     }
 
     const result = await prisma.plantation.groupBy({

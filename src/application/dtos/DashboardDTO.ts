@@ -1,7 +1,7 @@
 export interface DashboardFiltersDTO {
   startDate?: Date;
   endDate?: Date;
-  cropTypeId?: string;
+  cropTypeIds?: string[];
   categoryId?: string;
 }
 
