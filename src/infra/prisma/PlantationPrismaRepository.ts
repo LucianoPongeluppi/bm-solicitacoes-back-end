@@ -1,7 +1,7 @@
 import { Plantation } from '@/domain/entities/Plantation';
 import { CropType } from '@/domain/entities/CropType';
 import { Harvest } from '@/domain/entities/Harvest';
-import { FindBySiteIdPlantationParams, IPlantationRepository } from '@/domain/repositories/IPlantationRepository';
+import { FindBySiteIdPlantationParams, IPlantationRepository, PlantationStatsParams, PlantationByCropTypeStats, AreaByCropTypeStats } from '@/domain/repositories/IPlantationRepository';
 import { prisma } from '@/config/prisma';
 import { AppError } from '@/shared/error/AppError';
 import { Prisma } from '@prisma/client';
@@ -158,6 +158,118 @@ export class PlantationPrismaRepository implements IPlantationRepository {
       siteId: prismaPlantation.siteId,
       cropType,
       harvests
+    });
+  }
+
+  async getTotalPlantedArea(params?: PlantationStatsParams): Promise<number> {
+    const where: Prisma.PlantationWhereInput = {};
+
+    if (params?.startDate || params?.endDate) {
+      where.plantedDate = {
+        ...(params.startDate && { gte: params.startDate }),
+        ...(params.endDate && { lte: params.endDate })
+      };
+    }
+
+    if (params?.cropTypeId) {
+      where.cropTypeId = params.cropTypeId;
+    }
+
+    const result = await prisma.plantation.aggregate({
+      where,
+      _sum: {
+        areaInSquareMt: true
+      }
+    });
+
+    return result._sum.areaInSquareMt || 0;
+  }
+
+  async getPlantationsByCropType(params?: PlantationStatsParams): Promise<PlantationByCropTypeStats[]> {
+    const where: Prisma.PlantationWhereInput = {};
+
+    if (params?.startDate || params?.endDate) {
+      where.plantedDate = {
+        ...(params.startDate && { gte: params.startDate }),
+        ...(params.endDate && { lte: params.endDate })
+      };
+    }
+
+    if (params?.cropTypeId) {
+      where.cropTypeId = params.cropTypeId;
+    }
+
+    const result = await prisma.plantation.groupBy({
+      by: ['cropTypeId'],
+      where,
+      _count: {
+        id: true
+      }
+    });
+
+    const cropTypes = await prisma.cropType.findMany({
+      where: {
+        id: {
+          in: result.map(r => r.cropTypeId)
+        }
+      },
+      select: {
+        id: true,
+        name: true
+      }
+    });
+
+    return result.map(item => {
+      const cropType = cropTypes.find(ct => ct.id === item.cropTypeId);
+
+      return {
+        cropTypeName: cropType?.name || 'Desconhecido',
+        count: item._count.id
+      };
+    });
+  }
+
+  async getAreaByCropType(params?: PlantationStatsParams): Promise<AreaByCropTypeStats[]> {
+    const where: Prisma.PlantationWhereInput = {};
+
+    if (params?.startDate || params?.endDate) {
+      where.plantedDate = {
+        ...(params.startDate && { gte: params.startDate }),
+        ...(params.endDate && { lte: params.endDate })
+      };
+    }
+
+    if (params?.cropTypeId) {
+      where.cropTypeId = params.cropTypeId;
+    }
+
+    const result = await prisma.plantation.groupBy({
+      by: ['cropTypeId'],
+      where,
+      _sum: {
+        areaInSquareMt: true
+      }
+    });
+
+    const cropTypes = await prisma.cropType.findMany({
+      where: {
+        id: {
+          in: result.map(r => r.cropTypeId)
+        }
+      },
+      select: {
+        id: true,
+        name: true
+      }
+    });
+
+    return result.map(item => {
+      const cropType = cropTypes.find(ct => ct.id === item.cropTypeId);
+
+      return {
+        cropTypeName: cropType?.name || 'Desconhecido',
+        area: item._sum.areaInSquareMt || 0
+      };
     });
   }
 }

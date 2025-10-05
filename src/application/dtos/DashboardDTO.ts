@@ -1,6 +1,8 @@
 export interface DashboardFiltersDTO {
   startDate?: Date;
   endDate?: Date;
+  cropTypeId?: string;
+  categoryId?: string;
 }
 
 export interface RequestStatsDTO {
@@ -16,10 +18,25 @@ export interface RequestStatsDTO {
 
 export interface SiteStatsDTO {
   totalSites: number;
+  totalWorkers: number;
+  totalSiteArea: number;
+}
+
+export interface PlantationStatsDTO {
+  totalPlantedArea: number;
+  plantationsByCropType: Array<{
+    cropTypeName: string;
+    count: number;
+  }>;
+  areaByCropType: Array<{
+    cropTypeName: string;
+    area: number;
+  }>;
 }
 
 export interface SystemOverviewDTO {
   requestStats: RequestStatsDTO;
   siteStats: SiteStatsDTO;
+  plantationStats: PlantationStatsDTO;
   lastUpdated: Date;
 }

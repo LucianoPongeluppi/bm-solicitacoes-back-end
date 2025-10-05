@@ -5,13 +5,8 @@
 - [ ] Implementar testes unitários para Categories e CropTypes
 - [ ] Criar documentação do projeto
 - [ ] Adicionar swagger nas rotas
-- [ ] Adicionar provider de enviar e-mail de recuperação de senha (Brevo) 
-- [ ] Rota para finalizar plantação
 - [ ] Master ver problema de Requests/Plantations sem Site (problema da latitude/longitude)
-- [ ] Paginar rotas master
-- [ ] Mapa com agricultores apenas (filtrar por tipo de plantação, quantidade de trabalhadores, problemas)
 - [ ] Identificar plantação por lote - (tipo de cultura, data e local) - gerar automaticamente
-- [ ] Dashboard (gráfico de linha por tipo de cultura, por área de plantação, área total x área de plantação)
 
 ## ✅ Concluídas
 - [x] Criar entidades, repositórios, DTOs e use cases
@@ -39,6 +34,11 @@
 - [x] Retornar nome no findAllRequests
 - [x] Retornar isActive no usuário
 - [x] CropType/Categoria ordenar por A-Z e filtrar por nome e paginar
+- [x] Adicionar provider de enviar e-mail de recuperação de senha (Brevo) 
+- [x] Paginar rotas master
+- [x] Mapa com agricultores apenas (filtrar por tipo de plantação, quantidade de trabalhadores, problemas)
+- [x] Rota para finalizar plantação
+- [x] Dashboard (gráfico de linha por tipo de cultura, por área de plantação, área total x área de plantação)
 
 ## 🚀 Próximos Passos
 - [ ] Revisar código/testar fluxo completo

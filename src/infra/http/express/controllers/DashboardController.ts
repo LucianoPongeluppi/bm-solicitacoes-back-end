@@ -18,40 +18,16 @@ export class DashboardController {
       filters.endDate = new Date(req.query.endDate as string);
     }
 
+    if (req.query.cropTypeId) {
+      filters.cropTypeId = req.query.cropTypeId as string;
+    }
+
+    if (req.query.categoryId) {
+      filters.categoryId = req.query.categoryId as string;
+    }
+
     const overview = await this.getSystemOverview.execute(filters);
 
     res.status(200).json(overview);
-  }
-
-  async getRequestStats(req: Request, res: Response) {
-    const filters: DashboardFiltersDTO = {};
-
-    if (req.query.startDate) {
-      filters.startDate = new Date(req.query.startDate as string);
-    }
-
-    if (req.query.endDate) {
-      filters.endDate = new Date(req.query.endDate as string);
-    }
-
-    const overview = await this.getSystemOverview.execute(filters);
-
-    res.status(200).json(overview.requestStats);
-  }
-
-  async getSiteStats(req: Request, res: Response) {
-    const filters: DashboardFiltersDTO = {};
-
-    if (req.query.startDate) {
-      filters.startDate = new Date(req.query.startDate as string);
-    }
-
-    if (req.query.endDate) {
-      filters.endDate = new Date(req.query.endDate as string);
-    }
-
-    const overview = await this.getSystemOverview.execute(filters);
-
-    res.status(200).json(overview.siteStats);
   }
 }

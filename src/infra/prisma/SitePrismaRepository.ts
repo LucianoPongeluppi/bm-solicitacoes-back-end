@@ -1,4 +1,4 @@
-import { FindAllSitesParams, ISiteRepository } from '@/domain/repositories/ISiteRepository';
+import { FindAllSitesParams, ISiteRepository, SiteStatsParams } from '@/domain/repositories/ISiteRepository';
 import { prisma } from '@/config/prisma';
 import { Address } from '@/domain/entities/Address';
 import { AppError } from '@/shared/error/AppError';
@@ -205,5 +205,69 @@ export class SitePrismaRepository implements ISiteRepository {
       workers: site.workers,
       address: addressData ? new Address(addressData) : undefined,
     });
+  }
+
+  async getTotalWorkers(params?: SiteStatsParams): Promise<number> {
+    const where: Prisma.SiteWhereInput = {};
+
+    if (params?.startDate || params?.endDate) {
+      where.plantations = {
+        some: {
+          plantedDate: {
+            ...(params.startDate && { gte: params.startDate }),
+            ...(params.endDate && { lte: params.endDate })
+          }
+        }
+      };
+    }
+
+    if (params?.cropTypeId) {
+      where.plantations = {
+        some: {
+          cropTypeId: params.cropTypeId
+        }
+      };
+    }
+
+    const result = await prisma.site.aggregate({
+      where,
+      _sum: {
+        workers: true
+      }
+    });
+
+    return result._sum.workers || 0;
+  }
+
+  async getTotalSiteArea(params?: SiteStatsParams): Promise<number> {
+    const where: Prisma.SiteWhereInput = {};
+
+    if (params?.startDate || params?.endDate) {
+      where.plantations = {
+        some: {
+          plantedDate: {
+            ...(params.startDate && { gte: params.startDate }),
+            ...(params.endDate && { lte: params.endDate })
+          }
+        }
+      };
+    }
+
+    if (params?.cropTypeId) {
+      where.plantations = {
+        some: {
+          cropTypeId: params.cropTypeId
+        }
+      };
+    }
+
+    const result = await prisma.site.aggregate({
+      where,
+      _sum: {
+        areaInSquareMt: true
+      }
+    });
+
+    return result._sum.areaInSquareMt || 0;
   }
 }

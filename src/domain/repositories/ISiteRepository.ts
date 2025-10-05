@@ -12,6 +12,12 @@ export interface FindAllSitesParams {
   endDate?: Date;
 }
 
+export interface SiteStatsParams {
+  startDate?: Date;
+  endDate?: Date;
+  cropTypeId?: string;
+}
+
 export interface ISiteRepository {
   create(site: Site): Promise<Site>;
   findById(id: string): Promise<Site | null>;
@@ -19,4 +25,6 @@ export interface ISiteRepository {
   findAll(params?: FindAllSitesParams): Promise<Site[]>;
   update(id: string, site: Site): Promise<Site>;
   delete(id: string): Promise<void>;
+  getTotalWorkers(params?: SiteStatsParams): Promise<number>;
+  getTotalSiteArea(params?: SiteStatsParams): Promise<number>;
 }

@@ -1,11 +1,13 @@
 import { IRequestRepository } from '@/domain/repositories/IRequestRepository';
 import { ISiteRepository } from '@/domain/repositories/ISiteRepository';
 import { ICategoryRepository } from '@/domain/repositories/ICategoryRepository';
+import { IPlantationRepository } from '@/domain/repositories/IPlantationRepository';
 import {
   SystemOverviewDTO,
   DashboardFiltersDTO,
   RequestStatsDTO,
-  SiteStatsDTO
+  SiteStatsDTO,
+  PlantationStatsDTO
 } from '@/application/dtos/DashboardDTO';
 import { RequestStatus } from '@/domain/enums/RequestStatus';
 
@@ -13,18 +15,21 @@ export class GetSystemOverview {
   constructor(
     private requestRepository: IRequestRepository,
     private siteRepository: ISiteRepository,
-    private categoryRepository: ICategoryRepository
+    private categoryRepository: ICategoryRepository,
+    private plantationRepository: IPlantationRepository
   ) {}
 
   async execute(filters?: DashboardFiltersDTO): Promise<SystemOverviewDTO> {
-    const [requestStats, siteStats] = await Promise.all([
+    const [requestStats, siteStats, plantationStats] = await Promise.all([
       this.getRequestStats(filters),
-      this.getSiteStats(filters)
+      this.getSiteStats(filters),
+      this.getPlantationStats(filters)
     ]);
 
     return {
       requestStats,
       siteStats,
+      plantationStats,
       lastUpdated: new Date()
     };
   }
@@ -61,13 +66,45 @@ export class GetSystemOverview {
   }
 
   private async getSiteStats(filters?: DashboardFiltersDTO): Promise<SiteStatsDTO> {
-    const allSites = await this.siteRepository.findAll({
+    const statsParams = {
       startDate: filters?.startDate,
-      endDate: filters?.endDate
-    });
+      endDate: filters?.endDate,
+      cropTypeId: filters?.cropTypeId
+    };
+
+    const [allSites, totalWorkers, totalSiteArea] = await Promise.all([
+      this.siteRepository.findAll({
+        startDate: filters?.startDate,
+        endDate: filters?.endDate
+      }),
+      this.siteRepository.getTotalWorkers(statsParams),
+      this.siteRepository.getTotalSiteArea(statsParams)
+    ]);
 
     return {
-      totalSites: allSites.length
+      totalSites: allSites.length,
+      totalWorkers,
+      totalSiteArea
+    };
+  }
+
+  private async getPlantationStats(filters?: DashboardFiltersDTO): Promise<PlantationStatsDTO> {
+    const statsParams = {
+      startDate: filters?.startDate,
+      endDate: filters?.endDate,
+      cropTypeId: filters?.cropTypeId
+    };
+
+    const [totalPlantedArea, plantationsByCropType, areaByCropType] = await Promise.all([
+      this.plantationRepository.getTotalPlantedArea(statsParams),
+      this.plantationRepository.getPlantationsByCropType(statsParams),
+      this.plantationRepository.getAreaByCropType(statsParams)
+    ]);
+
+    return {
+      totalPlantedArea,
+      plantationsByCropType,
+      areaByCropType
     };
   }
 }
