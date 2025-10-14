@@ -17,7 +17,7 @@ type RequestWithIncludes = Prisma.RequestGetPayload<{
     site: {
       include: {
         address: true;
-        citizen?: {
+        citizen: {
           include: {
             address: true;
             user: true;
@@ -215,6 +215,7 @@ export class RequestPrismaRepository implements IRequestRepository {
             address: true,
             citizen: {
               include: {
+                address: true,
                 user: true
               }
             }
@@ -267,8 +268,7 @@ export class RequestPrismaRepository implements IRequestRepository {
     });
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  private mapToDomain(prismaRequest: any): Request {
+  private mapToDomain(prismaRequest: RequestWithIncludes): Request {
     const category = new Category({
       id: prismaRequest.category.id,
       name: prismaRequest.category.name,
@@ -277,7 +277,7 @@ export class RequestPrismaRepository implements IRequestRepository {
 
     let citizen: Citizen | undefined;
     if (prismaRequest.site?.citizen) {
-      const citizenAddress = prismaRequest.site.citizen.address ? new Address({
+      const citizenAddress = prismaRequest.site.citizen?.address?.id ? new Address({
         id: prismaRequest.site.citizen.address.id,
         street: prismaRequest.site.citizen.address.street,
         city: prismaRequest.site.citizen.address.city,
