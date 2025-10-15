@@ -13,7 +13,7 @@ export const createCitizenSchema = z.object({
       city: z.string(),
       district: z.string(),
       street: z.string(),
-      number: z.number(),
+      number: z.number().optional(),
       complement: z.string().nullable().optional(),
     })
   })
@@ -29,7 +29,7 @@ export const updateCitizenSchema = z.object({
       city: z.string(),
       district: z.string(),
       street: z.string(),
-      number: z.number(),
+      number: z.number().optional(),
       complement: z.string().nullable().optional(),
     }).optional()
   })
