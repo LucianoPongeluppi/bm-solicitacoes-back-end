@@ -1,135 +1,233 @@
 @startuml class-diagram
-abstract class User {
-  - id: String
-  - email: String
-  - password: String
-  - created_at: DateTime
-  - updated_at: DateTime
 
-  + login()
-  + changePassword()
-  + logout()
+enum UserType {
+  MASTER
+  CITIZEN
+}
+
+enum RequestStatus {
+  OPEN
+  FINISHED
+  CANCELED
+}
+
+enum PlantationStatus {
+  GROWING
+  FINISHED
+}
+
+enum TermType {
+  PRIVACY_POLICY
+  TERMS_OF_USE
+}
+
+class Email {
+  - value: String
+  + getValue(): String
+}
+
+class Password {
+  - value: String
+  + getValue(): String
+}
+
+class Cpf {
+  - value: String
+  + getValue(): String
+}
+
+class Phone {
+  - value: String
+  + getValue(): String
+}
+
+class User {
+  - id: String
+  - email: Email
+  - password: Password
+  - userType: UserType
+  - deletedAt: DateTime?
+  - createdAt: DateTime?
+  - updatedAt: DateTime?
+
+  + isDeleted(): Boolean
+  + isActive(): Boolean
 }
 
 class Citizen {
-  - name: String
-  - cpf: String
-  - phone: String
-  - is_active: Boolean
-  + registerSite()
-  + createRequest()
-  + updateRequestStatus()
-  + recoverPassword()
-}
-
-abstract class Admin {
-  + manageUsers()
-  + manageCategories()
-  + manageRequests()
-  + viewMap()
-  + dashboardIndicators()
-}
-
-User <|-- Citizen
-User <|-- Admin
-
-class Role {
   - id: String
   - name: String
-  - permissions: String[*]
+  - cpf: Cpf
+  - phone: Phone
+  - isActive: Boolean
+  - userId: String
+  - address: Address
+
+  + getName(): String
+  + getCpf(): Cpf
+  + getPhone(): Phone
+  + isActive(): Boolean
 }
-
-User "*" --> "*" Role : has
-
-class AuditLog {
-  - id: String
-  - action: String
-  - timestamp: DateTime
-  - performed_by: User
-}
-
-User "1" --> "*" AuditLog
 
 class Address {
   - id: String
-  - zip_code: String
+  - zipCode: String
   - state: String
   - city: String
   - district: String
   - street: String
-  - number: int
-  - complement: String
+  - number: Int?
+  - complement: String?
+  - citizenId: String?
+  - siteId: String?
 }
-
-Citizen *-- Address
-Site *-- Address
 
 class Site {
   - id: String
   - name: String
-  - workers: int
-  - area: double
-  - created_at: DateTime
-  - updated_at: DateTime
-}
+  - workers: Int
+  - areaInSquareMt: Int
+  - latitude: Float
+  - longitude: Float
+  - citizenId: String
+  - address: Address?
 
-Citizen "1" --> "*" Site
+  + getName(): String
+  + getArea(): Int
+}
 
 class Plantation {
   - id: String
-  - area: double
-  - crop_type: String
-  - planted_quantity: int
-  - harvested_quantity: int
-  - is_active: Boolean
-  - created_at: DateTime
-  - updated_at: DateTime
+  - plot: String
+  - areaInSquareMt: Float
+  - plantedQuantity: Int
+  - plantedDate: DateTime
+  - status: PlantationStatus
+  - siteId: String
+  - cropTypeId: String
+  - createdAt: DateTime?
+  - updatedAt: DateTime?
+
+  + getPlot(): String
+  + getArea(): Float
+  + getStatus(): PlantationStatus
 }
 
-Site "1" --> "*" Plantation
+class CropType {
+  - id: String
+  - name: String
+  - description: String?
+  - isActive: Boolean
+  - createdAt: DateTime?
+  - updatedAt: DateTime?
+
+  + getName(): String
+  + getDescription(): String
+  + isActive(): Boolean
+}
+
+class Harvest {
+  - id: String
+  - quantityInKg: Int
+  - harvestDate: DateTime
+  - plantationId: String
+  - createdAt: DateTime?
+  - updatedAt: DateTime?
+
+  + getQuantity(): Int
+  + getHarvestDate(): DateTime
+}
 
 class Category {
   - id: String
   - name: String
-  - color: String
-  - is_active: Boolean
-  - created_at: DateTime
-  - updated_at: DateTime
-}
+  - isActive: Boolean
+  - adminId: String?
+  - createdAt: DateTime?
+  - updatedAt: DateTime?
 
-Admin "1" --> "*" Category : manages
+  + getName(): String
+  + isActive(): Boolean
+}
 
 class Request {
   - id: String
   - status: RequestStatus
   - date: DateTime
-  - coordinates: LatLng
   - description: String
-  - created_at: DateTime
-  - updated_at: DateTime
+  - siteId: String?
+  - categoryId: String
+  - createdAt: DateTime?
+  - updatedAt: DateTime?
+
+  + getStatus(): RequestStatus
+  + getDescription(): String
 }
 
-class Image {
+class RefreshToken {
   - id: String
-  - url: String
-  - created_at: DateTime
-  - updated_at: DateTime
+  - token: String
+  - userId: String
+  - expiresAt: DateTime
+  - isRevoked: Boolean
+  - createdAt: DateTime?
+  - updatedAt: DateTime?
+
+  + isExpired(): Boolean
+  + isRevoked(): Boolean
 }
 
-class LatLng {
-  - latitude: double
-  - longitude: double
+class PasswordResetToken {
+  - id: String
+  - token: String
+  - userId: String
+  - expiresAt: DateTime
+  - isUsed: Boolean
+  - createdAt: DateTime?
+  - updatedAt: DateTime?
+
+  + isExpired(): Boolean
+  + isUsed(): Boolean
 }
 
-enum RequestStatus {
-  Open
-  InProgress
-  Finished
-  Canceled
+class Term {
+  - id: String
+  - content: String
+  - type: TermType
+  - version: Int
+  - createdAt: DateTime?
+  - updatedAt: DateTime?
+
+  + getContent(): String
+  + getType(): TermType
+  + getVersion(): Int
 }
 
-Site "1" <-- "0..*" Request : has
-Admin "1" <-- "0..*" Request : views/manages
-Request --> Category : uses
-Request *-- Image
+' Relationships
+
+User "1" o-- "0..1" Citizen : has
+User "1" o-- "*" RefreshToken : owns
+User "1" o-- "*" PasswordResetToken : owns
+
+Citizen "1" *-- "0..1" Address : has
+Citizen "1" o-- "*" Site : owns
+
+Site "1" o-- "0..1" Address : has
+Site "1" o-- "*" Plantation : contains
+Site "0..1" o-- "*" Request : related_to
+Site "*" o-- "1" Citizen : belongs_to
+
+Plantation "*" o-- "1" Site : belongs_to
+Plantation "*" o-- "1" CropType : has_type
+Plantation "1" o-- "*" Harvest : produces
+
+Request "*" o-- "0..1" Site : refers_to
+Request "*" o-- "1" Category : belongs_to
+
+' Value Objects composition
+User *-- Email
+User *-- Password
+Citizen *-- Cpf
+Citizen *-- Phone
+
 @enduml
