@@ -194,7 +194,7 @@ export class UserPrismaRepository implements IUserRepository {
     });
   }
 
-  async restoreAndUpdateCitizen(id: string, citizenData: { name: string; cpf: string; phone: string }, addressData?: { zipCode: string; street: string; number: number; complement?: string; district: string; city: string; state: string }): Promise<void> {
+  async restoreAndUpdateCitizen(id: string, citizenData: { name: string; cpf: string; phone: string }, addressData?: { zipCode: string; street: string; number: number | null; complement?: string; district: string; city: string; state: string }): Promise<void> {
     await prisma.user.update({
       where: { id },
       data: {

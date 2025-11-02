@@ -24,7 +24,7 @@ export class UpdateCitizen {
 
     if (data.address) {
       if (!data.address.zipCode || !data.address.state || !data.address.city ||
-            !data.address.district || !data.address.street || !data.address.number) {
+            !data.address.district || !data.address.street) {
         throw new AppError('Todos os campos obrigatórios do endereço devem ser preenchidos');
       }
     }

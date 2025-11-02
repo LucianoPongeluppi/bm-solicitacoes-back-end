@@ -42,7 +42,7 @@ export class CitizenRegistrationService {
       }, {
         zipCode: citizenData.address.zipCode,
         street: citizenData.address.street,
-        number: citizenData.address.number || 0,
+        number: citizenData.address.number,
         complement: citizenData.address.complement || undefined,
         district: citizenData.address.district,
         city: citizenData.address.city,

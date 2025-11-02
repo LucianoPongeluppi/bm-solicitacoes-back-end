@@ -13,9 +13,9 @@ interface SiteResponse {
     city: string;
     district: string;
     street: string;
-    number: number;
+    number: number | null;
     complement?: string | null;
-  };
+  } | undefined;
 }
 
 export class SitePresenter {
