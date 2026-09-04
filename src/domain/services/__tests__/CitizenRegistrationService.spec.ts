@@ -7,7 +7,7 @@ import { Citizen } from '@/domain/entities/Citizen';
 import { Email } from '@/domain/value-objects/Email';
 import { Password } from '@/domain/value-objects/Password';
 import { Cpf } from '@/domain/value-objects/Cpf';
-import { Phone } from '@/domain/value-objects/Phone';
+import { PhoneVO } from '@/domain/value-objects/Phone';
 import { Address } from '@/domain/entities/Address';
 import { UserType } from '@/domain/enums/UserType';
 
@@ -81,7 +81,7 @@ describe('CitizenRegistrationService', () => {
       id: 'citizen-id',
       name: 'John Doe',
       cpf: new Cpf('832.830.480-53'),
-      phone: new Phone('(11) 99999-9999'),
+      phone: new PhoneVO('(11) 99999-9999'),
       userId: mockUser.id,
       address: mockAddress
     });
@@ -235,7 +235,7 @@ describe('CitizenRegistrationService', () => {
         id: 'citizen-id',
         name: 'John Restored',
         cpf: new Cpf('832.830.480-53'),
-        phone: new Phone('(11) 99999-9999'),
+        phone: new PhoneVO('(11) 99999-9999'),
         userId: 'deleted-user-id',
         address: new Address({
           zipCode: '01234-567',
@@ -321,7 +321,7 @@ describe('CitizenRegistrationService', () => {
         id: 'new-citizen-id',
         name: 'Jane Doe',
         cpf: new Cpf('123.456.789-09'),
-        phone: new Phone('(11) 99999-9999'),
+        phone: new PhoneVO('(11) 99999-9999'),
         userId: 'new-user-id',
         address: new Address({
           zipCode: '09876-543',

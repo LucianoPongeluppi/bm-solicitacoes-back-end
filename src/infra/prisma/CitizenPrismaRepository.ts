@@ -3,7 +3,7 @@ import { ICitizenRepository } from '@/domain/repositories/ICitizenRepository';
 import { prisma } from '@/config/prisma';
 import { Address } from '@/domain/entities/Address';
 import { Cpf } from '@/domain/value-objects/Cpf';
-import { Phone } from '@/domain/value-objects/Phone';
+import { PhoneVO } from '@/domain/value-objects/Phone';
 import { AppError } from '@/shared/error/AppError';
 import { Prisma } from '@prisma/client';
 
@@ -147,7 +147,7 @@ export class CitizenPrismaRepository implements ICitizenRepository {
       id: citizen.id,
       name: citizen.name,
       cpf: new Cpf(citizen.cpf),
-      phone: new Phone(citizen.phone),
+      phone: new PhoneVO(citizen.phone),
       address: new Address(addressData),
       isActive: citizen.isActive,
       userId: citizen.userId,

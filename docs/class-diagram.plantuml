@@ -203,9 +203,17 @@ class Term {
   + getVersion(): Int
 }
 
+class Admin {
+  - id: String
+  - userId: String
+
+  + getUserId(): String
+}
+
 ' Relationships
 
 User "1" o-- "0..1" Citizen : has
+User "1" o-- "0..1" Admin : has
 User "1" o-- "*" RefreshToken : owns
 User "1" o-- "*" PasswordResetToken : owns
 
@@ -223,6 +231,8 @@ Plantation "1" o-- "*" Harvest : produces
 
 Request "*" o-- "0..1" Site : refers_to
 Request "*" o-- "1" Category : belongs_to
+
+Admin "0..1" o-- "*" Category : manages
 
 ' Value Objects composition
 User *-- Email

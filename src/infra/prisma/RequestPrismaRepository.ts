@@ -9,7 +9,7 @@ import { Site } from '@/domain/entities/Site';
 import { Address } from '@/domain/entities/Address';
 import { Citizen } from '@/domain/entities/Citizen';
 import { Cpf } from '@/domain/value-objects/Cpf';
-import { Phone } from '@/domain/value-objects/Phone';
+import { PhoneVO } from '@/domain/value-objects/Phone';
 
 type RequestWithIncludes = Prisma.RequestGetPayload<{
   include: {
@@ -292,7 +292,7 @@ export class RequestPrismaRepository implements IRequestRepository {
         id: prismaRequest.site.citizen.id,
         name: prismaRequest.site.citizen.name,
         cpf: new Cpf(prismaRequest.site.citizen.cpf),
-        phone: new Phone(prismaRequest.site.citizen.phone),
+        phone: new PhoneVO(prismaRequest.site.citizen.phone),
         userId: prismaRequest.site.citizen.userId,
         address: citizenAddress!
       });

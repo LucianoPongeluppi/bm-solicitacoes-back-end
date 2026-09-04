@@ -1,10 +1,10 @@
 import { AppError } from '@/shared/error/AppError';
 
-export class Phone {
+export class PhoneVO {
   private readonly value: string;
 
   constructor(value: string) {
-    if (!Phone.isValid(value)) {
+    if (!PhoneVO.isValid(value)) {
       throw new AppError('Telefone inválido. Formato esperado: (11) 91111-1111');
     }
     this.value = value;

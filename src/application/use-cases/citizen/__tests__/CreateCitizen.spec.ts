@@ -5,7 +5,7 @@ import { User } from '@/domain/entities/User';
 import { Email } from '@/domain/value-objects/Email';
 import { Password } from '@/domain/value-objects/Password';
 import { Cpf } from '@/domain/value-objects/Cpf';
-import { Phone } from '@/domain/value-objects/Phone';
+import { PhoneVO } from '@/domain/value-objects/Phone';
 import { Address } from '@/domain/entities/Address';
 import { UserType } from '@/domain/enums/UserType';
 
@@ -47,7 +47,7 @@ describe('CreateCitizen', () => {
       id: 'citizen-id',
       name: 'John Doe',
       cpf: new Cpf('832.830.480-53'),
-      phone: new Phone('(11) 99999-9999'),
+      phone: new PhoneVO('(11) 99999-9999'),
       userId: mockUser.id,
       address: mockAddress
     });

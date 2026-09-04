@@ -1,6 +1,6 @@
 import { Citizen } from '@/domain/entities/Citizen';
 import { Cpf } from '@/domain/value-objects/Cpf';
-import { Phone } from '@/domain/value-objects/Phone';
+import { PhoneVO } from '@/domain/value-objects/Phone';
 import { AddressFactory } from './AddressFactory';
 
 export class CitizenFactory {
@@ -22,7 +22,7 @@ export class CitizenFactory {
     const citizen = new Citizen({
       name: data.name,
       cpf: new Cpf(data.cpf),
-      phone: new Phone(data.phone),
+      phone: new PhoneVO(data.phone),
       address: AddressFactory.create(data.address),
       userId: data.userId
     });

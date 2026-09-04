@@ -2,7 +2,7 @@ import { UpdateCitizenDTO } from '@/application/dtos/CitizenDTO';
 import { Citizen } from '@/domain/entities/Citizen';
 import { ICitizenRepository } from '@/domain/repositories/ICitizenRepository';
 import { Cpf } from '@/domain/value-objects/Cpf';
-import { Phone } from '@/domain/value-objects/Phone';
+import { PhoneVO } from '@/domain/value-objects/Phone';
 import { Address } from '@/domain/entities/Address';
 import { AppError } from '@/shared/error/AppError';
 
@@ -18,7 +18,7 @@ export class UpdateCitizen {
       throw new AppError('Cidadão não encontrado');
     }
 
-    if (data.phone && !Phone.isValid(data.phone)) {
+    if (data.phone && !PhoneVO.isValid(data.phone)) {
       throw new AppError('Telefone em formato inválido. Use (XX) 9XXXX-XXXX');
     }
 
@@ -33,7 +33,7 @@ export class UpdateCitizen {
       id: citizen.id,
       name: data.name ?? citizen.name,
       cpf: data.cpf ? new Cpf(data.cpf) : citizen.cpf,
-      phone: data.phone ? new Phone(data.phone) : citizen.phone,
+      phone: data.phone ? new PhoneVO(data.phone) : citizen.phone,
       address: data.address ? new Address(data.address) : citizen.address,
       userId: citizen.userId,
     });
